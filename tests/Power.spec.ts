@@ -7,6 +7,176 @@
 import * as fc from 'fast-check';
 import { Power } from '../src/Power';
 
+it('From Btu Per Hour to Mechanical Horse Power and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = Power.BtuPerHour.toMechanicalHorsePower(value)
+            const convertBack = Power.MechanicalHorsePower.toBtuPerHour(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Btu Per Hour to Mechanical Horse Power', () => {
+    expect(Power.BtuPerHour.toMechanicalHorsePower(19990.0)).toBeCloseTo(7.856365430655, 1);
+    expect(Power.BtuPerHour.toMechanicalHorsePower(12000.0)).toBeCloseTo(4.716177347066, 1);
+    expect(Power.BtuPerHour.toMechanicalHorsePower(4219.5)).toBeCloseTo(1.658325859662, 1);
+});
+
+it('From Btu Per Hour to Metric Horse Power and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = Power.BtuPerHour.toMetricHorsePower(value)
+            const convertBack = Power.MetricHorsePower.toBtuPerHour(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Btu Per Hour to Metric Horse Power', () => {
+    expect(Power.BtuPerHour.toMetricHorsePower(6400.0)).toBeCloseTo(2.55018087944, 1);
+    expect(Power.BtuPerHour.toMetricHorsePower(4219.5)).toBeCloseTo(1.6813262845, 1);
+    expect(Power.BtuPerHour.toMetricHorsePower(8125.0)).toBeCloseTo(3.237534319602, 1);
+});
+
+it('From Btu Per Hour to Watts and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = Power.BtuPerHour.toWatts(value)
+            const convertBack = Power.Watts.toBtuPerHour(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Btu Per Hour to Watts', () => {
+    expect(Power.BtuPerHour.toWatts(7.0)).toBeCloseTo(2.051497491206, 1);
+    expect(Power.BtuPerHour.toWatts(123.4)).toBeCloseTo(36.16497005925, 1);
+    expect(Power.BtuPerHour.toWatts(90.9)).toBeCloseTo(26.64016027866, 1);
+});
+
+it('From Btu Per Hour to Kilowatts and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = Power.BtuPerHour.toKilowatts(value)
+            const convertBack = Power.Kilowatts.toBtuPerHour(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Btu Per Hour to Kilowatts', () => {
+    expect(Power.BtuPerHour.toKilowatts(4219.5)).toBeCloseTo(1.236613380592, 1);
+    expect(Power.BtuPerHour.toKilowatts(7130.0)).toBeCloseTo(2.089596730328, 1);
+    expect(Power.BtuPerHour.toKilowatts(6700.0)).toBeCloseTo(1.963576170154, 1);
+});
+
+it('From Btu Per Hour to Megawatts and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = Power.BtuPerHour.toMegawatts(value)
+            const convertBack = Power.Megawatts.toBtuPerHour(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Btu Per Hour to Megawatts', () => {
+    expect(Power.BtuPerHour.toMegawatts(3.66e+6)).toBeCloseTo(1.07264011683, 1);
+    expect(Power.BtuPerHour.toMegawatts(9.876e+6)).toBeCloseTo(2.894369889021, 1);
+    expect(Power.BtuPerHour.toMegawatts(7.13e+6)).toBeCloseTo(2.089596730328, 1);
+});
+
+it('From Kilowatts to Mechanical Horse Power and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = Power.Kilowatts.toMechanicalHorsePower(value)
+            const convertBack = Power.MechanicalHorsePower.toKilowatts(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Kilowatts to Mechanical Horse Power', () => {
+    expect(Power.Kilowatts.toMechanicalHorsePower(2.5)).toBeCloseTo(3.352555223988, 1);
+    expect(Power.Kilowatts.toMechanicalHorsePower(7.0)).toBeCloseTo(9.387154627165, 1);
+    expect(Power.Kilowatts.toMechanicalHorsePower(90.9)).toBeCloseTo(121.8989079442, 1);
+});
+
+it('From Kilowatts to Metric Horse Power and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = Power.Kilowatts.toMetricHorsePower(value)
+            const convertBack = Power.MetricHorsePower.toKilowatts(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Kilowatts to Metric Horse Power', () => {
+    expect(Power.Kilowatts.toMetricHorsePower(90.9)).toBeCloseTo(123.5896050129, 1);
+    expect(Power.Kilowatts.toMetricHorsePower(12.0)).toBeCloseTo(16.31545940765, 1);
+    expect(Power.Kilowatts.toMetricHorsePower(71.3)).toBeCloseTo(96.94102131377, 1);
+});
+
+it('From Kilowatts to Watts and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = Power.Kilowatts.toWatts(value)
+            const convertBack = Power.Watts.toKilowatts(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Kilowatts to Watts', () => {
+    expect(Power.Kilowatts.toWatts(19.99)).toBeCloseTo(19990.0, 1);
+    expect(Power.Kilowatts.toWatts(3.3)).toBeCloseTo(3300.0, 1);
+    expect(Power.Kilowatts.toWatts(2.5)).toBeCloseTo(2500.0, 1);
+});
+
+it('From Kilowatts to Megawatts and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = Power.Kilowatts.toMegawatts(value)
+            const convertBack = Power.Megawatts.toKilowatts(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Kilowatts to Megawatts', () => {
+    expect(Power.Kilowatts.toMegawatts(3300.0)).toBeCloseTo(3.3, 1);
+    expect(Power.Kilowatts.toMegawatts(1500.0)).toBeCloseTo(1.5, 1);
+    expect(Power.Kilowatts.toMegawatts(5080.0)).toBeCloseTo(5.08, 1);
+});
+
+it('From Kilowatts to Btu Per Hour and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = Power.Kilowatts.toBtuPerHour(value)
+            const convertBack = Power.BtuPerHour.toKilowatts(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Kilowatts to Btu Per Hour', () => {
+    expect(Power.Kilowatts.toBtuPerHour(64.0)).toBeCloseTo(218377.0645202, 1);
+    expect(Power.Kilowatts.toBtuPerHour(36.6)).toBeCloseTo(124884.3837725, 1);
+    expect(Power.Kilowatts.toBtuPerHour(2.5)).toBeCloseTo(8530.35408282, 1);
+});
+
 it('From Mechanical Horse Power to Metric Horse Power and back', () => {
     fc.assert(
         fc.property(fc.float(), value => {
@@ -24,6 +194,159 @@ it('Convert known Mechanical Horse Power to Metric Horse Power', () => {
     expect(Power.MechanicalHorsePower.toMetricHorsePower(86.7962)).toBeCloseTo(88.0, 1);
 });
 
+it('From Mechanical Horse Power to Watts and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = Power.MechanicalHorsePower.toWatts(value)
+            const convertBack = Power.Watts.toMechanicalHorsePower(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Mechanical Horse Power to Watts', () => {
+    expect(Power.MechanicalHorsePower.toWatts(2.5)).toBeCloseTo(1864.249678956, 1);
+    expect(Power.MechanicalHorsePower.toWatts(150.0)).toBeCloseTo(111854.9807373, 1);
+    expect(Power.MechanicalHorsePower.toWatts(12.0)).toBeCloseTo(8948.398458987, 1);
+});
+
+it('From Mechanical Horse Power to Kilowatts and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = Power.MechanicalHorsePower.toKilowatts(value)
+            const convertBack = Power.Kilowatts.toMechanicalHorsePower(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Mechanical Horse Power to Kilowatts', () => {
+    expect(Power.MechanicalHorsePower.toKilowatts(6.7)).toBeCloseTo(4.996189139601, 1);
+    expect(Power.MechanicalHorsePower.toKilowatts(333.0)).toBeCloseTo(248.3180572369, 1);
+    expect(Power.MechanicalHorsePower.toKilowatts(55.55)).toBeCloseTo(41.4236278664, 1);
+});
+
+it('From Mechanical Horse Power to Megawatts and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = Power.MechanicalHorsePower.toMegawatts(value)
+            const convertBack = Power.Megawatts.toMechanicalHorsePower(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Mechanical Horse Power to Megawatts', () => {
+    expect(Power.MechanicalHorsePower.toMegawatts(4500.0)).toBeCloseTo(3.35564942212, 1);
+    expect(Power.MechanicalHorsePower.toMegawatts(6400.0)).toBeCloseTo(4.772479178127, 1);
+    expect(Power.MechanicalHorsePower.toMegawatts(1500.0)).toBeCloseTo(1.118549807373, 1);
+});
+
+it('From Mechanical Horse Power to Btu Per Hour and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = Power.MechanicalHorsePower.toBtuPerHour(value)
+            const convertBack = Power.BtuPerHour.toMechanicalHorsePower(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Mechanical Horse Power to Btu Per Hour', () => {
+    expect(Power.MechanicalHorsePower.toBtuPerHour(81.25)).toBeCloseTo(206735.2281836, 1);
+    expect(Power.MechanicalHorsePower.toBtuPerHour(150.0)).toBeCloseTo(381665.0366466, 1);
+    expect(Power.MechanicalHorsePower.toBtuPerHour(333.0)).toBeCloseTo(847296.3813555, 1);
+});
+
+it('From Megawatts to Mechanical Horse Power and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = Power.Megawatts.toMechanicalHorsePower(value)
+            const convertBack = Power.MechanicalHorsePower.toMegawatts(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Megawatts to Mechanical Horse Power', () => {
+    expect(Power.Megawatts.toMechanicalHorsePower(7.89)).toBeCloseTo(10580.6642869, 1);
+    expect(Power.Megawatts.toMechanicalHorsePower(8.1)).toBeCloseTo(10862.27892572, 1);
+    expect(Power.Megawatts.toMechanicalHorsePower(90.9)).toBeCloseTo(121898.9079442, 1);
+});
+
+it('From Megawatts to Metric Horse Power and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = Power.Megawatts.toMetricHorsePower(value)
+            const convertBack = Power.MetricHorsePower.toMegawatts(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Megawatts to Metric Horse Power', () => {
+    expect(Power.Megawatts.toMetricHorsePower(12.0)).toBeCloseTo(16315.45940765, 1);
+    expect(Power.Megawatts.toMetricHorsePower(333.0)).toBeCloseTo(452753.9985622, 1);
+    expect(Power.Megawatts.toMetricHorsePower(123.4)).toBeCloseTo(167777.3075753, 1);
+});
+
+it('From Megawatts to Watts and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = Power.Megawatts.toWatts(value)
+            const convertBack = Power.Watts.toMegawatts(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Megawatts to Watts', () => {
+    expect(Power.Megawatts.toWatts(0.45)).toBeCloseTo(450000.0, 1);
+    expect(Power.Megawatts.toWatts(0.17)).toBeCloseTo(170000.0, 1);
+    expect(Power.Megawatts.toWatts(0.8125)).toBeCloseTo(812500.0, 1);
+});
+
+it('From Megawatts to Kilowatts and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = Power.Megawatts.toKilowatts(value)
+            const convertBack = Power.Kilowatts.toMegawatts(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Megawatts to Kilowatts', () => {
+    expect(Power.Megawatts.toKilowatts(71.3)).toBeCloseTo(71300.0, 1);
+    expect(Power.Megawatts.toKilowatts(90.9)).toBeCloseTo(90900.0, 1);
+    expect(Power.Megawatts.toKilowatts(7.89)).toBeCloseTo(7890.0, 1);
+});
+
+it('From Megawatts to Btu Per Hour and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = Power.Megawatts.toBtuPerHour(value)
+            const convertBack = Power.BtuPerHour.toMegawatts(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Megawatts to Btu Per Hour', () => {
+    expect(Power.Megawatts.toBtuPerHour(0.05555)).toBeCloseTo(189544.4677203, 1);
+    expect(Power.Megawatts.toBtuPerHour(0.1999)).toBeCloseTo(682087.1124623, 1);
+    expect(Power.Megawatts.toBtuPerHour(0.081)).toBeCloseTo(276383.4722834, 1);
+});
+
 it('From Metric Horse Power to Mechanical Horse Power and back', () => {
     fc.assert(
         fc.property(fc.float(), value => {
@@ -39,5 +362,158 @@ it('Convert known Metric Horse Power to Mechanical Horse Power', () => {
     expect(Power.MetricHorsePower.toMechanicalHorsePower(126.734)).toBeCloseTo(125.0, 1);
     expect(Power.MetricHorsePower.toMechanicalHorsePower(91.2483)).toBeCloseTo(90.0, 1);
     expect(Power.MetricHorsePower.toMechanicalHorsePower(425.825)).toBeCloseTo(419.9997, 1);
+});
+
+it('From Metric Horse Power to Watts and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = Power.MetricHorsePower.toWatts(value)
+            const convertBack = Power.Watts.toMetricHorsePower(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Metric Horse Power to Watts', () => {
+    expect(Power.MetricHorsePower.toWatts(2.5)).toBeCloseTo(1838.746875, 1);
+    expect(Power.MetricHorsePower.toWatts(5.08)).toBeCloseTo(3736.33365, 1);
+    expect(Power.MetricHorsePower.toWatts(42.195)).toBeCloseTo(31034.36975625, 1);
+});
+
+it('From Metric Horse Power to Kilowatts and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = Power.MetricHorsePower.toKilowatts(value)
+            const convertBack = Power.Kilowatts.toMetricHorsePower(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Metric Horse Power to Kilowatts', () => {
+    expect(Power.MetricHorsePower.toKilowatts(17.0)).toBeCloseTo(12.50347875, 1);
+    expect(Power.MetricHorsePower.toKilowatts(4.5)).toBeCloseTo(3.309744375, 1);
+    expect(Power.MetricHorsePower.toKilowatts(55.55)).toBeCloseTo(40.8569555625, 1);
+});
+
+it('From Metric Horse Power to Megawatts and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = Power.MetricHorsePower.toMegawatts(value)
+            const convertBack = Power.Megawatts.toMetricHorsePower(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Metric Horse Power to Megawatts', () => {
+    expect(Power.MetricHorsePower.toMegawatts(5080.0)).toBeCloseTo(3.73633365, 1);
+    expect(Power.MetricHorsePower.toMegawatts(1999.0)).toBeCloseTo(1.47026200125, 1);
+    expect(Power.MetricHorsePower.toMegawatts(6400.0)).toBeCloseTo(4.707192, 1);
+});
+
+it('From Metric Horse Power to Btu Per Hour and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = Power.MetricHorsePower.toBtuPerHour(value)
+            const convertBack = Power.BtuPerHour.toMetricHorsePower(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Metric Horse Power to Btu Per Hour', () => {
+    expect(Power.MetricHorsePower.toBtuPerHour(123.4)).toBeCloseTo(309687.836799, 1);
+    expect(Power.MetricHorsePower.toBtuPerHour(3.3)).toBeCloseTo(8281.765489762, 1);
+    expect(Power.MetricHorsePower.toBtuPerHour(64.0)).toBeCloseTo(160616.0579833, 1);
+});
+
+it('From Watts to Mechanical Horse Power and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = Power.Watts.toMechanicalHorsePower(value)
+            const convertBack = Power.MechanicalHorsePower.toWatts(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Watts to Mechanical Horse Power', () => {
+    expect(Power.Watts.toMechanicalHorsePower(812.5)).toBeCloseTo(1.089580447796, 1);
+    expect(Power.Watts.toMechanicalHorsePower(6400.0)).toBeCloseTo(8.582541373408, 1);
+    expect(Power.Watts.toMechanicalHorsePower(987.6)).toBeCloseTo(1.324393415684, 1);
+});
+
+it('From Watts to Metric Horse Power and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = Power.Watts.toMetricHorsePower(value)
+            const convertBack = Power.MetricHorsePower.toWatts(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Watts to Metric Horse Power', () => {
+    expect(Power.Watts.toMetricHorsePower(1200.0)).toBeCloseTo(1.631545940765, 1);
+    expect(Power.Watts.toMetricHorsePower(5080.0)).toBeCloseTo(6.906877815904, 1);
+    expect(Power.Watts.toMetricHorsePower(3660.0)).toBeCloseTo(4.976215119332, 1);
+});
+
+it('From Watts to Kilowatts and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = Power.Watts.toKilowatts(value)
+            const convertBack = Power.Kilowatts.toWatts(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Watts to Kilowatts', () => {
+    expect(Power.Watts.toKilowatts(7000.0)).toBeCloseTo(7.0, 1);
+    expect(Power.Watts.toKilowatts(3660.0)).toBeCloseTo(3.66, 1);
+    expect(Power.Watts.toKilowatts(1100.0)).toBeCloseTo(1.1, 1);
+});
+
+it('From Watts to Megawatts and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = Power.Watts.toMegawatts(value)
+            const convertBack = Power.Megawatts.toWatts(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Watts to Megawatts', () => {
+    expect(Power.Watts.toMegawatts(1.2e+6)).toBeCloseTo(1.2, 1);
+    expect(Power.Watts.toMegawatts(6.4e+6)).toBeCloseTo(6.4, 1);
+    expect(Power.Watts.toMegawatts(9.09e+6)).toBeCloseTo(9.09, 1);
+});
+
+it('From Watts to Btu Per Hour and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = Power.Watts.toBtuPerHour(value)
+            const convertBack = Power.BtuPerHour.toWatts(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Watts to Btu Per Hour', () => {
+    expect(Power.Watts.toBtuPerHour(150.0)).toBeCloseTo(511.8212449692, 1);
+    expect(Power.Watts.toBtuPerHour(3.3)).toBeCloseTo(11.26006738932, 1);
+    expect(Power.Watts.toBtuPerHour(6.7)).toBeCloseTo(22.86134894196, 1);
 });
 

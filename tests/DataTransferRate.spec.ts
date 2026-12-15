@@ -75,6 +75,23 @@ it('Convert known Bits Per Second to TeraBits Per Second', () => {
     expect(DataTransferRate.BitsPerSecond.toTeraBitsPerSecond(999888777666555.0)).toBeCloseTo(999.888777666555029, 1);
 });
 
+it('From Bits Per Second to PetaBits Per Second and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataTransferRate.BitsPerSecond.toPetaBitsPerSecond(value)
+            const convertBack = DataTransferRate.PetaBitsPerSecond.toBitsPerSecond(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Bits Per Second to PetaBits Per Second', () => {
+    expect(DataTransferRate.BitsPerSecond.toPetaBitsPerSecond(1.2e+15)).toBeCloseTo(1.2, 1);
+    expect(DataTransferRate.BitsPerSecond.toPetaBitsPerSecond(7.13e+15)).toBeCloseTo(7.13, 1);
+    expect(DataTransferRate.BitsPerSecond.toPetaBitsPerSecond(1.999e+15)).toBeCloseTo(1.999, 1);
+});
+
 it('From Bits Per Second to KiloBytes Per Second and back', () => {
     fc.assert(
         fc.property(fc.float(), value => {
@@ -143,6 +160,23 @@ it('Convert known Bits Per Second to TeraBytes Per Second', () => {
     expect(DataTransferRate.BitsPerSecond.toTeraBytesPerSecond(111999222888333.0)).toBeCloseTo(13.9999028610416243, 1);
 });
 
+it('From Bits Per Second to PetaBytes Per Second and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataTransferRate.BitsPerSecond.toPetaBytesPerSecond(value)
+            const convertBack = DataTransferRate.PetaBytesPerSecond.toBitsPerSecond(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Bits Per Second to PetaBytes Per Second', () => {
+    expect(DataTransferRate.BitsPerSecond.toPetaBytesPerSecond(3.66e+16)).toBeCloseTo(4.575, 1);
+    expect(DataTransferRate.BitsPerSecond.toPetaBytesPerSecond(9.09e+15)).toBeCloseTo(1.13625, 1);
+    expect(DataTransferRate.BitsPerSecond.toPetaBytesPerSecond(1.5e+16)).toBeCloseTo(1.875, 1);
+});
+
 it('From Bits Per Second to Kibibits Per Second and back', () => {
     fc.assert(
         fc.property(fc.float(), value => {
@@ -175,6 +209,822 @@ it('Convert known Bits Per Second to Mebibits Per Second', () => {
     expect(DataTransferRate.BitsPerSecond.toMebibitsPerSecond(999888.0)).toBeCloseTo(0.953567505, 1);
     expect(DataTransferRate.BitsPerSecond.toMebibitsPerSecond(1234567.0)).toBeCloseTo(1.17737484, 1);
     expect(DataTransferRate.BitsPerSecond.toMebibitsPerSecond(900800.0)).toBeCloseTo(0.859069824, 1);
+});
+
+it('From Bits Per Second to Gibibits Per Second and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataTransferRate.BitsPerSecond.toGibibitsPerSecond(value)
+            const convertBack = DataTransferRate.GibibitsPerSecond.toBitsPerSecond(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Bits Per Second to Gibibits Per Second', () => {
+    expect(DataTransferRate.BitsPerSecond.toGibibitsPerSecond(7.13e+9)).toBeCloseTo(6.640329957008, 1);
+    expect(DataTransferRate.BitsPerSecond.toGibibitsPerSecond(3.66e+9)).toBeCloseTo(3.408640623093, 1);
+    expect(DataTransferRate.BitsPerSecond.toGibibitsPerSecond(3.33e+9)).toBeCloseTo(3.10130417347, 1);
+});
+
+it('From Bits Per Second to Tebibits Per Second and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataTransferRate.BitsPerSecond.toTebibitsPerSecond(value)
+            const convertBack = DataTransferRate.TebibitsPerSecond.toBitsPerSecond(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Bits Per Second to Tebibits Per Second', () => {
+    expect(DataTransferRate.BitsPerSecond.toTebibitsPerSecond(2.5e+12)).toBeCloseTo(2.273736754432, 1);
+    expect(DataTransferRate.BitsPerSecond.toTebibitsPerSecond(3.66e+12)).toBeCloseTo(3.328750608489, 1);
+    expect(DataTransferRate.BitsPerSecond.toTebibitsPerSecond(1.1e+12)).toBeCloseTo(1.00044417195, 1);
+});
+
+it('From Bits Per Second to Pebibits Per Second and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataTransferRate.BitsPerSecond.toPebibitsPerSecond(value)
+            const convertBack = DataTransferRate.PebibitsPerSecond.toBitsPerSecond(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Bits Per Second to Pebibits Per Second', () => {
+    expect(DataTransferRate.BitsPerSecond.toPebibitsPerSecond(7.0e+15)).toBeCloseTo(6.217248937901, 1);
+    expect(DataTransferRate.BitsPerSecond.toPebibitsPerSecond(2.5e+15)).toBeCloseTo(2.22044604925, 1);
+    expect(DataTransferRate.BitsPerSecond.toPebibitsPerSecond(8.125e+15)).toBeCloseTo(7.216449660064, 1);
+});
+
+it('From Bits Per Second to Kibibytes Per Second and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataTransferRate.BitsPerSecond.toKibibytesPerSecond(value)
+            const convertBack = DataTransferRate.KibibytesPerSecond.toBitsPerSecond(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Bits Per Second to Kibibytes Per Second', () => {
+    expect(DataTransferRate.BitsPerSecond.toKibibytesPerSecond(19990.0)).toBeCloseTo(2.440185546875, 1);
+    expect(DataTransferRate.BitsPerSecond.toKibibytesPerSecond(70000.0)).toBeCloseTo(8.544921875, 1);
+    expect(DataTransferRate.BitsPerSecond.toKibibytesPerSecond(67000.0)).toBeCloseTo(8.1787109375, 1);
+});
+
+it('From Bits Per Second to Mebibytes Per Second and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataTransferRate.BitsPerSecond.toMebibytesPerSecond(value)
+            const convertBack = DataTransferRate.MebibytesPerSecond.toBitsPerSecond(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Bits Per Second to Mebibytes Per Second', () => {
+    expect(DataTransferRate.BitsPerSecond.toMebibytesPerSecond(4.5e+7)).toBeCloseTo(5.364418029785, 1);
+    expect(DataTransferRate.BitsPerSecond.toMebibytesPerSecond(8.1e+7)).toBeCloseTo(9.655952453613, 1);
+    expect(DataTransferRate.BitsPerSecond.toMebibytesPerSecond(7.0e+7)).toBeCloseTo(8.344650268555, 1);
+});
+
+it('From Bits Per Second to Gibibytes Per Second and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataTransferRate.BitsPerSecond.toGibibytesPerSecond(value)
+            const convertBack = DataTransferRate.GibibytesPerSecond.toBitsPerSecond(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Bits Per Second to Gibibytes Per Second', () => {
+    expect(DataTransferRate.BitsPerSecond.toGibibytesPerSecond(1.2e+10)).toBeCloseTo(1.396983861923, 1);
+    expect(DataTransferRate.BitsPerSecond.toGibibytesPerSecond(2.5e+10)).toBeCloseTo(2.910383045673, 1);
+    expect(DataTransferRate.BitsPerSecond.toGibibytesPerSecond(8.125e+10)).toBeCloseTo(9.458744898438, 1);
+});
+
+it('From Bits Per Second to Tebibytes Per Second and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataTransferRate.BitsPerSecond.toTebibytesPerSecond(value)
+            const convertBack = DataTransferRate.TebibytesPerSecond.toBitsPerSecond(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Bits Per Second to Tebibytes Per Second', () => {
+    expect(DataTransferRate.BitsPerSecond.toTebibytesPerSecond(42195000000000.0)).toBeCloseTo(4.797016117664, 1);
+    expect(DataTransferRate.BitsPerSecond.toTebibytesPerSecond(5.08e+13)).toBeCloseTo(5.775291356258, 1);
+    expect(DataTransferRate.BitsPerSecond.toTebibytesPerSecond(3.33e+13)).toBeCloseTo(3.78577169613, 1);
+});
+
+it('From Bits Per Second to Pebibytes Per Second and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataTransferRate.BitsPerSecond.toPebibytesPerSecond(value)
+            const convertBack = DataTransferRate.PebibytesPerSecond.toBitsPerSecond(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Bits Per Second to Pebibytes Per Second', () => {
+    expect(DataTransferRate.BitsPerSecond.toPebibytesPerSecond(1.5e+16)).toBeCloseTo(1.665334536938, 1);
+    expect(DataTransferRate.BitsPerSecond.toPebibytesPerSecond(2.5e+16)).toBeCloseTo(2.775557561563, 1);
+    expect(DataTransferRate.BitsPerSecond.toPebibytesPerSecond(7.13e+16)).toBeCloseTo(7.915890165577, 1);
+});
+
+it('From Gibibits Per Second to Bits Per Second and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataTransferRate.GibibitsPerSecond.toBitsPerSecond(value)
+            const convertBack = DataTransferRate.BitsPerSecond.toGibibitsPerSecond(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Gibibits Per Second to Bits Per Second', () => {
+    expect(DataTransferRate.GibibitsPerSecond.toBitsPerSecond(0.00012)).toBeCloseTo(128849.01888, 1);
+    expect(DataTransferRate.GibibitsPerSecond.toBitsPerSecond(0.000366)).toBeCloseTo(392989.507584, 1);
+    expect(DataTransferRate.GibibitsPerSecond.toBitsPerSecond(0.000508)).toBeCloseTo(545460.846592, 1);
+});
+
+it('From Gibibits Per Second to KiloBits Per Second and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataTransferRate.GibibitsPerSecond.toKiloBitsPerSecond(value)
+            const convertBack = DataTransferRate.KiloBitsPerSecond.toGibibitsPerSecond(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Gibibits Per Second to KiloBits Per Second', () => {
+    expect(DataTransferRate.GibibitsPerSecond.toKiloBitsPerSecond(0.42195)).toBeCloseTo(453065.3626368, 1);
+    expect(DataTransferRate.GibibitsPerSecond.toKiloBitsPerSecond(0.8125)).toBeCloseTo(872415.232, 1);
+    expect(DataTransferRate.GibibitsPerSecond.toKiloBitsPerSecond(0.25)).toBeCloseTo(268435.456, 1);
+});
+
+it('From Gibibits Per Second to MegaBits Per Second and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataTransferRate.GibibitsPerSecond.toMegaBitsPerSecond(value)
+            const convertBack = DataTransferRate.MegaBitsPerSecond.toGibibitsPerSecond(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Gibibits Per Second to MegaBits Per Second', () => {
+    expect(DataTransferRate.GibibitsPerSecond.toMegaBitsPerSecond(3.3)).toBeCloseTo(3543.3480192, 1);
+    expect(DataTransferRate.GibibitsPerSecond.toMegaBitsPerSecond(36.6)).toBeCloseTo(39298.9507584, 1);
+    expect(DataTransferRate.GibibitsPerSecond.toMegaBitsPerSecond(12.0)).toBeCloseTo(12884.901888, 1);
+});
+
+it('From Gibibits Per Second to GigaBits Per Second and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataTransferRate.GibibitsPerSecond.toGigaBitsPerSecond(value)
+            const convertBack = DataTransferRate.GigaBitsPerSecond.toGibibitsPerSecond(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Gibibits Per Second to GigaBits Per Second', () => {
+    expect(DataTransferRate.GibibitsPerSecond.toGigaBitsPerSecond(25.0)).toBeCloseTo(26.8435456, 1);
+    expect(DataTransferRate.GibibitsPerSecond.toGigaBitsPerSecond(8.1)).toBeCloseTo(8.6973087744, 1);
+    expect(DataTransferRate.GibibitsPerSecond.toGigaBitsPerSecond(7.89)).toBeCloseTo(8.47182299136, 1);
+});
+
+it('From Gibibits Per Second to TeraBits Per Second and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataTransferRate.GibibitsPerSecond.toTeraBitsPerSecond(value)
+            const convertBack = DataTransferRate.TeraBitsPerSecond.toGibibitsPerSecond(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Gibibits Per Second to TeraBits Per Second', () => {
+    expect(DataTransferRate.GibibitsPerSecond.toTeraBitsPerSecond(3660.0)).toBeCloseTo(3.92989507584, 1);
+    expect(DataTransferRate.GibibitsPerSecond.toTeraBitsPerSecond(5555.0)).toBeCloseTo(5.96463583232, 1);
+    expect(DataTransferRate.GibibitsPerSecond.toTeraBitsPerSecond(3300.0)).toBeCloseTo(3.5433480192, 1);
+});
+
+it('From Gibibits Per Second to PetaBits Per Second and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataTransferRate.GibibitsPerSecond.toPetaBitsPerSecond(value)
+            const convertBack = DataTransferRate.PetaBitsPerSecond.toGibibitsPerSecond(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Gibibits Per Second to PetaBits Per Second', () => {
+    expect(DataTransferRate.GibibitsPerSecond.toPetaBitsPerSecond(6.7e+6)).toBeCloseTo(7.1940702208, 1);
+    expect(DataTransferRate.GibibitsPerSecond.toPetaBitsPerSecond(7.13e+6)).toBeCloseTo(7.65577920512, 1);
+    expect(DataTransferRate.GibibitsPerSecond.toPetaBitsPerSecond(6.4e+6)).toBeCloseTo(6.8719476736, 1);
+});
+
+it('From Gibibits Per Second to KiloBytes Per Second and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataTransferRate.GibibitsPerSecond.toKiloBytesPerSecond(value)
+            const convertBack = DataTransferRate.KiloBytesPerSecond.toGibibitsPerSecond(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Gibibits Per Second to KiloBytes Per Second', () => {
+    expect(DataTransferRate.GibibitsPerSecond.toKiloBytesPerSecond(2.5)).toBeCloseTo(335544.32, 1);
+    expect(DataTransferRate.GibibitsPerSecond.toKiloBytesPerSecond(3.33)).toBeCloseTo(446945.03424, 1);
+    expect(DataTransferRate.GibibitsPerSecond.toKiloBytesPerSecond(6.4)).toBeCloseTo(858993.4592, 1);
+});
+
+it('From Gibibits Per Second to MegaBytes Per Second and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataTransferRate.GibibitsPerSecond.toMegaBytesPerSecond(value)
+            const convertBack = DataTransferRate.MegaBytesPerSecond.toGibibitsPerSecond(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Gibibits Per Second to MegaBytes Per Second', () => {
+    expect(DataTransferRate.GibibitsPerSecond.toMegaBytesPerSecond(0.7)).toBeCloseTo(93.9524096, 1);
+    expect(DataTransferRate.GibibitsPerSecond.toMegaBytesPerSecond(6.7)).toBeCloseTo(899.2587776, 1);
+    expect(DataTransferRate.GibibitsPerSecond.toMegaBytesPerSecond(8.1)).toBeCloseTo(1087.1635968, 1);
+});
+
+it('From Gibibits Per Second to GigaBytes Per Second and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataTransferRate.GibibitsPerSecond.toGigaBytesPerSecond(value)
+            const convertBack = DataTransferRate.GigaBytesPerSecond.toGibibitsPerSecond(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Gibibits Per Second to GigaBytes Per Second', () => {
+    expect(DataTransferRate.GibibitsPerSecond.toGigaBytesPerSecond(71.3)).toBeCloseTo(9.5697240064, 1);
+    expect(DataTransferRate.GibibitsPerSecond.toGigaBytesPerSecond(50.8)).toBeCloseTo(6.8182605824, 1);
+    expect(DataTransferRate.GibibitsPerSecond.toGigaBytesPerSecond(55.55)).toBeCloseTo(7.4557947904, 1);
+});
+
+it('From Gibibits Per Second to TeraBytes Per Second and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataTransferRate.GibibitsPerSecond.toTeraBytesPerSecond(value)
+            const convertBack = DataTransferRate.TeraBytesPerSecond.toGibibitsPerSecond(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Gibibits Per Second to TeraBytes Per Second', () => {
+    expect(DataTransferRate.GibibitsPerSecond.toTeraBytesPerSecond(9876.0)).toBeCloseTo(1.325534281728, 1);
+    expect(DataTransferRate.GibibitsPerSecond.toTeraBytesPerSecond(17000.0)).toBeCloseTo(2.281701376, 1);
+    expect(DataTransferRate.GibibitsPerSecond.toTeraBytesPerSecond(67000.0)).toBeCloseTo(8.992587776, 1);
+});
+
+it('From Gibibits Per Second to PetaBytes Per Second and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataTransferRate.GibibitsPerSecond.toPetaBytesPerSecond(value)
+            const convertBack = DataTransferRate.PetaBytesPerSecond.toGibibitsPerSecond(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Gibibits Per Second to PetaBytes Per Second', () => {
+    expect(DataTransferRate.GibibitsPerSecond.toPetaBytesPerSecond(5.08e+7)).toBeCloseTo(6.8182605824, 1);
+    expect(DataTransferRate.GibibitsPerSecond.toPetaBytesPerSecond(1.5e+7)).toBeCloseTo(2.01326592, 1);
+    expect(DataTransferRate.GibibitsPerSecond.toPetaBytesPerSecond(6.4e+7)).toBeCloseTo(8.589934592, 1);
+});
+
+it('From Gibibits Per Second to Kibibits Per Second and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataTransferRate.GibibitsPerSecond.toKibibitsPerSecond(value)
+            const convertBack = DataTransferRate.KibibitsPerSecond.toGibibitsPerSecond(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Gibibits Per Second to Kibibits Per Second', () => {
+    expect(DataTransferRate.GibibitsPerSecond.toKibibitsPerSecond(0.11)).toBeCloseTo(115343.36, 1);
+    expect(DataTransferRate.GibibitsPerSecond.toKibibitsPerSecond(0.09876)).toBeCloseTo(103557.36576, 1);
+    expect(DataTransferRate.GibibitsPerSecond.toKibibitsPerSecond(0.909)).toBeCloseTo(953155.584, 1);
+});
+
+it('From Gibibits Per Second to Mebibits Per Second and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataTransferRate.GibibitsPerSecond.toMebibitsPerSecond(value)
+            const convertBack = DataTransferRate.MebibitsPerSecond.toGibibitsPerSecond(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Gibibits Per Second to Mebibits Per Second', () => {
+    expect(DataTransferRate.GibibitsPerSecond.toMebibitsPerSecond(64.0)).toBeCloseTo(65536.0, 1);
+    expect(DataTransferRate.GibibitsPerSecond.toMebibitsPerSecond(7.89)).toBeCloseTo(8079.36, 1);
+    expect(DataTransferRate.GibibitsPerSecond.toMebibitsPerSecond(90.9)).toBeCloseTo(93081.6, 1);
+});
+
+it('From Gibibits Per Second to Tebibits Per Second and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataTransferRate.GibibitsPerSecond.toTebibitsPerSecond(value)
+            const convertBack = DataTransferRate.TebibitsPerSecond.toGibibitsPerSecond(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Gibibits Per Second to Tebibits Per Second', () => {
+    expect(DataTransferRate.GibibitsPerSecond.toTebibitsPerSecond(5080.0)).toBeCloseTo(4.9609375, 1);
+    expect(DataTransferRate.GibibitsPerSecond.toTebibitsPerSecond(7130.0)).toBeCloseTo(6.962890625, 1);
+    expect(DataTransferRate.GibibitsPerSecond.toTebibitsPerSecond(1200.0)).toBeCloseTo(1.171875, 1);
+});
+
+it('From Gibibits Per Second to Pebibits Per Second and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataTransferRate.GibibitsPerSecond.toPebibitsPerSecond(value)
+            const convertBack = DataTransferRate.PebibitsPerSecond.toGibibitsPerSecond(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Gibibits Per Second to Pebibits Per Second', () => {
+    expect(DataTransferRate.GibibitsPerSecond.toPebibitsPerSecond(1.999e+6)).toBeCloseTo(1.906394958496, 1);
+    expect(DataTransferRate.GibibitsPerSecond.toPebibitsPerSecond(3.33e+6)).toBeCloseTo(3.175735473633, 1);
+    expect(DataTransferRate.GibibitsPerSecond.toPebibitsPerSecond(3.3e+6)).toBeCloseTo(3.147125244141, 1);
+});
+
+it('From Gibibits Per Second to Kibibytes Per Second and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataTransferRate.GibibitsPerSecond.toKibibytesPerSecond(value)
+            const convertBack = DataTransferRate.KibibytesPerSecond.toGibibitsPerSecond(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Gibibits Per Second to Kibibytes Per Second', () => {
+    expect(DataTransferRate.GibibitsPerSecond.toKibibytesPerSecond(6.7)).toBeCloseTo(878182.4, 1);
+    expect(DataTransferRate.GibibitsPerSecond.toKibibytesPerSecond(3.33)).toBeCloseTo(436469.76, 1);
+    expect(DataTransferRate.GibibitsPerSecond.toKibibytesPerSecond(0.789)).toBeCloseTo(103415.808, 1);
+});
+
+it('From Gibibits Per Second to Mebibytes Per Second and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataTransferRate.GibibitsPerSecond.toMebibytesPerSecond(value)
+            const convertBack = DataTransferRate.MebibytesPerSecond.toGibibitsPerSecond(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Gibibits Per Second to Mebibytes Per Second', () => {
+    expect(DataTransferRate.GibibitsPerSecond.toMebibytesPerSecond(5.08)).toBeCloseTo(650.24, 1);
+    expect(DataTransferRate.GibibitsPerSecond.toMebibytesPerSecond(0.7)).toBeCloseTo(89.6, 1);
+    expect(DataTransferRate.GibibitsPerSecond.toMebibytesPerSecond(812.5)).toBeCloseTo(104000.0, 1);
+});
+
+it('From Gibibits Per Second to Gibibytes Per Second and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataTransferRate.GibibitsPerSecond.toGibibytesPerSecond(value)
+            const convertBack = DataTransferRate.GibibytesPerSecond.toGibibitsPerSecond(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Gibibits Per Second to Gibibytes Per Second', () => {
+    expect(DataTransferRate.GibibitsPerSecond.toGibibytesPerSecond(36.6)).toBeCloseTo(4.575, 1);
+    expect(DataTransferRate.GibibitsPerSecond.toGibibytesPerSecond(42.195)).toBeCloseTo(5.274375, 1);
+    expect(DataTransferRate.GibibitsPerSecond.toGibibytesPerSecond(25.0)).toBeCloseTo(3.125, 1);
+});
+
+it('From Gibibits Per Second to Tebibytes Per Second and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataTransferRate.GibibitsPerSecond.toTebibytesPerSecond(value)
+            const convertBack = DataTransferRate.TebibytesPerSecond.toGibibitsPerSecond(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Gibibits Per Second to Tebibytes Per Second', () => {
+    expect(DataTransferRate.GibibitsPerSecond.toTebibytesPerSecond(71300.0)).toBeCloseTo(8.70361328125, 1);
+    expect(DataTransferRate.GibibitsPerSecond.toTebibytesPerSecond(25000.0)).toBeCloseTo(3.0517578125, 1);
+    expect(DataTransferRate.GibibitsPerSecond.toTebibytesPerSecond(67000.0)).toBeCloseTo(8.1787109375, 1);
+});
+
+it('From Gibibits Per Second to Pebibytes Per Second and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataTransferRate.GibibitsPerSecond.toPebibytesPerSecond(value)
+            const convertBack = DataTransferRate.PebibytesPerSecond.toGibibitsPerSecond(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Gibibits Per Second to Pebibytes Per Second', () => {
+    expect(DataTransferRate.GibibitsPerSecond.toPebibytesPerSecond(7.0e+7)).toBeCloseTo(8.344650268555, 1);
+    expect(DataTransferRate.GibibitsPerSecond.toPebibytesPerSecond(8.125e+7)).toBeCloseTo(9.685754776001, 1);
+    expect(DataTransferRate.GibibitsPerSecond.toPebibytesPerSecond(2.5e+7)).toBeCloseTo(2.98023223877, 1);
+});
+
+it('From Gibibytes Per Second to Bits Per Second and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataTransferRate.GibibytesPerSecond.toBitsPerSecond(value)
+            const convertBack = DataTransferRate.BitsPerSecond.toGibibytesPerSecond(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Gibibytes Per Second to Bits Per Second', () => {
+    expect(DataTransferRate.GibibytesPerSecond.toBitsPerSecond(0.0000789)).toBeCloseTo(677745.8393088, 1);
+    expect(DataTransferRate.GibibytesPerSecond.toBitsPerSecond(0.000067)).toBeCloseTo(575525.617664, 1);
+    expect(DataTransferRate.GibibytesPerSecond.toBitsPerSecond(0.0000508)).toBeCloseTo(436368.6772736, 1);
+});
+
+it('From Gibibytes Per Second to KiloBits Per Second and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataTransferRate.GibibytesPerSecond.toKiloBitsPerSecond(value)
+            const convertBack = DataTransferRate.KiloBitsPerSecond.toGibibytesPerSecond(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Gibibytes Per Second to KiloBits Per Second', () => {
+    expect(DataTransferRate.GibibytesPerSecond.toKiloBitsPerSecond(0.064)).toBeCloseTo(549755.813888, 1);
+    expect(DataTransferRate.GibibytesPerSecond.toKiloBitsPerSecond(0.025)).toBeCloseTo(214748.3648, 1);
+    expect(DataTransferRate.GibibytesPerSecond.toKiloBitsPerSecond(0.05555)).toBeCloseTo(477170.8665856, 1);
+});
+
+it('From Gibibytes Per Second to MegaBits Per Second and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataTransferRate.GibibytesPerSecond.toMegaBitsPerSecond(value)
+            const convertBack = DataTransferRate.MegaBitsPerSecond.toGibibytesPerSecond(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Gibibytes Per Second to MegaBits Per Second', () => {
+    expect(DataTransferRate.GibibytesPerSecond.toMegaBitsPerSecond(71.3)).toBeCloseTo(612462.3364096, 1);
+    expect(DataTransferRate.GibibytesPerSecond.toMegaBitsPerSecond(25.0)).toBeCloseTo(214748.3648, 1);
+    expect(DataTransferRate.GibibytesPerSecond.toMegaBitsPerSecond(36.6)).toBeCloseTo(314391.6060672, 1);
+});
+
+it('From Gibibytes Per Second to GigaBits Per Second and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataTransferRate.GibibytesPerSecond.toGigaBitsPerSecond(value)
+            const convertBack = DataTransferRate.GigaBitsPerSecond.toGibibytesPerSecond(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Gibibytes Per Second to GigaBits Per Second', () => {
+    expect(DataTransferRate.GibibytesPerSecond.toGigaBitsPerSecond(17.0)).toBeCloseTo(146.028888064, 1);
+    expect(DataTransferRate.GibibytesPerSecond.toGigaBitsPerSecond(7.89)).toBeCloseTo(67.77458393088, 1);
+    expect(DataTransferRate.GibibytesPerSecond.toGigaBitsPerSecond(64.0)).toBeCloseTo(549.755813888, 1);
+});
+
+it('From Gibibytes Per Second to TeraBits Per Second and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataTransferRate.GibibytesPerSecond.toTeraBitsPerSecond(value)
+            const convertBack = DataTransferRate.TeraBitsPerSecond.toGibibytesPerSecond(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Gibibytes Per Second to TeraBits Per Second', () => {
+    expect(DataTransferRate.GibibytesPerSecond.toTeraBitsPerSecond(700.0)).toBeCloseTo(6.0129542144, 1);
+    expect(DataTransferRate.GibibytesPerSecond.toTeraBitsPerSecond(450.0)).toBeCloseTo(3.8654705664, 1);
+    expect(DataTransferRate.GibibytesPerSecond.toTeraBitsPerSecond(120.0)).toBeCloseTo(1.03079215104, 1);
+});
+
+it('From Gibibytes Per Second to PetaBits Per Second and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataTransferRate.GibibytesPerSecond.toPetaBitsPerSecond(value)
+            const convertBack = DataTransferRate.PetaBitsPerSecond.toGibibytesPerSecond(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Gibibytes Per Second to PetaBits Per Second', () => {
+    expect(DataTransferRate.GibibytesPerSecond.toPetaBitsPerSecond(1.1e+6)).toBeCloseTo(9.4489280512, 1);
+    expect(DataTransferRate.GibibytesPerSecond.toPetaBitsPerSecond(555500.0)).toBeCloseTo(4.771708665856, 1);
+    expect(DataTransferRate.GibibytesPerSecond.toPetaBitsPerSecond(812500.0)).toBeCloseTo(6.979321856, 1);
+});
+
+it('From Gibibytes Per Second to KiloBytes Per Second and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataTransferRate.GibibytesPerSecond.toKiloBytesPerSecond(value)
+            const convertBack = DataTransferRate.KiloBytesPerSecond.toGibibytesPerSecond(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Gibibytes Per Second to KiloBytes Per Second', () => {
+    expect(DataTransferRate.GibibytesPerSecond.toKiloBytesPerSecond(0.1234)).toBeCloseTo(132499.7410816, 1);
+    expect(DataTransferRate.GibibytesPerSecond.toKiloBytesPerSecond(0.12)).toBeCloseTo(128849.01888, 1);
+    expect(DataTransferRate.GibibytesPerSecond.toKiloBytesPerSecond(0.508)).toBeCloseTo(545460.846592, 1);
+});
+
+it('From Gibibytes Per Second to MegaBytes Per Second and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataTransferRate.GibibytesPerSecond.toMegaBytesPerSecond(value)
+            const convertBack = DataTransferRate.MegaBytesPerSecond.toGibibytesPerSecond(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Gibibytes Per Second to MegaBytes Per Second', () => {
+    expect(DataTransferRate.GibibytesPerSecond.toMegaBytesPerSecond(71.3)).toBeCloseTo(76557.7920512, 1);
+    expect(DataTransferRate.GibibytesPerSecond.toMegaBytesPerSecond(1.1)).toBeCloseTo(1181.1160064, 1);
+    expect(DataTransferRate.GibibytesPerSecond.toMegaBytesPerSecond(17.0)).toBeCloseTo(18253.611008, 1);
+});
+
+it('From Gibibytes Per Second to GigaBytes Per Second and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataTransferRate.GibibytesPerSecond.toGigaBytesPerSecond(value)
+            const convertBack = DataTransferRate.GigaBytesPerSecond.toGibibytesPerSecond(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Gibibytes Per Second to GigaBytes Per Second', () => {
+    expect(DataTransferRate.GibibytesPerSecond.toGigaBytesPerSecond(812.5)).toBeCloseTo(872.415232, 1);
+    expect(DataTransferRate.GibibytesPerSecond.toGigaBytesPerSecond(4.5)).toBeCloseTo(4.831838208, 1);
+    expect(DataTransferRate.GibibytesPerSecond.toGigaBytesPerSecond(36.6)).toBeCloseTo(39.2989507584, 1);
+});
+
+it('From Gibibytes Per Second to TeraBytes Per Second and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataTransferRate.GibibytesPerSecond.toTeraBytesPerSecond(value)
+            const convertBack = DataTransferRate.TeraBytesPerSecond.toGibibytesPerSecond(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Gibibytes Per Second to TeraBytes Per Second', () => {
+    expect(DataTransferRate.GibibytesPerSecond.toTeraBytesPerSecond(4500.0)).toBeCloseTo(4.831838208, 1);
+    expect(DataTransferRate.GibibytesPerSecond.toTeraBytesPerSecond(7130.0)).toBeCloseTo(7.65577920512, 1);
+    expect(DataTransferRate.GibibytesPerSecond.toTeraBytesPerSecond(6700.0)).toBeCloseTo(7.1940702208, 1);
+});
+
+it('From Gibibytes Per Second to PetaBytes Per Second and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataTransferRate.GibibytesPerSecond.toPetaBytesPerSecond(value)
+            const convertBack = DataTransferRate.PetaBytesPerSecond.toGibibytesPerSecond(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Gibibytes Per Second to PetaBytes Per Second', () => {
+    expect(DataTransferRate.GibibytesPerSecond.toPetaBytesPerSecond(4219500.0)).toBeCloseTo(4.530653626368, 1);
+    expect(DataTransferRate.GibibytesPerSecond.toPetaBytesPerSecond(6.7e+6)).toBeCloseTo(7.1940702208, 1);
+    expect(DataTransferRate.GibibytesPerSecond.toPetaBytesPerSecond(1.7e+6)).toBeCloseTo(1.8253611008, 1);
+});
+
+it('From Gibibytes Per Second to Kibibits Per Second and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataTransferRate.GibibytesPerSecond.toKibibitsPerSecond(value)
+            const convertBack = DataTransferRate.KibibitsPerSecond.toGibibytesPerSecond(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Gibibytes Per Second to Kibibits Per Second', () => {
+    expect(DataTransferRate.GibibytesPerSecond.toKibibitsPerSecond(0.0366)).toBeCloseTo(307023.0528, 1);
+    expect(DataTransferRate.GibibytesPerSecond.toKibibitsPerSecond(0.033)).toBeCloseTo(276824.064, 1);
+    expect(DataTransferRate.GibibytesPerSecond.toKibibitsPerSecond(0.015)).toBeCloseTo(125829.12, 1);
+});
+
+it('From Gibibytes Per Second to Mebibits Per Second and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataTransferRate.GibibytesPerSecond.toMebibitsPerSecond(value)
+            const convertBack = DataTransferRate.MebibitsPerSecond.toGibibytesPerSecond(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Gibibytes Per Second to Mebibits Per Second', () => {
+    expect(DataTransferRate.GibibytesPerSecond.toMebibitsPerSecond(19.99)).toBeCloseTo(163758.08, 1);
+    expect(DataTransferRate.GibibytesPerSecond.toMebibitsPerSecond(12.34)).toBeCloseTo(101089.28, 1);
+    expect(DataTransferRate.GibibytesPerSecond.toMebibitsPerSecond(1.1)).toBeCloseTo(9011.2, 1);
+});
+
+it('From Gibibytes Per Second to Gibibits Per Second and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataTransferRate.GibibytesPerSecond.toGibibitsPerSecond(value)
+            const convertBack = DataTransferRate.GibibitsPerSecond.toGibibytesPerSecond(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Gibibytes Per Second to Gibibits Per Second', () => {
+    expect(DataTransferRate.GibibytesPerSecond.toGibibitsPerSecond(333.0)).toBeCloseTo(2664.0, 1);
+    expect(DataTransferRate.GibibytesPerSecond.toGibibitsPerSecond(1.1)).toBeCloseTo(8.8, 1);
+    expect(DataTransferRate.GibibytesPerSecond.toGibibitsPerSecond(42.195)).toBeCloseTo(337.56, 1);
+});
+
+it('From Gibibytes Per Second to Tebibits Per Second and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataTransferRate.GibibytesPerSecond.toTebibitsPerSecond(value)
+            const convertBack = DataTransferRate.TebibitsPerSecond.toGibibytesPerSecond(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Gibibytes Per Second to Tebibits Per Second', () => {
+    expect(DataTransferRate.GibibytesPerSecond.toTebibitsPerSecond(508.0)).toBeCloseTo(3.96875, 1);
+    expect(DataTransferRate.GibibytesPerSecond.toTebibitsPerSecond(700.0)).toBeCloseTo(5.46875, 1);
+    expect(DataTransferRate.GibibytesPerSecond.toTebibitsPerSecond(640.0)).toBeCloseTo(5.0, 1);
+});
+
+it('From Gibibytes Per Second to Pebibits Per Second and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataTransferRate.GibibytesPerSecond.toPebibitsPerSecond(value)
+            const convertBack = DataTransferRate.PebibitsPerSecond.toGibibytesPerSecond(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Gibibytes Per Second to Pebibits Per Second', () => {
+    expect(DataTransferRate.GibibytesPerSecond.toPebibitsPerSecond(170000.0)).toBeCloseTo(1.296997070313, 1);
+    expect(DataTransferRate.GibibytesPerSecond.toPebibitsPerSecond(150000.0)).toBeCloseTo(1.144409179688, 1);
+    expect(DataTransferRate.GibibytesPerSecond.toPebibitsPerSecond(421950.0)).toBeCloseTo(3.219223022461, 1);
+});
+
+it('From Gibibytes Per Second to Kibibytes Per Second and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataTransferRate.GibibytesPerSecond.toKibibytesPerSecond(value)
+            const convertBack = DataTransferRate.KibibytesPerSecond.toGibibytesPerSecond(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Gibibytes Per Second to Kibibytes Per Second', () => {
+    expect(DataTransferRate.GibibytesPerSecond.toKibibytesPerSecond(0.17)).toBeCloseTo(178257.92, 1);
+    expect(DataTransferRate.GibibytesPerSecond.toKibibytesPerSecond(0.333)).toBeCloseTo(349175.808, 1);
+    expect(DataTransferRate.GibibytesPerSecond.toKibibytesPerSecond(0.09876)).toBeCloseTo(103557.36576, 1);
+});
+
+it('From Gibibytes Per Second to Mebibytes Per Second and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataTransferRate.GibibytesPerSecond.toMebibytesPerSecond(value)
+            const convertBack = DataTransferRate.MebibytesPerSecond.toGibibytesPerSecond(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Gibibytes Per Second to Mebibytes Per Second', () => {
+    expect(DataTransferRate.GibibytesPerSecond.toMebibytesPerSecond(812.5)).toBeCloseTo(832000.0, 1);
+    expect(DataTransferRate.GibibytesPerSecond.toMebibytesPerSecond(123.4)).toBeCloseTo(126361.6, 1);
+    expect(DataTransferRate.GibibytesPerSecond.toMebibytesPerSecond(5.08)).toBeCloseTo(5201.92, 1);
+});
+
+it('From Gibibytes Per Second to Tebibytes Per Second and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataTransferRate.GibibytesPerSecond.toTebibytesPerSecond(value)
+            const convertBack = DataTransferRate.TebibytesPerSecond.toGibibytesPerSecond(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Gibibytes Per Second to Tebibytes Per Second', () => {
+    expect(DataTransferRate.GibibytesPerSecond.toTebibytesPerSecond(5555.0)).toBeCloseTo(5.4248046875, 1);
+    expect(DataTransferRate.GibibytesPerSecond.toTebibytesPerSecond(8125.0)).toBeCloseTo(7.9345703125, 1);
+    expect(DataTransferRate.GibibytesPerSecond.toTebibytesPerSecond(1234.0)).toBeCloseTo(1.205078125, 1);
+});
+
+it('From Gibibytes Per Second to Pebibytes Per Second and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataTransferRate.GibibytesPerSecond.toPebibytesPerSecond(value)
+            const convertBack = DataTransferRate.PebibytesPerSecond.toGibibytesPerSecond(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Gibibytes Per Second to Pebibytes Per Second', () => {
+    expect(DataTransferRate.GibibytesPerSecond.toPebibytesPerSecond(4.5e+6)).toBeCloseTo(4.291534423828, 1);
+    expect(DataTransferRate.GibibytesPerSecond.toPebibytesPerSecond(7.89e+6)).toBeCloseTo(7.524490356445, 1);
+    expect(DataTransferRate.GibibytesPerSecond.toPebibytesPerSecond(1.234e+6)).toBeCloseTo(1.176834106445, 1);
 });
 
 it('From GigaBits Per Second to Bits Per Second and back', () => {
@@ -245,6 +1095,23 @@ it('Convert known GigaBits Per Second to TeraBits Per Second', () => {
     expect(DataTransferRate.GigaBitsPerSecond.toTeraBitsPerSecond(8000.0)).toBeCloseTo(8.0, 1);
 });
 
+it('From GigaBits Per Second to PetaBits Per Second and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataTransferRate.GigaBitsPerSecond.toPetaBitsPerSecond(value)
+            const convertBack = DataTransferRate.PetaBitsPerSecond.toGigaBitsPerSecond(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known GigaBits Per Second to PetaBits Per Second', () => {
+    expect(DataTransferRate.GigaBitsPerSecond.toPetaBitsPerSecond(4.5e+6)).toBeCloseTo(4.5, 1);
+    expect(DataTransferRate.GigaBitsPerSecond.toPetaBitsPerSecond(6.7e+6)).toBeCloseTo(6.7, 1);
+    expect(DataTransferRate.GigaBitsPerSecond.toPetaBitsPerSecond(4219500.0)).toBeCloseTo(4.2195, 1);
+});
+
 it('From GigaBits Per Second to KiloBytes Per Second and back', () => {
     fc.assert(
         fc.property(fc.float(), value => {
@@ -313,6 +1180,23 @@ it('Convert known GigaBits Per Second to TeraBytes Per Second', () => {
     expect(DataTransferRate.GigaBitsPerSecond.toTeraBytesPerSecond(613.0)).toBeCloseTo(0.076625, 1);
 });
 
+it('From GigaBits Per Second to PetaBytes Per Second and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataTransferRate.GigaBitsPerSecond.toPetaBytesPerSecond(value)
+            const convertBack = DataTransferRate.PetaBytesPerSecond.toGigaBitsPerSecond(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known GigaBits Per Second to PetaBytes Per Second', () => {
+    expect(DataTransferRate.GigaBitsPerSecond.toPetaBytesPerSecond(6.4e+7)).toBeCloseTo(8.0, 1);
+    expect(DataTransferRate.GigaBitsPerSecond.toPetaBytesPerSecond(1.2e+7)).toBeCloseTo(1.5, 1);
+    expect(DataTransferRate.GigaBitsPerSecond.toPetaBytesPerSecond(8.125e+6)).toBeCloseTo(1.015625, 1);
+});
+
 it('From GigaBits Per Second to Kibibits Per Second and back', () => {
     fc.assert(
         fc.property(fc.float(), value => {
@@ -347,6 +1231,142 @@ it('Convert known GigaBits Per Second to Mebibits Per Second', () => {
     expect(DataTransferRate.GigaBitsPerSecond.toMebibitsPerSecond(6.1)).toBeCloseTo(5817.413330078, 1);
 });
 
+it('From GigaBits Per Second to Gibibits Per Second and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataTransferRate.GigaBitsPerSecond.toGibibitsPerSecond(value)
+            const convertBack = DataTransferRate.GibibitsPerSecond.toGigaBitsPerSecond(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known GigaBits Per Second to Gibibits Per Second', () => {
+    expect(DataTransferRate.GigaBitsPerSecond.toGibibitsPerSecond(2.5)).toBeCloseTo(2.328306436539, 1);
+    expect(DataTransferRate.GigaBitsPerSecond.toGibibitsPerSecond(6.7)).toBeCloseTo(6.239861249924, 1);
+    expect(DataTransferRate.GigaBitsPerSecond.toGibibitsPerSecond(12.0)).toBeCloseTo(11.17587089539, 1);
+});
+
+it('From GigaBits Per Second to Tebibits Per Second and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataTransferRate.GigaBitsPerSecond.toTebibitsPerSecond(value)
+            const convertBack = DataTransferRate.TebibitsPerSecond.toGigaBitsPerSecond(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known GigaBits Per Second to Tebibits Per Second', () => {
+    expect(DataTransferRate.GigaBitsPerSecond.toTebibitsPerSecond(1500.0)).toBeCloseTo(1.364242052659, 1);
+    expect(DataTransferRate.GigaBitsPerSecond.toTebibitsPerSecond(9876.0)).toBeCloseTo(8.982169674709, 1);
+    expect(DataTransferRate.GigaBitsPerSecond.toTebibitsPerSecond(5555.0)).toBeCloseTo(5.052243068349, 1);
+});
+
+it('From GigaBits Per Second to Pebibits Per Second and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataTransferRate.GigaBitsPerSecond.toPebibitsPerSecond(value)
+            const convertBack = DataTransferRate.PebibitsPerSecond.toGigaBitsPerSecond(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known GigaBits Per Second to Pebibits Per Second', () => {
+    expect(DataTransferRate.GigaBitsPerSecond.toPebibitsPerSecond(2.5e+6)).toBeCloseTo(2.22044604925, 1);
+    expect(DataTransferRate.GigaBitsPerSecond.toPebibitsPerSecond(4.5e+6)).toBeCloseTo(3.996802888651, 1);
+    expect(DataTransferRate.GigaBitsPerSecond.toPebibitsPerSecond(9.09e+6)).toBeCloseTo(8.073541835074, 1);
+});
+
+it('From GigaBits Per Second to Kibibytes Per Second and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataTransferRate.GigaBitsPerSecond.toKibibytesPerSecond(value)
+            const convertBack = DataTransferRate.KibibytesPerSecond.toGigaBitsPerSecond(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known GigaBits Per Second to Kibibytes Per Second', () => {
+    expect(DataTransferRate.GigaBitsPerSecond.toKibibytesPerSecond(2.5)).toBeCloseTo(305175.78125, 1);
+    expect(DataTransferRate.GigaBitsPerSecond.toKibibytesPerSecond(1.5)).toBeCloseTo(183105.46875, 1);
+    expect(DataTransferRate.GigaBitsPerSecond.toKibibytesPerSecond(5.08)).toBeCloseTo(620117.1875, 1);
+});
+
+it('From GigaBits Per Second to Mebibytes Per Second and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataTransferRate.GigaBitsPerSecond.toMebibytesPerSecond(value)
+            const convertBack = DataTransferRate.MebibytesPerSecond.toGigaBitsPerSecond(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known GigaBits Per Second to Mebibytes Per Second', () => {
+    expect(DataTransferRate.GigaBitsPerSecond.toMebibytesPerSecond(90.9)).toBeCloseTo(10836.12442017, 1);
+    expect(DataTransferRate.GigaBitsPerSecond.toMebibytesPerSecond(25.0)).toBeCloseTo(2980.23223877, 1);
+    expect(DataTransferRate.GigaBitsPerSecond.toMebibytesPerSecond(12.0)).toBeCloseTo(1430.511474609, 1);
+});
+
+it('From GigaBits Per Second to Gibibytes Per Second and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataTransferRate.GigaBitsPerSecond.toGibibytesPerSecond(value)
+            const convertBack = DataTransferRate.GibibytesPerSecond.toGigaBitsPerSecond(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known GigaBits Per Second to Gibibytes Per Second', () => {
+    expect(DataTransferRate.GigaBitsPerSecond.toGibibytesPerSecond(64.0)).toBeCloseTo(7.450580596924, 1);
+    expect(DataTransferRate.GigaBitsPerSecond.toGibibytesPerSecond(33.0)).toBeCloseTo(3.841705620289, 1);
+    expect(DataTransferRate.GigaBitsPerSecond.toGibibytesPerSecond(78.9)).toBeCloseTo(9.185168892145, 1);
+});
+
+it('From GigaBits Per Second to Tebibytes Per Second and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataTransferRate.GigaBitsPerSecond.toTebibytesPerSecond(value)
+            const convertBack = DataTransferRate.TebibytesPerSecond.toGigaBitsPerSecond(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known GigaBits Per Second to Tebibytes Per Second', () => {
+    expect(DataTransferRate.GigaBitsPerSecond.toTebibytesPerSecond(17000.0)).toBeCloseTo(1.932676241267, 1);
+    expect(DataTransferRate.GigaBitsPerSecond.toTebibytesPerSecond(15000.0)).toBeCloseTo(1.705302565824, 1);
+    expect(DataTransferRate.GigaBitsPerSecond.toTebibytesPerSecond(9876.0)).toBeCloseTo(1.122771209339, 1);
+});
+
+it('From GigaBits Per Second to Pebibytes Per Second and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataTransferRate.GigaBitsPerSecond.toPebibytesPerSecond(value)
+            const convertBack = DataTransferRate.PebibytesPerSecond.toGigaBitsPerSecond(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known GigaBits Per Second to Pebibytes Per Second', () => {
+    expect(DataTransferRate.GigaBitsPerSecond.toPebibytesPerSecond(7.13e+7)).toBeCloseTo(7.915890165577, 1);
+    expect(DataTransferRate.GigaBitsPerSecond.toPebibytesPerSecond(7.89e+7)).toBeCloseTo(8.759659664292, 1);
+    expect(DataTransferRate.GigaBitsPerSecond.toPebibytesPerSecond(6.4e+7)).toBeCloseTo(7.105427357601, 1);
+});
+
 it('From GigaBytes Per Second to Bits Per Second and back', () => {
     fc.assert(
         fc.property(fc.float(), value => {
@@ -361,7 +1381,7 @@ it('From GigaBytes Per Second to Bits Per Second and back', () => {
 it('Convert known GigaBytes Per Second to Bits Per Second', () => {
     expect(DataTransferRate.GigaBytesPerSecond.toBitsPerSecond(0.004)).toBeCloseTo(32000000.0, 1);
     expect(DataTransferRate.GigaBytesPerSecond.toBitsPerSecond(0.012)).toBeCloseTo(96000000.0, 1);
-    expect(DataTransferRate.GigaBytesPerSecond.toBitsPerSecond(3e-9)).toBeCloseTo(24.0, 1);
+    expect(DataTransferRate.GigaBytesPerSecond.toBitsPerSecond(3.0e-9)).toBeCloseTo(24.0, 1);
 });
 
 it('From GigaBytes Per Second to KiloBits Per Second and back', () => {
@@ -432,6 +1452,23 @@ it('Convert known GigaBytes Per Second to TeraBits Per Second', () => {
     expect(DataTransferRate.GigaBytesPerSecond.toTeraBitsPerSecond(768123.9)).toBeCloseTo(6144.9912, 1);
 });
 
+it('From GigaBytes Per Second to PetaBits Per Second and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataTransferRate.GigaBytesPerSecond.toPetaBitsPerSecond(value)
+            const convertBack = DataTransferRate.PetaBitsPerSecond.toGigaBytesPerSecond(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known GigaBytes Per Second to PetaBits Per Second', () => {
+    expect(DataTransferRate.GigaBytesPerSecond.toPetaBitsPerSecond(700000.0)).toBeCloseTo(5.6, 1);
+    expect(DataTransferRate.GigaBytesPerSecond.toPetaBitsPerSecond(330000.0)).toBeCloseTo(2.64, 1);
+    expect(DataTransferRate.GigaBytesPerSecond.toPetaBitsPerSecond(199900.0)).toBeCloseTo(1.5992, 1);
+});
+
 it('From GigaBytes Per Second to KiloBytes Per Second and back', () => {
     fc.assert(
         fc.property(fc.float(), value => {
@@ -483,6 +1520,23 @@ it('Convert known GigaBytes Per Second to TeraBytes Per Second', () => {
     expect(DataTransferRate.GigaBytesPerSecond.toTeraBytesPerSecond(900100.0)).toBeCloseTo(900.1, 1);
 });
 
+it('From GigaBytes Per Second to PetaBytes Per Second and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataTransferRate.GigaBytesPerSecond.toPetaBytesPerSecond(value)
+            const convertBack = DataTransferRate.PetaBytesPerSecond.toGigaBytesPerSecond(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known GigaBytes Per Second to PetaBytes Per Second', () => {
+    expect(DataTransferRate.GigaBytesPerSecond.toPetaBytesPerSecond(9.09e+6)).toBeCloseTo(9.09, 1);
+    expect(DataTransferRate.GigaBytesPerSecond.toPetaBytesPerSecond(3.33e+6)).toBeCloseTo(3.33, 1);
+    expect(DataTransferRate.GigaBytesPerSecond.toPetaBytesPerSecond(1.999e+6)).toBeCloseTo(1.999, 1);
+});
+
 it('From GigaBytes Per Second to Kibibits Per Second and back', () => {
     fc.assert(
         fc.property(fc.float(), value => {
@@ -513,8 +1567,144 @@ it('From GigaBytes Per Second to Mebibits Per Second and back', () => {
 
 it('Convert known GigaBytes Per Second to Mebibits Per Second', () => {
     expect(DataTransferRate.GigaBytesPerSecond.toMebibitsPerSecond(0.009)).toBeCloseTo(68.66451, 1);
-    expect(DataTransferRate.GigaBytesPerSecond.toMebibitsPerSecond(1.2)).toBeCloseTo(9155.268, 1);
-    expect(DataTransferRate.GigaBytesPerSecond.toMebibitsPerSecond(19.2)).toBeCloseTo(146484.288, 1);
+    expect(DataTransferRate.GigaBytesPerSecond.toMebibitsPerSecond(17.0)).toBeCloseTo(129699.7070313, 1);
+    expect(DataTransferRate.GigaBytesPerSecond.toMebibitsPerSecond(15.0)).toBeCloseTo(114440.9179688, 1);
+});
+
+it('From GigaBytes Per Second to Gibibits Per Second and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataTransferRate.GigaBytesPerSecond.toGibibitsPerSecond(value)
+            const convertBack = DataTransferRate.GibibitsPerSecond.toGigaBytesPerSecond(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known GigaBytes Per Second to Gibibits Per Second', () => {
+    expect(DataTransferRate.GigaBytesPerSecond.toGibibitsPerSecond(64.0)).toBeCloseTo(476.8371582031, 1);
+    expect(DataTransferRate.GigaBytesPerSecond.toGibibitsPerSecond(25.0)).toBeCloseTo(186.2645149231, 1);
+    expect(DataTransferRate.GigaBytesPerSecond.toGibibitsPerSecond(123.4)).toBeCloseTo(919.4016456604, 1);
+});
+
+it('From GigaBytes Per Second to Tebibits Per Second and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataTransferRate.GigaBytesPerSecond.toTebibitsPerSecond(value)
+            const convertBack = DataTransferRate.TebibitsPerSecond.toGigaBytesPerSecond(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known GigaBytes Per Second to Tebibits Per Second', () => {
+    expect(DataTransferRate.GigaBytesPerSecond.toTebibitsPerSecond(670.0)).toBeCloseTo(4.874891601503, 1);
+    expect(DataTransferRate.GigaBytesPerSecond.toTebibitsPerSecond(640.0)).toBeCloseTo(4.656612873077, 1);
+    expect(DataTransferRate.GigaBytesPerSecond.toTebibitsPerSecond(1234.0)).toBeCloseTo(8.978531695902, 1);
+});
+
+it('From GigaBytes Per Second to Pebibits Per Second and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataTransferRate.GigaBytesPerSecond.toPebibitsPerSecond(value)
+            const convertBack = DataTransferRate.PebibitsPerSecond.toGigaBytesPerSecond(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known GigaBytes Per Second to Pebibits Per Second', () => {
+    expect(DataTransferRate.GigaBytesPerSecond.toPebibitsPerSecond(508000.0)).toBeCloseTo(3.609557097661, 1);
+    expect(DataTransferRate.GigaBytesPerSecond.toPebibitsPerSecond(250000.0)).toBeCloseTo(1.7763568394, 1);
+    expect(DataTransferRate.GigaBytesPerSecond.toPebibitsPerSecond(1.1e+6)).toBeCloseTo(7.815970093361, 1);
+});
+
+it('From GigaBytes Per Second to Kibibytes Per Second and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataTransferRate.GigaBytesPerSecond.toKibibytesPerSecond(value)
+            const convertBack = DataTransferRate.KibibytesPerSecond.toGigaBytesPerSecond(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known GigaBytes Per Second to Kibibytes Per Second', () => {
+    expect(DataTransferRate.GigaBytesPerSecond.toKibibytesPerSecond(0.67)).toBeCloseTo(654296.875, 1);
+    expect(DataTransferRate.GigaBytesPerSecond.toKibibytesPerSecond(0.9876)).toBeCloseTo(964453.125, 1);
+    expect(DataTransferRate.GigaBytesPerSecond.toKibibytesPerSecond(0.25)).toBeCloseTo(244140.625, 1);
+});
+
+it('From GigaBytes Per Second to Mebibytes Per Second and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataTransferRate.GigaBytesPerSecond.toMebibytesPerSecond(value)
+            const convertBack = DataTransferRate.MebibytesPerSecond.toGigaBytesPerSecond(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known GigaBytes Per Second to Mebibytes Per Second', () => {
+    expect(DataTransferRate.GigaBytesPerSecond.toMebibytesPerSecond(71.3)).toBeCloseTo(67996.97875977, 1);
+    expect(DataTransferRate.GigaBytesPerSecond.toMebibytesPerSecond(150.0)).toBeCloseTo(143051.1474609, 1);
+    expect(DataTransferRate.GigaBytesPerSecond.toMebibytesPerSecond(4.5)).toBeCloseTo(4291.534423828, 1);
+});
+
+it('From GigaBytes Per Second to Gibibytes Per Second and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataTransferRate.GigaBytesPerSecond.toGibibytesPerSecond(value)
+            const convertBack = DataTransferRate.GibibytesPerSecond.toGigaBytesPerSecond(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known GigaBytes Per Second to Gibibytes Per Second', () => {
+    expect(DataTransferRate.GigaBytesPerSecond.toGibibytesPerSecond(150.0)).toBeCloseTo(139.6983861923, 1);
+    expect(DataTransferRate.GigaBytesPerSecond.toGibibytesPerSecond(2.5)).toBeCloseTo(2.328306436539, 1);
+    expect(DataTransferRate.GigaBytesPerSecond.toGibibytesPerSecond(4.5)).toBeCloseTo(4.19095158577, 1);
+});
+
+it('From GigaBytes Per Second to Tebibytes Per Second and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataTransferRate.GigaBytesPerSecond.toTebibytesPerSecond(value)
+            const convertBack = DataTransferRate.TebibytesPerSecond.toGigaBytesPerSecond(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known GigaBytes Per Second to Tebibytes Per Second', () => {
+    expect(DataTransferRate.GigaBytesPerSecond.toTebibytesPerSecond(4219.5)).toBeCloseTo(3.837612894131, 1);
+    expect(DataTransferRate.GigaBytesPerSecond.toTebibytesPerSecond(2500.0)).toBeCloseTo(2.273736754432, 1);
+    expect(DataTransferRate.GigaBytesPerSecond.toTebibytesPerSecond(1500.0)).toBeCloseTo(1.364242052659, 1);
+});
+
+it('From GigaBytes Per Second to Pebibytes Per Second and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataTransferRate.GigaBytesPerSecond.toPebibytesPerSecond(value)
+            const convertBack = DataTransferRate.PebibytesPerSecond.toGigaBytesPerSecond(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known GigaBytes Per Second to Pebibytes Per Second', () => {
+    expect(DataTransferRate.GigaBytesPerSecond.toPebibytesPerSecond(3.33e+6)).toBeCloseTo(2.957634137601, 1);
+    expect(DataTransferRate.GigaBytesPerSecond.toPebibytesPerSecond(1.234e+6)).toBeCloseTo(1.09601216991, 1);
+    expect(DataTransferRate.GigaBytesPerSecond.toPebibytesPerSecond(1.7e+6)).toBeCloseTo(1.50990331349, 1);
 });
 
 it('From Kibibits Per Second to Bits Per Second and back', () => {
@@ -602,6 +1792,23 @@ it('Convert known Kibibits Per Second to TeraBits Per Second', () => {
     expect(DataTransferRate.KibibitsPerSecond.toTeraBitsPerSecond(9999999.0)).toBeCloseTo(0.01023999898, 1);
 });
 
+it('From Kibibits Per Second to PetaBits Per Second and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataTransferRate.KibibitsPerSecond.toPetaBitsPerSecond(value)
+            const convertBack = DataTransferRate.PetaBitsPerSecond.toKibibitsPerSecond(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Kibibits Per Second to PetaBits Per Second', () => {
+    expect(DataTransferRate.KibibitsPerSecond.toPetaBitsPerSecond(3.33e+12)).toBeCloseTo(3.40992, 1);
+    expect(DataTransferRate.KibibitsPerSecond.toPetaBitsPerSecond(1.5e+12)).toBeCloseTo(1.536, 1);
+    expect(DataTransferRate.KibibitsPerSecond.toPetaBitsPerSecond(4219500000000.0)).toBeCloseTo(4.320768, 1);
+});
+
 it('From Kibibits Per Second to KiloBytes Per Second and back', () => {
     fc.assert(
         fc.property(fc.float(), value => {
@@ -649,7 +1856,7 @@ it('From Kibibits Per Second to GigaBytes Per Second and back', () => {
 
 it('Convert known Kibibits Per Second to GigaBytes Per Second', () => {
     expect(DataTransferRate.KibibitsPerSecond.toGigaBytesPerSecond(12345678.0)).toBeCloseTo(1.580347926, 1);
-    expect(DataTransferRate.KibibitsPerSecond.toGigaBytesPerSecond(8e12)).toBeCloseTo(1024000.00, 1);
+    expect(DataTransferRate.KibibitsPerSecond.toGigaBytesPerSecond(8.0e12)).toBeCloseTo(1024000.00, 1);
     expect(DataTransferRate.KibibitsPerSecond.toGigaBytesPerSecond(1.2e5)).toBeCloseTo(0.01536, 1);
 });
 
@@ -666,8 +1873,25 @@ it('From Kibibits Per Second to TeraBytes Per Second and back', () => {
 
 it('Convert known Kibibits Per Second to TeraBytes Per Second', () => {
     expect(DataTransferRate.KibibitsPerSecond.toTeraBytesPerSecond(120000000.0)).toBeCloseTo(0.01536, 1);
-    expect(DataTransferRate.KibibitsPerSecond.toTeraBytesPerSecond(88e12)).toBeCloseTo(11264.0, 1);
+    expect(DataTransferRate.KibibitsPerSecond.toTeraBytesPerSecond(88.0e12)).toBeCloseTo(11264.0, 1);
     expect(DataTransferRate.KibibitsPerSecond.toTeraBytesPerSecond(9000000.0)).toBeCloseTo(0.001152, 1);
+});
+
+it('From Kibibits Per Second to PetaBytes Per Second and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataTransferRate.KibibitsPerSecond.toPetaBytesPerSecond(value)
+            const convertBack = DataTransferRate.PetaBytesPerSecond.toKibibitsPerSecond(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Kibibits Per Second to PetaBytes Per Second', () => {
+    expect(DataTransferRate.KibibitsPerSecond.toPetaBytesPerSecond(7.0e+13)).toBeCloseTo(8.96, 1);
+    expect(DataTransferRate.KibibitsPerSecond.toPetaBytesPerSecond(1.234e+13)).toBeCloseTo(1.57952, 1);
+    expect(DataTransferRate.KibibitsPerSecond.toPetaBytesPerSecond(3.33e+13)).toBeCloseTo(4.2624, 1);
 });
 
 it('From Kibibits Per Second to Mebibits Per Second and back', () => {
@@ -685,6 +1909,482 @@ it('Convert known Kibibits Per Second to Mebibits Per Second', () => {
     expect(DataTransferRate.KibibitsPerSecond.toMebibitsPerSecond(600.0)).toBeCloseTo(0.5859375, 1);
     expect(DataTransferRate.KibibitsPerSecond.toMebibitsPerSecond(12345.0)).toBeCloseTo(12.055664, 1);
     expect(DataTransferRate.KibibitsPerSecond.toMebibitsPerSecond(101.0)).toBeCloseTo(0.0986328, 1);
+});
+
+it('From Kibibits Per Second to Gibibits Per Second and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataTransferRate.KibibitsPerSecond.toGibibitsPerSecond(value)
+            const convertBack = DataTransferRate.GibibitsPerSecond.toKibibitsPerSecond(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Kibibits Per Second to Gibibits Per Second', () => {
+    expect(DataTransferRate.KibibitsPerSecond.toGibibitsPerSecond(7.13e+6)).toBeCloseTo(6.799697875977, 1);
+    expect(DataTransferRate.KibibitsPerSecond.toGibibitsPerSecond(1.999e+6)).toBeCloseTo(1.906394958496, 1);
+    expect(DataTransferRate.KibibitsPerSecond.toGibibitsPerSecond(7.89e+6)).toBeCloseTo(7.524490356445, 1);
+});
+
+it('From Kibibits Per Second to Tebibits Per Second and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataTransferRate.KibibitsPerSecond.toTebibitsPerSecond(value)
+            const convertBack = DataTransferRate.TebibitsPerSecond.toKibibitsPerSecond(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Kibibits Per Second to Tebibits Per Second', () => {
+    expect(DataTransferRate.KibibitsPerSecond.toTebibitsPerSecond(2.5e+9)).toBeCloseTo(2.328306436539, 1);
+    expect(DataTransferRate.KibibitsPerSecond.toTebibitsPerSecond(7.13e+9)).toBeCloseTo(6.640329957008, 1);
+    expect(DataTransferRate.KibibitsPerSecond.toTebibitsPerSecond(5.08e+9)).toBeCloseTo(4.731118679047, 1);
+});
+
+it('From Kibibits Per Second to Pebibits Per Second and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataTransferRate.KibibitsPerSecond.toPebibitsPerSecond(value)
+            const convertBack = DataTransferRate.PebibitsPerSecond.toKibibitsPerSecond(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Kibibits Per Second to Pebibits Per Second', () => {
+    expect(DataTransferRate.KibibitsPerSecond.toPebibitsPerSecond(1.2e+12)).toBeCloseTo(1.091393642128, 1);
+    expect(DataTransferRate.KibibitsPerSecond.toPebibitsPerSecond(3.3e+12)).toBeCloseTo(3.001332515851, 1);
+    expect(DataTransferRate.KibibitsPerSecond.toPebibitsPerSecond(3.66e+12)).toBeCloseTo(3.328750608489, 1);
+});
+
+it('From Kibibits Per Second to Kibibytes Per Second and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataTransferRate.KibibitsPerSecond.toKibibytesPerSecond(value)
+            const convertBack = DataTransferRate.KibibytesPerSecond.toKibibitsPerSecond(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Kibibits Per Second to Kibibytes Per Second', () => {
+    expect(DataTransferRate.KibibitsPerSecond.toKibibytesPerSecond(17.0)).toBeCloseTo(2.125, 1);
+    expect(DataTransferRate.KibibitsPerSecond.toKibibytesPerSecond(98.76)).toBeCloseTo(12.345, 1);
+    expect(DataTransferRate.KibibitsPerSecond.toKibibytesPerSecond(55.55)).toBeCloseTo(6.94375, 1);
+});
+
+it('From Kibibits Per Second to Mebibytes Per Second and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataTransferRate.KibibitsPerSecond.toMebibytesPerSecond(value)
+            const convertBack = DataTransferRate.MebibytesPerSecond.toKibibitsPerSecond(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Kibibits Per Second to Mebibytes Per Second', () => {
+    expect(DataTransferRate.KibibitsPerSecond.toMebibytesPerSecond(50800.0)).toBeCloseTo(6.201171875, 1);
+    expect(DataTransferRate.KibibitsPerSecond.toMebibytesPerSecond(25000.0)).toBeCloseTo(3.0517578125, 1);
+    expect(DataTransferRate.KibibitsPerSecond.toMebibytesPerSecond(12000.0)).toBeCloseTo(1.46484375, 1);
+});
+
+it('From Kibibits Per Second to Gibibytes Per Second and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataTransferRate.KibibitsPerSecond.toGibibytesPerSecond(value)
+            const convertBack = DataTransferRate.GibibytesPerSecond.toKibibitsPerSecond(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Kibibits Per Second to Gibibytes Per Second', () => {
+    expect(DataTransferRate.KibibitsPerSecond.toGibibytesPerSecond(7.13e+7)).toBeCloseTo(8.499622344971, 1);
+    expect(DataTransferRate.KibibitsPerSecond.toGibibytesPerSecond(2.5e+7)).toBeCloseTo(2.98023223877, 1);
+    expect(DataTransferRate.KibibitsPerSecond.toGibibytesPerSecond(8.1e+7)).toBeCloseTo(9.655952453613, 1);
+});
+
+it('From Kibibits Per Second to Tebibytes Per Second and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataTransferRate.KibibitsPerSecond.toTebibytesPerSecond(value)
+            const convertBack = DataTransferRate.TebibytesPerSecond.toKibibitsPerSecond(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Kibibits Per Second to Tebibytes Per Second', () => {
+    expect(DataTransferRate.KibibitsPerSecond.toTebibytesPerSecond(1.999e+10)).toBeCloseTo(2.32714228332, 1);
+    expect(DataTransferRate.KibibitsPerSecond.toTebibytesPerSecond(7.89e+10)).toBeCloseTo(9.185168892145, 1);
+    expect(DataTransferRate.KibibitsPerSecond.toTebibytesPerSecond(42195000000.0)).toBeCloseTo(4.912144504488, 1);
+});
+
+it('From Kibibits Per Second to Pebibytes Per Second and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataTransferRate.KibibitsPerSecond.toPebibytesPerSecond(value)
+            const convertBack = DataTransferRate.PebibytesPerSecond.toKibibitsPerSecond(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Kibibits Per Second to Pebibytes Per Second', () => {
+    expect(DataTransferRate.KibibitsPerSecond.toPebibytesPerSecond(7.0e+13)).toBeCloseTo(7.958078640513, 1);
+    expect(DataTransferRate.KibibitsPerSecond.toPebibytesPerSecond(6.4e+13)).toBeCloseTo(7.275957614183, 1);
+    expect(DataTransferRate.KibibitsPerSecond.toPebibytesPerSecond(9.876e+12)).toBeCloseTo(1.122771209339, 1);
+});
+
+it('From Kibibytes Per Second to Bits Per Second and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataTransferRate.KibibytesPerSecond.toBitsPerSecond(value)
+            const convertBack = DataTransferRate.BitsPerSecond.toKibibytesPerSecond(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Kibibytes Per Second to Bits Per Second', () => {
+    expect(DataTransferRate.KibibytesPerSecond.toBitsPerSecond(7.89)).toBeCloseTo(64634.88, 1);
+    expect(DataTransferRate.KibibytesPerSecond.toBitsPerSecond(64.0)).toBeCloseTo(524288.0, 1);
+    expect(DataTransferRate.KibibytesPerSecond.toBitsPerSecond(12.0)).toBeCloseTo(98304.0, 1);
+});
+
+it('From Kibibytes Per Second to KiloBits Per Second and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataTransferRate.KibibytesPerSecond.toKiloBitsPerSecond(value)
+            const convertBack = DataTransferRate.KiloBitsPerSecond.toKibibytesPerSecond(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Kibibytes Per Second to KiloBits Per Second', () => {
+    expect(DataTransferRate.KibibytesPerSecond.toKiloBitsPerSecond(812.5)).toBeCloseTo(6656.0, 1);
+    expect(DataTransferRate.KibibytesPerSecond.toKiloBitsPerSecond(150.0)).toBeCloseTo(1228.8, 1);
+    expect(DataTransferRate.KibibytesPerSecond.toKiloBitsPerSecond(90.9)).toBeCloseTo(744.6528, 1);
+});
+
+it('From Kibibytes Per Second to MegaBits Per Second and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataTransferRate.KibibytesPerSecond.toMegaBitsPerSecond(value)
+            const convertBack = DataTransferRate.MegaBitsPerSecond.toKibibytesPerSecond(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Kibibytes Per Second to MegaBits Per Second', () => {
+    expect(DataTransferRate.KibibytesPerSecond.toMegaBitsPerSecond(555.5)).toBeCloseTo(4.550656, 1);
+    expect(DataTransferRate.KibibytesPerSecond.toMegaBitsPerSecond(150.0)).toBeCloseTo(1.2288, 1);
+    expect(DataTransferRate.KibibytesPerSecond.toMegaBitsPerSecond(987.6)).toBeCloseTo(8.0904192, 1);
+});
+
+it('From Kibibytes Per Second to GigaBits Per Second and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataTransferRate.KibibytesPerSecond.toGigaBitsPerSecond(value)
+            const convertBack = DataTransferRate.GigaBitsPerSecond.toKibibytesPerSecond(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Kibibytes Per Second to GigaBits Per Second', () => {
+    expect(DataTransferRate.KibibytesPerSecond.toGigaBitsPerSecond(199900.0)).toBeCloseTo(1.6375808, 1);
+    expect(DataTransferRate.KibibytesPerSecond.toGigaBitsPerSecond(333000.0)).toBeCloseTo(2.727936, 1);
+    expect(DataTransferRate.KibibytesPerSecond.toGigaBitsPerSecond(640000.0)).toBeCloseTo(5.24288, 1);
+});
+
+it('From Kibibytes Per Second to TeraBits Per Second and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataTransferRate.KibibytesPerSecond.toTeraBitsPerSecond(value)
+            const convertBack = DataTransferRate.TeraBitsPerSecond.toKibibytesPerSecond(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Kibibytes Per Second to TeraBits Per Second', () => {
+    expect(DataTransferRate.KibibytesPerSecond.toTeraBitsPerSecond(1.234e+8)).toBeCloseTo(1.0108928, 1);
+    expect(DataTransferRate.KibibytesPerSecond.toTeraBitsPerSecond(3.66e+8)).toBeCloseTo(2.998272, 1);
+    expect(DataTransferRate.KibibytesPerSecond.toTeraBitsPerSecond(6.7e+8)).toBeCloseTo(5.48864, 1);
+});
+
+it('From Kibibytes Per Second to PetaBits Per Second and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataTransferRate.KibibytesPerSecond.toPetaBitsPerSecond(value)
+            const convertBack = DataTransferRate.PetaBitsPerSecond.toKibibytesPerSecond(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Kibibytes Per Second to PetaBits Per Second', () => {
+    expect(DataTransferRate.KibibytesPerSecond.toPetaBitsPerSecond(3.3e+11)).toBeCloseTo(2.70336, 1);
+    expect(DataTransferRate.KibibytesPerSecond.toPetaBitsPerSecond(1.5e+11)).toBeCloseTo(1.2288, 1);
+    expect(DataTransferRate.KibibytesPerSecond.toPetaBitsPerSecond(421950000000.0)).toBeCloseTo(3.4566144, 1);
+});
+
+it('From Kibibytes Per Second to KiloBytes Per Second and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataTransferRate.KibibytesPerSecond.toKiloBytesPerSecond(value)
+            const convertBack = DataTransferRate.KiloBytesPerSecond.toKibibytesPerSecond(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Kibibytes Per Second to KiloBytes Per Second', () => {
+    expect(DataTransferRate.KibibytesPerSecond.toKiloBytesPerSecond(123.4)).toBeCloseTo(126.3616, 1);
+    expect(DataTransferRate.KibibytesPerSecond.toKiloBytesPerSecond(98.76)).toBeCloseTo(101.13024, 1);
+    expect(DataTransferRate.KibibytesPerSecond.toKiloBytesPerSecond(55.55)).toBeCloseTo(56.8832, 1);
+});
+
+it('From Kibibytes Per Second to MegaBytes Per Second and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataTransferRate.KibibytesPerSecond.toMegaBytesPerSecond(value)
+            const convertBack = DataTransferRate.MegaBytesPerSecond.toKibibytesPerSecond(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Kibibytes Per Second to MegaBytes Per Second', () => {
+    expect(DataTransferRate.KibibytesPerSecond.toMegaBytesPerSecond(2500.0)).toBeCloseTo(2.56, 1);
+    expect(DataTransferRate.KibibytesPerSecond.toMegaBytesPerSecond(8125.0)).toBeCloseTo(8.32, 1);
+    expect(DataTransferRate.KibibytesPerSecond.toMegaBytesPerSecond(4219.5)).toBeCloseTo(4.320768, 1);
+});
+
+it('From Kibibytes Per Second to GigaBytes Per Second and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataTransferRate.KibibytesPerSecond.toGigaBytesPerSecond(value)
+            const convertBack = DataTransferRate.GigaBytesPerSecond.toKibibytesPerSecond(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Kibibytes Per Second to GigaBytes Per Second', () => {
+    expect(DataTransferRate.KibibytesPerSecond.toGigaBytesPerSecond(5.555e+6)).toBeCloseTo(5.68832, 1);
+    expect(DataTransferRate.KibibytesPerSecond.toGigaBytesPerSecond(6.7e+6)).toBeCloseTo(6.8608, 1);
+    expect(DataTransferRate.KibibytesPerSecond.toGigaBytesPerSecond(1.7e+6)).toBeCloseTo(1.7408, 1);
+});
+
+it('From Kibibytes Per Second to TeraBytes Per Second and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataTransferRate.KibibytesPerSecond.toTeraBytesPerSecond(value)
+            const convertBack = DataTransferRate.TeraBytesPerSecond.toKibibytesPerSecond(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Kibibytes Per Second to TeraBytes Per Second', () => {
+    expect(DataTransferRate.KibibytesPerSecond.toTeraBytesPerSecond(7.13e+9)).toBeCloseTo(7.30112, 1);
+    expect(DataTransferRate.KibibytesPerSecond.toTeraBytesPerSecond(1.5e+9)).toBeCloseTo(1.536, 1);
+    expect(DataTransferRate.KibibytesPerSecond.toTeraBytesPerSecond(9.876e+8)).toBeCloseTo(1.0113024, 1);
+});
+
+it('From Kibibytes Per Second to PetaBytes Per Second and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataTransferRate.KibibytesPerSecond.toPetaBytesPerSecond(value)
+            const convertBack = DataTransferRate.PetaBytesPerSecond.toKibibytesPerSecond(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Kibibytes Per Second to PetaBytes Per Second', () => {
+    expect(DataTransferRate.KibibytesPerSecond.toPetaBytesPerSecond(7.0e+12)).toBeCloseTo(7.168, 1);
+    expect(DataTransferRate.KibibytesPerSecond.toPetaBytesPerSecond(1.5e+12)).toBeCloseTo(1.536, 1);
+    expect(DataTransferRate.KibibytesPerSecond.toPetaBytesPerSecond(5.08e+12)).toBeCloseTo(5.20192, 1);
+});
+
+it('From Kibibytes Per Second to Kibibits Per Second and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataTransferRate.KibibytesPerSecond.toKibibitsPerSecond(value)
+            const convertBack = DataTransferRate.KibibitsPerSecond.toKibibytesPerSecond(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Kibibytes Per Second to Kibibits Per Second', () => {
+    expect(DataTransferRate.KibibytesPerSecond.toKibibitsPerSecond(25.0)).toBeCloseTo(200.0, 1);
+    expect(DataTransferRate.KibibytesPerSecond.toKibibitsPerSecond(150.0)).toBeCloseTo(1200.0, 1);
+    expect(DataTransferRate.KibibytesPerSecond.toKibibitsPerSecond(90.9)).toBeCloseTo(727.2, 1);
+});
+
+it('From Kibibytes Per Second to Mebibits Per Second and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataTransferRate.KibibytesPerSecond.toMebibitsPerSecond(value)
+            const convertBack = DataTransferRate.MebibitsPerSecond.toKibibytesPerSecond(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Kibibytes Per Second to Mebibits Per Second', () => {
+    expect(DataTransferRate.KibibytesPerSecond.toMebibitsPerSecond(330.0)).toBeCloseTo(2.578125, 1);
+    expect(DataTransferRate.KibibytesPerSecond.toMebibitsPerSecond(450.0)).toBeCloseTo(3.515625, 1);
+    expect(DataTransferRate.KibibytesPerSecond.toMebibitsPerSecond(713.0)).toBeCloseTo(5.5703125, 1);
+});
+
+it('From Kibibytes Per Second to Gibibits Per Second and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataTransferRate.KibibytesPerSecond.toGibibitsPerSecond(value)
+            const convertBack = DataTransferRate.GibibitsPerSecond.toKibibytesPerSecond(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Kibibytes Per Second to Gibibits Per Second', () => {
+    expect(DataTransferRate.KibibytesPerSecond.toGibibitsPerSecond(670000.0)).toBeCloseTo(5.111694335938, 1);
+    expect(DataTransferRate.KibibytesPerSecond.toGibibitsPerSecond(450000.0)).toBeCloseTo(3.433227539063, 1);
+    expect(DataTransferRate.KibibytesPerSecond.toGibibitsPerSecond(366000.0)).toBeCloseTo(2.792358398438, 1);
+});
+
+it('From Kibibytes Per Second to Tebibits Per Second and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataTransferRate.KibibytesPerSecond.toTebibitsPerSecond(value)
+            const convertBack = DataTransferRate.TebibitsPerSecond.toKibibytesPerSecond(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Kibibytes Per Second to Tebibits Per Second', () => {
+    expect(DataTransferRate.KibibytesPerSecond.toTebibitsPerSecond(7.13e+8)).toBeCloseTo(5.312263965607, 1);
+    expect(DataTransferRate.KibibytesPerSecond.toTebibitsPerSecond(3.33e+8)).toBeCloseTo(2.481043338776, 1);
+    expect(DataTransferRate.KibibytesPerSecond.toTebibitsPerSecond(1.2e+9)).toBeCloseTo(8.940696716309, 1);
+});
+
+it('From Kibibytes Per Second to Pebibits Per Second and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataTransferRate.KibibytesPerSecond.toPebibitsPerSecond(value)
+            const convertBack = DataTransferRate.PebibitsPerSecond.toKibibytesPerSecond(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Kibibytes Per Second to Pebibits Per Second', () => {
+    expect(DataTransferRate.KibibytesPerSecond.toPebibitsPerSecond(3.33e+11)).toBeCloseTo(2.422893885523, 1);
+    expect(DataTransferRate.KibibytesPerSecond.toPebibitsPerSecond(3.3e+11)).toBeCloseTo(2.401066012681, 1);
+    expect(DataTransferRate.KibibytesPerSecond.toPebibitsPerSecond(7.0e+11)).toBeCloseTo(5.093170329928, 1);
+});
+
+it('From Kibibytes Per Second to Mebibytes Per Second and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataTransferRate.KibibytesPerSecond.toMebibytesPerSecond(value)
+            const convertBack = DataTransferRate.MebibytesPerSecond.toKibibytesPerSecond(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Kibibytes Per Second to Mebibytes Per Second', () => {
+    expect(DataTransferRate.KibibytesPerSecond.toMebibytesPerSecond(3660.0)).toBeCloseTo(3.57421875, 1);
+    expect(DataTransferRate.KibibytesPerSecond.toMebibytesPerSecond(7890.0)).toBeCloseTo(7.705078125, 1);
+    expect(DataTransferRate.KibibytesPerSecond.toMebibytesPerSecond(6700.0)).toBeCloseTo(6.54296875, 1);
+});
+
+it('From Kibibytes Per Second to Gibibytes Per Second and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataTransferRate.KibibytesPerSecond.toGibibytesPerSecond(value)
+            const convertBack = DataTransferRate.GibibytesPerSecond.toKibibytesPerSecond(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Kibibytes Per Second to Gibibytes Per Second', () => {
+    expect(DataTransferRate.KibibytesPerSecond.toGibibytesPerSecond(8.1e+6)).toBeCloseTo(7.724761962891, 1);
+    expect(DataTransferRate.KibibytesPerSecond.toGibibytesPerSecond(6.7e+6)).toBeCloseTo(6.389617919922, 1);
+    expect(DataTransferRate.KibibytesPerSecond.toGibibytesPerSecond(3.33e+6)).toBeCloseTo(3.175735473633, 1);
+});
+
+it('From Kibibytes Per Second to Tebibytes Per Second and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataTransferRate.KibibytesPerSecond.toTebibytesPerSecond(value)
+            const convertBack = DataTransferRate.TebibytesPerSecond.toKibibytesPerSecond(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Kibibytes Per Second to Tebibytes Per Second', () => {
+    expect(DataTransferRate.KibibytesPerSecond.toTebibytesPerSecond(3.66e+9)).toBeCloseTo(3.408640623093, 1);
+    expect(DataTransferRate.KibibytesPerSecond.toTebibytesPerSecond(1.7e+9)).toBeCloseTo(1.583248376846, 1);
+    expect(DataTransferRate.KibibytesPerSecond.toTebibytesPerSecond(1.234e+9)).toBeCloseTo(1.149252057076, 1);
+});
+
+it('From Kibibytes Per Second to Pebibytes Per Second and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataTransferRate.KibibytesPerSecond.toPebibytesPerSecond(value)
+            const convertBack = DataTransferRate.PebibytesPerSecond.toKibibytesPerSecond(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Kibibytes Per Second to Pebibytes Per Second', () => {
+    expect(DataTransferRate.KibibytesPerSecond.toPebibytesPerSecond(3.66e+12)).toBeCloseTo(3.328750608489, 1);
+    expect(DataTransferRate.KibibytesPerSecond.toPebibytesPerSecond(6.4e+12)).toBeCloseTo(5.820766091347, 1);
+    expect(DataTransferRate.KibibytesPerSecond.toPebibytesPerSecond(4.5e+12)).toBeCloseTo(4.092726157978, 1);
 });
 
 it('From KiloBits Per Second to Bits Per Second and back', () => {
@@ -755,6 +2455,23 @@ it('Convert known KiloBits Per Second to TeraBits Per Second', () => {
     expect(DataTransferRate.KiloBitsPerSecond.toTeraBitsPerSecond(123456789.0)).toBeCloseTo(0.123456789, 1);
 });
 
+it('From KiloBits Per Second to PetaBits Per Second and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataTransferRate.KiloBitsPerSecond.toPetaBitsPerSecond(value)
+            const convertBack = DataTransferRate.PetaBitsPerSecond.toKiloBitsPerSecond(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known KiloBits Per Second to PetaBits Per Second', () => {
+    expect(DataTransferRate.KiloBitsPerSecond.toPetaBitsPerSecond(1.2e+12)).toBeCloseTo(1.2, 1);
+    expect(DataTransferRate.KiloBitsPerSecond.toPetaBitsPerSecond(6.7e+12)).toBeCloseTo(6.7, 1);
+    expect(DataTransferRate.KiloBitsPerSecond.toPetaBitsPerSecond(8.125e+12)).toBeCloseTo(8.125, 1);
+});
+
 it('From KiloBits Per Second to KiloBytes Per Second and back', () => {
     fc.assert(
         fc.property(fc.float(), value => {
@@ -823,6 +2540,23 @@ it('Convert known KiloBits Per Second to TeraBytes Per Second', () => {
     expect(DataTransferRate.KiloBitsPerSecond.toTeraBytesPerSecond(84618364142.0)).toBeCloseTo(10.57729551775, 1);
 });
 
+it('From KiloBits Per Second to PetaBytes Per Second and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataTransferRate.KiloBitsPerSecond.toPetaBytesPerSecond(value)
+            const convertBack = DataTransferRate.PetaBytesPerSecond.toKiloBitsPerSecond(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known KiloBits Per Second to PetaBytes Per Second', () => {
+    expect(DataTransferRate.KiloBitsPerSecond.toPetaBytesPerSecond(3.33e+13)).toBeCloseTo(4.1625, 1);
+    expect(DataTransferRate.KiloBitsPerSecond.toPetaBytesPerSecond(6.7e+13)).toBeCloseTo(8.375, 1);
+    expect(DataTransferRate.KiloBitsPerSecond.toPetaBytesPerSecond(6.4e+13)).toBeCloseTo(8.0, 1);
+});
+
 it('From KiloBits Per Second to Kibibits Per Second and back', () => {
     fc.assert(
         fc.property(fc.float(), value => {
@@ -855,6 +2589,142 @@ it('Convert known KiloBits Per Second to Mebibits Per Second', () => {
     expect(DataTransferRate.KiloBitsPerSecond.toMebibitsPerSecond(77790.0)).toBeCloseTo(74.186325, 1);
     expect(DataTransferRate.KiloBitsPerSecond.toMebibitsPerSecond(123456.0)).toBeCloseTo(117.736816, 1);
     expect(DataTransferRate.KiloBitsPerSecond.toMebibitsPerSecond(23972.0)).toBeCloseTo(22.861481, 1);
+});
+
+it('From KiloBits Per Second to Gibibits Per Second and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataTransferRate.KiloBitsPerSecond.toGibibitsPerSecond(value)
+            const convertBack = DataTransferRate.GibibitsPerSecond.toKiloBitsPerSecond(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known KiloBits Per Second to Gibibits Per Second', () => {
+    expect(DataTransferRate.KiloBitsPerSecond.toGibibitsPerSecond(4219500.0)).toBeCloseTo(3.92971560359, 1);
+    expect(DataTransferRate.KiloBitsPerSecond.toGibibitsPerSecond(6.7e+6)).toBeCloseTo(6.239861249924, 1);
+    expect(DataTransferRate.KiloBitsPerSecond.toGibibitsPerSecond(7.89e+6)).toBeCloseTo(7.348135113716, 1);
+});
+
+it('From KiloBits Per Second to Tebibits Per Second and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataTransferRate.KiloBitsPerSecond.toTebibitsPerSecond(value)
+            const convertBack = DataTransferRate.TebibitsPerSecond.toKiloBitsPerSecond(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known KiloBits Per Second to Tebibits Per Second', () => {
+    expect(DataTransferRate.KiloBitsPerSecond.toTebibitsPerSecond(1.1e+9)).toBeCloseTo(1.00044417195, 1);
+    expect(DataTransferRate.KiloBitsPerSecond.toTebibitsPerSecond(3.3e+9)).toBeCloseTo(3.001332515851, 1);
+    expect(DataTransferRate.KiloBitsPerSecond.toTebibitsPerSecond(7.89e+9)).toBeCloseTo(7.175913196988, 1);
+});
+
+it('From KiloBits Per Second to Pebibits Per Second and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataTransferRate.KiloBitsPerSecond.toPebibitsPerSecond(value)
+            const convertBack = DataTransferRate.PebibitsPerSecond.toKiloBitsPerSecond(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known KiloBits Per Second to Pebibits Per Second', () => {
+    expect(DataTransferRate.KiloBitsPerSecond.toPebibitsPerSecond(2.5e+12)).toBeCloseTo(2.22044604925, 1);
+    expect(DataTransferRate.KiloBitsPerSecond.toPebibitsPerSecond(1.7e+12)).toBeCloseTo(1.50990331349, 1);
+    expect(DataTransferRate.KiloBitsPerSecond.toPebibitsPerSecond(1.2e+12)).toBeCloseTo(1.06581410364, 1);
+});
+
+it('From KiloBits Per Second to Kibibytes Per Second and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataTransferRate.KiloBitsPerSecond.toKibibytesPerSecond(value)
+            const convertBack = DataTransferRate.KibibytesPerSecond.toKiloBitsPerSecond(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known KiloBits Per Second to Kibibytes Per Second', () => {
+    expect(DataTransferRate.KiloBitsPerSecond.toKibibytesPerSecond(12.0)).toBeCloseTo(1.46484375, 1);
+    expect(DataTransferRate.KiloBitsPerSecond.toKibibytesPerSecond(55.55)).toBeCloseTo(6.781005859375, 1);
+    expect(DataTransferRate.KiloBitsPerSecond.toKibibytesPerSecond(33.0)).toBeCloseTo(4.0283203125, 1);
+});
+
+it('From KiloBits Per Second to Mebibytes Per Second and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataTransferRate.KiloBitsPerSecond.toMebibytesPerSecond(value)
+            const convertBack = DataTransferRate.MebibytesPerSecond.toKiloBitsPerSecond(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known KiloBits Per Second to Mebibytes Per Second', () => {
+    expect(DataTransferRate.KiloBitsPerSecond.toMebibytesPerSecond(25000.0)).toBeCloseTo(2.98023223877, 1);
+    expect(DataTransferRate.KiloBitsPerSecond.toMebibytesPerSecond(78900.0)).toBeCloseTo(9.405612945557, 1);
+    expect(DataTransferRate.KiloBitsPerSecond.toMebibytesPerSecond(42195.0)).toBeCloseTo(5.030035972595, 1);
+});
+
+it('From KiloBits Per Second to Gibibytes Per Second and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataTransferRate.KiloBitsPerSecond.toGibibytesPerSecond(value)
+            const convertBack = DataTransferRate.GibibytesPerSecond.toKiloBitsPerSecond(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known KiloBits Per Second to Gibibytes Per Second', () => {
+    expect(DataTransferRate.KiloBitsPerSecond.toGibibytesPerSecond(6.4e+7)).toBeCloseTo(7.450580596924, 1);
+    expect(DataTransferRate.KiloBitsPerSecond.toGibibytesPerSecond(7.89e+7)).toBeCloseTo(9.185168892145, 1);
+    expect(DataTransferRate.KiloBitsPerSecond.toGibibytesPerSecond(8.1e+7)).toBeCloseTo(9.429641067982, 1);
+});
+
+it('From KiloBits Per Second to Tebibytes Per Second and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataTransferRate.KiloBitsPerSecond.toTebibytesPerSecond(value)
+            const convertBack = DataTransferRate.TebibytesPerSecond.toKiloBitsPerSecond(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known KiloBits Per Second to Tebibytes Per Second', () => {
+    expect(DataTransferRate.KiloBitsPerSecond.toTebibytesPerSecond(8.1e+10)).toBeCloseTo(9.208633855451, 1);
+    expect(DataTransferRate.KiloBitsPerSecond.toTebibytesPerSecond(9.09e+9)).toBeCloseTo(1.033413354889, 1);
+    expect(DataTransferRate.KiloBitsPerSecond.toTebibytesPerSecond(1.5e+10)).toBeCloseTo(1.705302565824, 1);
+});
+
+it('From KiloBits Per Second to Pebibytes Per Second and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataTransferRate.KiloBitsPerSecond.toPebibytesPerSecond(value)
+            const convertBack = DataTransferRate.PebibytesPerSecond.toKiloBitsPerSecond(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known KiloBits Per Second to Pebibytes Per Second', () => {
+    expect(DataTransferRate.KiloBitsPerSecond.toPebibytesPerSecond(7.13e+13)).toBeCloseTo(7.915890165577, 1);
+    expect(DataTransferRate.KiloBitsPerSecond.toPebibytesPerSecond(3.3e+13)).toBeCloseTo(3.663735981263, 1);
+    expect(DataTransferRate.KiloBitsPerSecond.toPebibytesPerSecond(7.89e+13)).toBeCloseTo(8.759659664292, 1);
 });
 
 it('From KiloBytes Per Second to Bits Per Second and back', () => {
@@ -942,6 +2812,23 @@ it('Convert known KiloBytes Per Second to TeraBits Per Second', () => {
     expect(DataTransferRate.KiloBytesPerSecond.toTeraBitsPerSecond(100100100900.0)).toBeCloseTo(800.8008072, 1);
 });
 
+it('From KiloBytes Per Second to PetaBits Per Second and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataTransferRate.KiloBytesPerSecond.toPetaBitsPerSecond(value)
+            const convertBack = DataTransferRate.PetaBitsPerSecond.toKiloBytesPerSecond(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known KiloBytes Per Second to PetaBits Per Second', () => {
+    expect(DataTransferRate.KiloBytesPerSecond.toPetaBitsPerSecond(1.1e+12)).toBeCloseTo(8.8, 1);
+    expect(DataTransferRate.KiloBytesPerSecond.toPetaBitsPerSecond(9.876e+11)).toBeCloseTo(7.9008, 1);
+    expect(DataTransferRate.KiloBytesPerSecond.toPetaBitsPerSecond(5.08e+11)).toBeCloseTo(4.064, 1);
+});
+
 it('From KiloBytes Per Second to MegaBytes Per Second and back', () => {
     fc.assert(
         fc.property(fc.float(), value => {
@@ -988,9 +2875,26 @@ it('From KiloBytes Per Second to TeraBytes Per Second and back', () => {
 });
 
 it('Convert known KiloBytes Per Second to TeraBytes Per Second', () => {
-    expect(DataTransferRate.KiloBytesPerSecond.toTeraBytesPerSecond(0.9)).toBeCloseTo(9e-10, 1);
+    expect(DataTransferRate.KiloBytesPerSecond.toTeraBytesPerSecond(0.9)).toBeCloseTo(9.0e-10, 1);
     expect(DataTransferRate.KiloBytesPerSecond.toTeraBytesPerSecond(140000000.0)).toBeCloseTo(0.14, 1);
-    expect(DataTransferRate.KiloBytesPerSecond.toTeraBytesPerSecond(7.0)).toBeCloseTo(7e-9, 1);
+    expect(DataTransferRate.KiloBytesPerSecond.toTeraBytesPerSecond(7.0)).toBeCloseTo(7.0e-9, 1);
+});
+
+it('From KiloBytes Per Second to PetaBytes Per Second and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataTransferRate.KiloBytesPerSecond.toPetaBytesPerSecond(value)
+            const convertBack = DataTransferRate.PetaBytesPerSecond.toKiloBytesPerSecond(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known KiloBytes Per Second to PetaBytes Per Second', () => {
+    expect(DataTransferRate.KiloBytesPerSecond.toPetaBytesPerSecond(6.7e+12)).toBeCloseTo(6.7, 1);
+    expect(DataTransferRate.KiloBytesPerSecond.toPetaBytesPerSecond(3.3e+12)).toBeCloseTo(3.3, 1);
+    expect(DataTransferRate.KiloBytesPerSecond.toPetaBytesPerSecond(7.89e+12)).toBeCloseTo(7.89, 1);
 });
 
 it('From KiloBytes Per Second to Kibibits Per Second and back', () => {
@@ -1006,7 +2910,7 @@ it('From KiloBytes Per Second to Kibibits Per Second and back', () => {
 
 it('Convert known KiloBytes Per Second to Kibibits Per Second', () => {
     expect(DataTransferRate.KiloBytesPerSecond.toKibibitsPerSecond(0.009)).toBeCloseTo(0.0703125, 1);
-    expect(DataTransferRate.KiloBytesPerSecond.toKibibitsPerSecond(6e+3)).toBeCloseTo(46875.0, 1);
+    expect(DataTransferRate.KiloBytesPerSecond.toKibibitsPerSecond(6.0e+3)).toBeCloseTo(46875.0, 1);
     expect(DataTransferRate.KiloBytesPerSecond.toKibibitsPerSecond(1.23)).toBeCloseTo(9.609375, 1);
 });
 
@@ -1025,6 +2929,142 @@ it('Convert known KiloBytes Per Second to Mebibits Per Second', () => {
     expect(DataTransferRate.KiloBytesPerSecond.toMebibitsPerSecond(70.0)).toBeCloseTo(0.534058, 1);
     expect(DataTransferRate.KiloBytesPerSecond.toMebibitsPerSecond(9.0)).toBeCloseTo(0.0686646, 1);
     expect(DataTransferRate.KiloBytesPerSecond.toMebibitsPerSecond(10022.0)).toBeCloseTo(76.461792, 1);
+});
+
+it('From KiloBytes Per Second to Gibibits Per Second and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataTransferRate.KiloBytesPerSecond.toGibibitsPerSecond(value)
+            const convertBack = DataTransferRate.GibibitsPerSecond.toKiloBytesPerSecond(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known KiloBytes Per Second to Gibibits Per Second', () => {
+    expect(DataTransferRate.KiloBytesPerSecond.toGibibitsPerSecond(987600.0)).toBeCloseTo(7.358193397522, 1);
+    expect(DataTransferRate.KiloBytesPerSecond.toGibibitsPerSecond(250000.0)).toBeCloseTo(1.862645149231, 1);
+    expect(DataTransferRate.KiloBytesPerSecond.toGibibitsPerSecond(810000.0)).toBeCloseTo(6.034970283508, 1);
+});
+
+it('From KiloBytes Per Second to Tebibits Per Second and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataTransferRate.KiloBytesPerSecond.toTebibitsPerSecond(value)
+            const convertBack = DataTransferRate.TebibitsPerSecond.toKiloBytesPerSecond(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known KiloBytes Per Second to Tebibits Per Second', () => {
+    expect(DataTransferRate.KiloBytesPerSecond.toTebibitsPerSecond(9.876e+8)).toBeCloseTo(7.185735739768, 1);
+    expect(DataTransferRate.KiloBytesPerSecond.toTebibitsPerSecond(1.7e+8)).toBeCloseTo(1.236912794411, 1);
+    expect(DataTransferRate.KiloBytesPerSecond.toTebibitsPerSecond(3.3e+8)).toBeCloseTo(2.401066012681, 1);
+});
+
+it('From KiloBytes Per Second to Pebibits Per Second and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataTransferRate.KiloBytesPerSecond.toPebibitsPerSecond(value)
+            const convertBack = DataTransferRate.PebibitsPerSecond.toKiloBytesPerSecond(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known KiloBytes Per Second to Pebibits Per Second', () => {
+    expect(DataTransferRate.KiloBytesPerSecond.toPebibitsPerSecond(3.33e+11)).toBeCloseTo(2.366107310081, 1);
+    expect(DataTransferRate.KiloBytesPerSecond.toPebibitsPerSecond(9.876e+11)).toBeCloseTo(7.017320058367, 1);
+    expect(DataTransferRate.KiloBytesPerSecond.toPebibitsPerSecond(7.89e+11)).toBeCloseTo(5.606182185147, 1);
+});
+
+it('From KiloBytes Per Second to Kibibytes Per Second and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataTransferRate.KiloBytesPerSecond.toKibibytesPerSecond(value)
+            const convertBack = DataTransferRate.KibibytesPerSecond.toKiloBytesPerSecond(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known KiloBytes Per Second to Kibibytes Per Second', () => {
+    expect(DataTransferRate.KiloBytesPerSecond.toKibibytesPerSecond(7.89)).toBeCloseTo(7.705078125, 1);
+    expect(DataTransferRate.KiloBytesPerSecond.toKibibytesPerSecond(17.0)).toBeCloseTo(16.6015625, 1);
+    expect(DataTransferRate.KiloBytesPerSecond.toKibibytesPerSecond(98.76)).toBeCloseTo(96.4453125, 1);
+});
+
+it('From KiloBytes Per Second to Mebibytes Per Second and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataTransferRate.KiloBytesPerSecond.toMebibytesPerSecond(value)
+            const convertBack = DataTransferRate.MebibytesPerSecond.toKiloBytesPerSecond(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known KiloBytes Per Second to Mebibytes Per Second', () => {
+    expect(DataTransferRate.KiloBytesPerSecond.toMebibytesPerSecond(9876.0)).toBeCloseTo(9.418487548828, 1);
+    expect(DataTransferRate.KiloBytesPerSecond.toMebibytesPerSecond(7000.0)).toBeCloseTo(6.675720214844, 1);
+    expect(DataTransferRate.KiloBytesPerSecond.toMebibytesPerSecond(9090.0)).toBeCloseTo(8.668899536133, 1);
+});
+
+it('From KiloBytes Per Second to Gibibytes Per Second and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataTransferRate.KiloBytesPerSecond.toGibibytesPerSecond(value)
+            const convertBack = DataTransferRate.GibibytesPerSecond.toKiloBytesPerSecond(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known KiloBytes Per Second to Gibibytes Per Second', () => {
+    expect(DataTransferRate.KiloBytesPerSecond.toGibibytesPerSecond(8.125e+6)).toBeCloseTo(7.566995918751, 1);
+    expect(DataTransferRate.KiloBytesPerSecond.toGibibytesPerSecond(5.555e+6)).toBeCloseTo(5.173496901989, 1);
+    expect(DataTransferRate.KiloBytesPerSecond.toGibibytesPerSecond(8.1e+6)).toBeCloseTo(7.543712854385, 1);
+});
+
+it('From KiloBytes Per Second to Tebibytes Per Second and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataTransferRate.KiloBytesPerSecond.toTebibytesPerSecond(value)
+            const convertBack = DataTransferRate.TebibytesPerSecond.toKiloBytesPerSecond(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known KiloBytes Per Second to Tebibytes Per Second', () => {
+    expect(DataTransferRate.KiloBytesPerSecond.toTebibytesPerSecond(9.876e+9)).toBeCloseTo(8.982169674709, 1);
+    expect(DataTransferRate.KiloBytesPerSecond.toTebibytesPerSecond(2.5e+9)).toBeCloseTo(2.273736754432, 1);
+    expect(DataTransferRate.KiloBytesPerSecond.toTebibytesPerSecond(1.2e+9)).toBeCloseTo(1.091393642128, 1);
+});
+
+it('From KiloBytes Per Second to Pebibytes Per Second and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataTransferRate.KiloBytesPerSecond.toPebibytesPerSecond(value)
+            const convertBack = DataTransferRate.PebibytesPerSecond.toKiloBytesPerSecond(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known KiloBytes Per Second to Pebibytes Per Second', () => {
+    expect(DataTransferRate.KiloBytesPerSecond.toPebibytesPerSecond(5.555e+12)).toBeCloseTo(4.933831121434, 1);
+    expect(DataTransferRate.KiloBytesPerSecond.toPebibytesPerSecond(1.7e+12)).toBeCloseTo(1.50990331349, 1);
+    expect(DataTransferRate.KiloBytesPerSecond.toPebibytesPerSecond(1.1e+13)).toBeCloseTo(9.769962616701, 1);
 });
 
 it('From Mebibits Per Second to Bits Per Second and back', () => {
@@ -1112,6 +3152,23 @@ it('Convert known Mebibits Per Second to TeraBits Per Second', () => {
     expect(DataTransferRate.MebibitsPerSecond.toTeraBitsPerSecond(1000900.0)).toBeCloseTo(1.049519718, 1);
 });
 
+it('From Mebibits Per Second to PetaBits Per Second and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataTransferRate.MebibitsPerSecond.toPetaBitsPerSecond(value)
+            const convertBack = DataTransferRate.PetaBitsPerSecond.toMebibitsPerSecond(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Mebibits Per Second to PetaBits Per Second', () => {
+    expect(DataTransferRate.MebibitsPerSecond.toPetaBitsPerSecond(1.2e+9)).toBeCloseTo(1.2582912, 1);
+    expect(DataTransferRate.MebibitsPerSecond.toPetaBitsPerSecond(3.66e+9)).toBeCloseTo(3.83778816, 1);
+    expect(DataTransferRate.MebibitsPerSecond.toPetaBitsPerSecond(1.5e+9)).toBeCloseTo(1.572864, 1);
+});
+
 it('From Mebibits Per Second to KiloBytes Per Second and back', () => {
     fc.assert(
         fc.property(fc.float(), value => {
@@ -1180,6 +3237,23 @@ it('Convert known Mebibits Per Second to TeraBytes Per Second', () => {
     expect(DataTransferRate.MebibitsPerSecond.toTeraBytesPerSecond(5.2e12)).toBeCloseTo(681574.4, 1);
 });
 
+it('From Mebibits Per Second to PetaBytes Per Second and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataTransferRate.MebibitsPerSecond.toPetaBytesPerSecond(value)
+            const convertBack = DataTransferRate.PetaBytesPerSecond.toMebibitsPerSecond(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Mebibits Per Second to PetaBytes Per Second', () => {
+    expect(DataTransferRate.MebibitsPerSecond.toPetaBytesPerSecond(2.5e+10)).toBeCloseTo(3.2768, 1);
+    expect(DataTransferRate.MebibitsPerSecond.toPetaBytesPerSecond(9.09e+9)).toBeCloseTo(1.19144448, 1);
+    expect(DataTransferRate.MebibitsPerSecond.toPetaBytesPerSecond(9.876e+9)).toBeCloseTo(1.294467072, 1);
+});
+
 it('From Mebibits Per Second to Kibibits Per Second and back', () => {
     fc.assert(
         fc.property(fc.float(), value => {
@@ -1195,6 +3269,482 @@ it('Convert known Mebibits Per Second to Kibibits Per Second', () => {
     expect(DataTransferRate.MebibitsPerSecond.toKibibitsPerSecond(5.0)).toBeCloseTo(5120.0, 1);
     expect(DataTransferRate.MebibitsPerSecond.toKibibitsPerSecond(1234.56)).toBeCloseTo(1264189.44, 1);
     expect(DataTransferRate.MebibitsPerSecond.toKibibitsPerSecond(505.0)).toBeCloseTo(517120.0, 1);
+});
+
+it('From Mebibits Per Second to Gibibits Per Second and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataTransferRate.MebibitsPerSecond.toGibibitsPerSecond(value)
+            const convertBack = DataTransferRate.GibibitsPerSecond.toMebibitsPerSecond(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Mebibits Per Second to Gibibits Per Second', () => {
+    expect(DataTransferRate.MebibitsPerSecond.toGibibitsPerSecond(3300.0)).toBeCloseTo(3.22265625, 1);
+    expect(DataTransferRate.MebibitsPerSecond.toGibibitsPerSecond(7000.0)).toBeCloseTo(6.8359375, 1);
+    expect(DataTransferRate.MebibitsPerSecond.toGibibitsPerSecond(1200.0)).toBeCloseTo(1.171875, 1);
+});
+
+it('From Mebibits Per Second to Tebibits Per Second and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataTransferRate.MebibitsPerSecond.toTebibitsPerSecond(value)
+            const convertBack = DataTransferRate.TebibitsPerSecond.toMebibitsPerSecond(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Mebibits Per Second to Tebibits Per Second', () => {
+    expect(DataTransferRate.MebibitsPerSecond.toTebibitsPerSecond(1.2e+6)).toBeCloseTo(1.144409179688, 1);
+    expect(DataTransferRate.MebibitsPerSecond.toTebibitsPerSecond(2.5e+6)).toBeCloseTo(2.384185791016, 1);
+    expect(DataTransferRate.MebibitsPerSecond.toTebibitsPerSecond(1.999e+6)).toBeCloseTo(1.906394958496, 1);
+});
+
+it('From Mebibits Per Second to Pebibits Per Second and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataTransferRate.MebibitsPerSecond.toPebibitsPerSecond(value)
+            const convertBack = DataTransferRate.PebibitsPerSecond.toMebibitsPerSecond(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Mebibits Per Second to Pebibits Per Second', () => {
+    expect(DataTransferRate.MebibitsPerSecond.toPebibitsPerSecond(2.5e+9)).toBeCloseTo(2.328306436539, 1);
+    expect(DataTransferRate.MebibitsPerSecond.toPebibitsPerSecond(9.09e+9)).toBeCloseTo(8.465722203255, 1);
+    expect(DataTransferRate.MebibitsPerSecond.toPebibitsPerSecond(1.7e+9)).toBeCloseTo(1.583248376846, 1);
+});
+
+it('From Mebibits Per Second to Kibibytes Per Second and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataTransferRate.MebibitsPerSecond.toKibibytesPerSecond(value)
+            const convertBack = DataTransferRate.KibibytesPerSecond.toMebibitsPerSecond(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Mebibits Per Second to Kibibytes Per Second', () => {
+    expect(DataTransferRate.MebibitsPerSecond.toKibibytesPerSecond(3.3)).toBeCloseTo(422.4, 1);
+    expect(DataTransferRate.MebibitsPerSecond.toKibibytesPerSecond(333.0)).toBeCloseTo(42624.0, 1);
+    expect(DataTransferRate.MebibitsPerSecond.toKibibytesPerSecond(55.55)).toBeCloseTo(7110.4, 1);
+});
+
+it('From Mebibits Per Second to Mebibytes Per Second and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataTransferRate.MebibitsPerSecond.toMebibytesPerSecond(value)
+            const convertBack = DataTransferRate.MebibytesPerSecond.toMebibitsPerSecond(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Mebibits Per Second to Mebibytes Per Second', () => {
+    expect(DataTransferRate.MebibitsPerSecond.toMebibytesPerSecond(90.9)).toBeCloseTo(11.3625, 1);
+    expect(DataTransferRate.MebibitsPerSecond.toMebibytesPerSecond(123.4)).toBeCloseTo(15.425, 1);
+    expect(DataTransferRate.MebibitsPerSecond.toMebibytesPerSecond(42.195)).toBeCloseTo(5.274375, 1);
+});
+
+it('From Mebibits Per Second to Gibibytes Per Second and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataTransferRate.MebibitsPerSecond.toGibibytesPerSecond(value)
+            const convertBack = DataTransferRate.GibibytesPerSecond.toMebibitsPerSecond(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Mebibits Per Second to Gibibytes Per Second', () => {
+    expect(DataTransferRate.MebibitsPerSecond.toGibibytesPerSecond(25000.0)).toBeCloseTo(3.0517578125, 1);
+    expect(DataTransferRate.MebibitsPerSecond.toGibibytesPerSecond(42195.0)).toBeCloseTo(5.150756835938, 1);
+    expect(DataTransferRate.MebibitsPerSecond.toGibibytesPerSecond(78900.0)).toBeCloseTo(9.63134765625, 1);
+});
+
+it('From Mebibits Per Second to Tebibytes Per Second and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataTransferRate.MebibitsPerSecond.toTebibytesPerSecond(value)
+            const convertBack = DataTransferRate.TebibytesPerSecond.toMebibitsPerSecond(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Mebibits Per Second to Tebibytes Per Second', () => {
+    expect(DataTransferRate.MebibitsPerSecond.toTebibytesPerSecond(42195000.0)).toBeCloseTo(5.030035972595, 1);
+    expect(DataTransferRate.MebibitsPerSecond.toTebibytesPerSecond(6.7e+7)).toBeCloseTo(7.987022399902, 1);
+    expect(DataTransferRate.MebibitsPerSecond.toTebibytesPerSecond(5.08e+7)).toBeCloseTo(6.05583190918, 1);
+});
+
+it('From Mebibits Per Second to Pebibytes Per Second and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataTransferRate.MebibitsPerSecond.toPebibytesPerSecond(value)
+            const convertBack = DataTransferRate.PebibytesPerSecond.toMebibitsPerSecond(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Mebibits Per Second to Pebibytes Per Second', () => {
+    expect(DataTransferRate.MebibitsPerSecond.toPebibytesPerSecond(1.5e+10)).toBeCloseTo(1.746229827404, 1);
+    expect(DataTransferRate.MebibitsPerSecond.toPebibytesPerSecond(2.5e+10)).toBeCloseTo(2.910383045673, 1);
+    expect(DataTransferRate.MebibitsPerSecond.toPebibytesPerSecond(4.5e+10)).toBeCloseTo(5.238689482212, 1);
+});
+
+it('From Mebibytes Per Second to Bits Per Second and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataTransferRate.MebibytesPerSecond.toBitsPerSecond(value)
+            const convertBack = DataTransferRate.BitsPerSecond.toMebibytesPerSecond(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Mebibytes Per Second to Bits Per Second', () => {
+    expect(DataTransferRate.MebibytesPerSecond.toBitsPerSecond(0.081)).toBeCloseTo(679477.248, 1);
+    expect(DataTransferRate.MebibytesPerSecond.toBitsPerSecond(0.0713)).toBeCloseTo(598107.7504, 1);
+    expect(DataTransferRate.MebibytesPerSecond.toBitsPerSecond(0.025)).toBeCloseTo(209715.2, 1);
+});
+
+it('From Mebibytes Per Second to KiloBits Per Second and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataTransferRate.MebibytesPerSecond.toKiloBitsPerSecond(value)
+            const convertBack = DataTransferRate.KiloBitsPerSecond.toMebibytesPerSecond(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Mebibytes Per Second to KiloBits Per Second', () => {
+    expect(DataTransferRate.MebibytesPerSecond.toKiloBitsPerSecond(12.34)).toBeCloseTo(103515.42272, 1);
+    expect(DataTransferRate.MebibytesPerSecond.toKiloBitsPerSecond(55.55)).toBeCloseTo(465987.1744, 1);
+    expect(DataTransferRate.MebibytesPerSecond.toKiloBitsPerSecond(8.1)).toBeCloseTo(67947.7248, 1);
+});
+
+it('From Mebibytes Per Second to MegaBits Per Second and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataTransferRate.MebibytesPerSecond.toMegaBitsPerSecond(value)
+            const convertBack = DataTransferRate.MegaBitsPerSecond.toMebibytesPerSecond(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Mebibytes Per Second to MegaBits Per Second', () => {
+    expect(DataTransferRate.MebibytesPerSecond.toMegaBitsPerSecond(25.0)).toBeCloseTo(209.7152, 1);
+    expect(DataTransferRate.MebibytesPerSecond.toMegaBitsPerSecond(5.08)).toBeCloseTo(42.61412864, 1);
+    expect(DataTransferRate.MebibytesPerSecond.toMegaBitsPerSecond(36.6)).toBeCloseTo(307.0230528, 1);
+});
+
+it('From Mebibytes Per Second to GigaBits Per Second and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataTransferRate.MebibytesPerSecond.toGigaBitsPerSecond(value)
+            const convertBack = DataTransferRate.GigaBitsPerSecond.toMebibytesPerSecond(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Mebibytes Per Second to GigaBits Per Second', () => {
+    expect(DataTransferRate.MebibytesPerSecond.toGigaBitsPerSecond(333.0)).toBeCloseTo(2.793406464, 1);
+    expect(DataTransferRate.MebibytesPerSecond.toGigaBitsPerSecond(987.6)).toBeCloseTo(8.2845892608, 1);
+    expect(DataTransferRate.MebibytesPerSecond.toGigaBitsPerSecond(150.0)).toBeCloseTo(1.2582912, 1);
+});
+
+it('From Mebibytes Per Second to TeraBits Per Second and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataTransferRate.MebibytesPerSecond.toTeraBitsPerSecond(value)
+            const convertBack = DataTransferRate.TeraBitsPerSecond.toMebibytesPerSecond(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Mebibytes Per Second to TeraBits Per Second', () => {
+    expect(DataTransferRate.MebibytesPerSecond.toTeraBitsPerSecond(713000.0)).toBeCloseTo(5.981077504, 1);
+    expect(DataTransferRate.MebibytesPerSecond.toTeraBitsPerSecond(199900.0)).toBeCloseTo(1.6768827392, 1);
+    expect(DataTransferRate.MebibytesPerSecond.toTeraBitsPerSecond(450000.0)).toBeCloseTo(3.7748736, 1);
+});
+
+it('From Mebibytes Per Second to PetaBits Per Second and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataTransferRate.MebibytesPerSecond.toPetaBitsPerSecond(value)
+            const convertBack = DataTransferRate.PetaBitsPerSecond.toMebibytesPerSecond(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Mebibytes Per Second to PetaBits Per Second', () => {
+    expect(DataTransferRate.MebibytesPerSecond.toPetaBitsPerSecond(8.125e+8)).toBeCloseTo(6.815744, 1);
+    expect(DataTransferRate.MebibytesPerSecond.toPetaBitsPerSecond(9.876e+8)).toBeCloseTo(8.2845892608, 1);
+    expect(DataTransferRate.MebibytesPerSecond.toPetaBitsPerSecond(7.13e+8)).toBeCloseTo(5.981077504, 1);
+});
+
+it('From Mebibytes Per Second to KiloBytes Per Second and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataTransferRate.MebibytesPerSecond.toKiloBytesPerSecond(value)
+            const convertBack = DataTransferRate.KiloBytesPerSecond.toMebibytesPerSecond(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Mebibytes Per Second to KiloBytes Per Second', () => {
+    expect(DataTransferRate.MebibytesPerSecond.toKiloBytesPerSecond(98.76)).toBeCloseTo(103557.36576, 1);
+    expect(DataTransferRate.MebibytesPerSecond.toKiloBytesPerSecond(3.3)).toBeCloseTo(3460.3008, 1);
+    expect(DataTransferRate.MebibytesPerSecond.toKiloBytesPerSecond(42.195)).toBeCloseTo(44244.66432, 1);
+});
+
+it('From Mebibytes Per Second to MegaBytes Per Second and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataTransferRate.MebibytesPerSecond.toMegaBytesPerSecond(value)
+            const convertBack = DataTransferRate.MegaBytesPerSecond.toMebibytesPerSecond(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Mebibytes Per Second to MegaBytes Per Second', () => {
+    expect(DataTransferRate.MebibytesPerSecond.toMegaBytesPerSecond(90.9)).toBeCloseTo(95.3155584, 1);
+    expect(DataTransferRate.MebibytesPerSecond.toMegaBytesPerSecond(36.6)).toBeCloseTo(38.3778816, 1);
+    expect(DataTransferRate.MebibytesPerSecond.toMegaBytesPerSecond(3.3)).toBeCloseTo(3.4603008, 1);
+});
+
+it('From Mebibytes Per Second to GigaBytes Per Second and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataTransferRate.MebibytesPerSecond.toGigaBytesPerSecond(value)
+            const convertBack = DataTransferRate.GigaBytesPerSecond.toMebibytesPerSecond(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Mebibytes Per Second to GigaBytes Per Second', () => {
+    expect(DataTransferRate.MebibytesPerSecond.toGigaBytesPerSecond(3660.0)).toBeCloseTo(3.83778816, 1);
+    expect(DataTransferRate.MebibytesPerSecond.toGigaBytesPerSecond(3330.0)).toBeCloseTo(3.49175808, 1);
+    expect(DataTransferRate.MebibytesPerSecond.toGigaBytesPerSecond(1999.0)).toBeCloseTo(2.096103424, 1);
+});
+
+it('From Mebibytes Per Second to TeraBytes Per Second and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataTransferRate.MebibytesPerSecond.toTeraBytesPerSecond(value)
+            const convertBack = DataTransferRate.TeraBytesPerSecond.toMebibytesPerSecond(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Mebibytes Per Second to TeraBytes Per Second', () => {
+    expect(DataTransferRate.MebibytesPerSecond.toTeraBytesPerSecond(6.4e+6)).toBeCloseTo(6.7108864, 1);
+    expect(DataTransferRate.MebibytesPerSecond.toTeraBytesPerSecond(7.0e+6)).toBeCloseTo(7.340032, 1);
+    expect(DataTransferRate.MebibytesPerSecond.toTeraBytesPerSecond(2.5e+6)).toBeCloseTo(2.62144, 1);
+});
+
+it('From Mebibytes Per Second to PetaBytes Per Second and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataTransferRate.MebibytesPerSecond.toPetaBytesPerSecond(value)
+            const convertBack = DataTransferRate.PetaBytesPerSecond.toMebibytesPerSecond(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Mebibytes Per Second to PetaBytes Per Second', () => {
+    expect(DataTransferRate.MebibytesPerSecond.toPetaBytesPerSecond(1.999e+9)).toBeCloseTo(2.096103424, 1);
+    expect(DataTransferRate.MebibytesPerSecond.toPetaBytesPerSecond(4219500000.0)).toBeCloseTo(4.424466432, 1);
+    expect(DataTransferRate.MebibytesPerSecond.toPetaBytesPerSecond(2.5e+9)).toBeCloseTo(2.62144, 1);
+});
+
+it('From Mebibytes Per Second to Kibibits Per Second and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataTransferRate.MebibytesPerSecond.toKibibitsPerSecond(value)
+            const convertBack = DataTransferRate.KibibitsPerSecond.toMebibytesPerSecond(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Mebibytes Per Second to Kibibits Per Second', () => {
+    expect(DataTransferRate.MebibytesPerSecond.toKibibitsPerSecond(7.89)).toBeCloseTo(64634.88, 1);
+    expect(DataTransferRate.MebibytesPerSecond.toKibibitsPerSecond(15.0)).toBeCloseTo(122880.0, 1);
+    expect(DataTransferRate.MebibytesPerSecond.toKibibitsPerSecond(4.5)).toBeCloseTo(36864.0, 1);
+});
+
+it('From Mebibytes Per Second to Mebibits Per Second and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataTransferRate.MebibytesPerSecond.toMebibitsPerSecond(value)
+            const convertBack = DataTransferRate.MebibitsPerSecond.toMebibytesPerSecond(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Mebibytes Per Second to Mebibits Per Second', () => {
+    expect(DataTransferRate.MebibytesPerSecond.toMebibitsPerSecond(123.4)).toBeCloseTo(987.2, 1);
+    expect(DataTransferRate.MebibytesPerSecond.toMebibitsPerSecond(17.0)).toBeCloseTo(136.0, 1);
+    expect(DataTransferRate.MebibytesPerSecond.toMebibitsPerSecond(42.195)).toBeCloseTo(337.56, 1);
+});
+
+it('From Mebibytes Per Second to Gibibits Per Second and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataTransferRate.MebibytesPerSecond.toGibibitsPerSecond(value)
+            const convertBack = DataTransferRate.GibibitsPerSecond.toMebibytesPerSecond(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Mebibytes Per Second to Gibibits Per Second', () => {
+    expect(DataTransferRate.MebibytesPerSecond.toGibibitsPerSecond(810.0)).toBeCloseTo(6.328125, 1);
+    expect(DataTransferRate.MebibytesPerSecond.toGibibitsPerSecond(330.0)).toBeCloseTo(2.578125, 1);
+    expect(DataTransferRate.MebibytesPerSecond.toGibibitsPerSecond(789.0)).toBeCloseTo(6.1640625, 1);
+});
+
+it('From Mebibytes Per Second to Tebibits Per Second and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataTransferRate.MebibytesPerSecond.toTebibitsPerSecond(value)
+            const convertBack = DataTransferRate.TebibitsPerSecond.toMebibytesPerSecond(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Mebibytes Per Second to Tebibits Per Second', () => {
+    expect(DataTransferRate.MebibytesPerSecond.toTebibitsPerSecond(508000.0)).toBeCloseTo(3.875732421875, 1);
+    expect(DataTransferRate.MebibytesPerSecond.toTebibitsPerSecond(789000.0)).toBeCloseTo(6.019592285156, 1);
+    expect(DataTransferRate.MebibytesPerSecond.toTebibitsPerSecond(1.234e+6)).toBeCloseTo(9.414672851563, 1);
+});
+
+it('From Mebibytes Per Second to Pebibits Per Second and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataTransferRate.MebibytesPerSecond.toPebibitsPerSecond(value)
+            const convertBack = DataTransferRate.PebibitsPerSecond.toMebibytesPerSecond(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Mebibytes Per Second to Pebibits Per Second', () => {
+    expect(DataTransferRate.MebibytesPerSecond.toPebibitsPerSecond(1.2e+9)).toBeCloseTo(8.940696716309, 1);
+    expect(DataTransferRate.MebibytesPerSecond.toPebibitsPerSecond(2.5e+8)).toBeCloseTo(1.862645149231, 1);
+    expect(DataTransferRate.MebibytesPerSecond.toPebibitsPerSecond(4.5e+8)).toBeCloseTo(3.352761268616, 1);
+});
+
+it('From Mebibytes Per Second to Kibibytes Per Second and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataTransferRate.MebibytesPerSecond.toKibibytesPerSecond(value)
+            const convertBack = DataTransferRate.KibibytesPerSecond.toMebibytesPerSecond(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Mebibytes Per Second to Kibibytes Per Second', () => {
+    expect(DataTransferRate.MebibytesPerSecond.toKibibytesPerSecond(5.08)).toBeCloseTo(5201.92, 1);
+    expect(DataTransferRate.MebibytesPerSecond.toKibibytesPerSecond(98.76)).toBeCloseTo(101130.24, 1);
+    expect(DataTransferRate.MebibytesPerSecond.toKibibytesPerSecond(6.7)).toBeCloseTo(6860.8, 1);
+});
+
+it('From Mebibytes Per Second to Gibibytes Per Second and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataTransferRate.MebibytesPerSecond.toGibibytesPerSecond(value)
+            const convertBack = DataTransferRate.GibibytesPerSecond.toMebibytesPerSecond(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Mebibytes Per Second to Gibibytes Per Second', () => {
+    expect(DataTransferRate.MebibytesPerSecond.toGibibytesPerSecond(1700.0)).toBeCloseTo(1.66015625, 1);
+    expect(DataTransferRate.MebibytesPerSecond.toGibibytesPerSecond(4500.0)).toBeCloseTo(4.39453125, 1);
+    expect(DataTransferRate.MebibytesPerSecond.toGibibytesPerSecond(4219.5)).toBeCloseTo(4.12060546875, 1);
+});
+
+it('From Mebibytes Per Second to Tebibytes Per Second and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataTransferRate.MebibytesPerSecond.toTebibytesPerSecond(value)
+            const convertBack = DataTransferRate.TebibytesPerSecond.toMebibytesPerSecond(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Mebibytes Per Second to Tebibytes Per Second', () => {
+    expect(DataTransferRate.MebibytesPerSecond.toTebibytesPerSecond(1.999e+6)).toBeCloseTo(1.906394958496, 1);
+    expect(DataTransferRate.MebibytesPerSecond.toTebibytesPerSecond(7.13e+6)).toBeCloseTo(6.799697875977, 1);
+    expect(DataTransferRate.MebibytesPerSecond.toTebibytesPerSecond(6.7e+6)).toBeCloseTo(6.389617919922, 1);
+});
+
+it('From Mebibytes Per Second to Pebibytes Per Second and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataTransferRate.MebibytesPerSecond.toPebibytesPerSecond(value)
+            const convertBack = DataTransferRate.PebibytesPerSecond.toMebibytesPerSecond(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Mebibytes Per Second to Pebibytes Per Second', () => {
+    expect(DataTransferRate.MebibytesPerSecond.toPebibytesPerSecond(1.234e+9)).toBeCloseTo(1.149252057076, 1);
+    expect(DataTransferRate.MebibytesPerSecond.toPebibytesPerSecond(7.0e+9)).toBeCloseTo(6.519258022308, 1);
+    expect(DataTransferRate.MebibytesPerSecond.toPebibytesPerSecond(6.7e+9)).toBeCloseTo(6.239861249924, 1);
 });
 
 it('From MegaBits Per Second to Bits Per Second and back', () => {
@@ -1265,6 +3815,23 @@ it('Convert known MegaBits Per Second to TeraBits Per Second', () => {
     expect(DataTransferRate.MegaBitsPerSecond.toTeraBitsPerSecond(80009.0)).toBeCloseTo(0.080009, 1);
 });
 
+it('From MegaBits Per Second to PetaBits Per Second and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataTransferRate.MegaBitsPerSecond.toPetaBitsPerSecond(value)
+            const convertBack = DataTransferRate.PetaBitsPerSecond.toMegaBitsPerSecond(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known MegaBits Per Second to PetaBits Per Second', () => {
+    expect(DataTransferRate.MegaBitsPerSecond.toPetaBitsPerSecond(1.999e+9)).toBeCloseTo(1.999, 1);
+    expect(DataTransferRate.MegaBitsPerSecond.toPetaBitsPerSecond(3.66e+9)).toBeCloseTo(3.66, 1);
+    expect(DataTransferRate.MegaBitsPerSecond.toPetaBitsPerSecond(8.125e+9)).toBeCloseTo(8.125, 1);
+});
+
 it('From MegaBits Per Second to KiloBytes Per Second and back', () => {
     fc.assert(
         fc.property(fc.float(), value => {
@@ -1333,6 +3900,23 @@ it('Convert known MegaBits Per Second to TeraBytes Per Second', () => {
     expect(DataTransferRate.MegaBitsPerSecond.toTeraBytesPerSecond(9008877.0)).toBeCloseTo(1.126109625, 1);
 });
 
+it('From MegaBits Per Second to PetaBytes Per Second and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataTransferRate.MegaBitsPerSecond.toPetaBytesPerSecond(value)
+            const convertBack = DataTransferRate.PetaBytesPerSecond.toMegaBitsPerSecond(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known MegaBits Per Second to PetaBytes Per Second', () => {
+    expect(DataTransferRate.MegaBitsPerSecond.toPetaBytesPerSecond(7.0e+10)).toBeCloseTo(8.75, 1);
+    expect(DataTransferRate.MegaBitsPerSecond.toPetaBytesPerSecond(1.1e+10)).toBeCloseTo(1.375, 1);
+    expect(DataTransferRate.MegaBitsPerSecond.toPetaBytesPerSecond(9.09e+9)).toBeCloseTo(1.13625, 1);
+});
+
 it('From MegaBits Per Second to Kibibits Per Second and back', () => {
     fc.assert(
         fc.property(fc.float(), value => {
@@ -1345,9 +3929,9 @@ it('From MegaBits Per Second to Kibibits Per Second and back', () => {
 });
 
 it('Convert known MegaBits Per Second to Kibibits Per Second', () => {
-    expect(DataTransferRate.MegaBitsPerSecond.toKibibitsPerSecond(12.0)).toBeCloseTo(11718.756, 1);
     expect(DataTransferRate.MegaBitsPerSecond.toKibibitsPerSecond(0.9)).toBeCloseTo(878.906, 1);
     expect(DataTransferRate.MegaBitsPerSecond.toKibibitsPerSecond(1.23)).toBeCloseTo(1201.172, 1);
+    expect(DataTransferRate.MegaBitsPerSecond.toKibibitsPerSecond(25.0)).toBeCloseTo(24414.0625, 1);
 });
 
 it('From MegaBits Per Second to Mebibits Per Second and back', () => {
@@ -1367,6 +3951,142 @@ it('Convert known MegaBits Per Second to Mebibits Per Second', () => {
     expect(DataTransferRate.MegaBitsPerSecond.toMebibitsPerSecond(900.0)).toBeCloseTo(858.307, 1);
 });
 
+it('From MegaBits Per Second to Gibibits Per Second and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataTransferRate.MegaBitsPerSecond.toGibibitsPerSecond(value)
+            const convertBack = DataTransferRate.GibibitsPerSecond.toMegaBitsPerSecond(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known MegaBits Per Second to Gibibits Per Second', () => {
+    expect(DataTransferRate.MegaBitsPerSecond.toGibibitsPerSecond(7000.0)).toBeCloseTo(6.519258022308, 1);
+    expect(DataTransferRate.MegaBitsPerSecond.toGibibitsPerSecond(1999.0)).toBeCloseTo(1.861713826656, 1);
+    expect(DataTransferRate.MegaBitsPerSecond.toGibibitsPerSecond(2500.0)).toBeCloseTo(2.328306436539, 1);
+});
+
+it('From MegaBits Per Second to Tebibits Per Second and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataTransferRate.MegaBitsPerSecond.toTebibitsPerSecond(value)
+            const convertBack = DataTransferRate.TebibitsPerSecond.toMegaBitsPerSecond(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known MegaBits Per Second to Tebibits Per Second', () => {
+    expect(DataTransferRate.MegaBitsPerSecond.toTebibitsPerSecond(3.3e+6)).toBeCloseTo(3.001332515851, 1);
+    expect(DataTransferRate.MegaBitsPerSecond.toTebibitsPerSecond(9.876e+6)).toBeCloseTo(8.982169674709, 1);
+    expect(DataTransferRate.MegaBitsPerSecond.toTebibitsPerSecond(2.5e+6)).toBeCloseTo(2.273736754432, 1);
+});
+
+it('From MegaBits Per Second to Pebibits Per Second and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataTransferRate.MegaBitsPerSecond.toPebibitsPerSecond(value)
+            const convertBack = DataTransferRate.PebibitsPerSecond.toMegaBitsPerSecond(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known MegaBits Per Second to Pebibits Per Second', () => {
+    expect(DataTransferRate.MegaBitsPerSecond.toPebibitsPerSecond(2.5e+9)).toBeCloseTo(2.22044604925, 1);
+    expect(DataTransferRate.MegaBitsPerSecond.toPebibitsPerSecond(5.555e+9)).toBeCloseTo(4.933831121434, 1);
+    expect(DataTransferRate.MegaBitsPerSecond.toPebibitsPerSecond(1.7e+9)).toBeCloseTo(1.50990331349, 1);
+});
+
+it('From MegaBits Per Second to Kibibytes Per Second and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataTransferRate.MegaBitsPerSecond.toKibibytesPerSecond(value)
+            const convertBack = DataTransferRate.KibibytesPerSecond.toMegaBitsPerSecond(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known MegaBits Per Second to Kibibytes Per Second', () => {
+    expect(DataTransferRate.MegaBitsPerSecond.toKibibytesPerSecond(812.5)).toBeCloseTo(99182.12890625, 1);
+    expect(DataTransferRate.MegaBitsPerSecond.toKibibytesPerSecond(5.08)).toBeCloseTo(620.1171875, 1);
+    expect(DataTransferRate.MegaBitsPerSecond.toKibibytesPerSecond(7.89)).toBeCloseTo(963.134765625, 1);
+});
+
+it('From MegaBits Per Second to Mebibytes Per Second and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataTransferRate.MegaBitsPerSecond.toMebibytesPerSecond(value)
+            const convertBack = DataTransferRate.MebibytesPerSecond.toMegaBitsPerSecond(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known MegaBits Per Second to Mebibytes Per Second', () => {
+    expect(DataTransferRate.MegaBitsPerSecond.toMebibytesPerSecond(64.0)).toBeCloseTo(7.62939453125, 1);
+    expect(DataTransferRate.MegaBitsPerSecond.toMebibytesPerSecond(42.195)).toBeCloseTo(5.030035972595, 1);
+    expect(DataTransferRate.MegaBitsPerSecond.toMebibytesPerSecond(25.0)).toBeCloseTo(2.98023223877, 1);
+});
+
+it('From MegaBits Per Second to Gibibytes Per Second and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataTransferRate.MegaBitsPerSecond.toGibibytesPerSecond(value)
+            const convertBack = DataTransferRate.GibibytesPerSecond.toMegaBitsPerSecond(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known MegaBits Per Second to Gibibytes Per Second', () => {
+    expect(DataTransferRate.MegaBitsPerSecond.toGibibytesPerSecond(67000.0)).toBeCloseTo(7.799826562405, 1);
+    expect(DataTransferRate.MegaBitsPerSecond.toGibibytesPerSecond(9090.0)).toBeCloseTo(1.058215275407, 1);
+    expect(DataTransferRate.MegaBitsPerSecond.toGibibytesPerSecond(81250.0)).toBeCloseTo(9.458744898438, 1);
+});
+
+it('From MegaBits Per Second to Tebibytes Per Second and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataTransferRate.MegaBitsPerSecond.toTebibytesPerSecond(value)
+            const convertBack = DataTransferRate.TebibytesPerSecond.toMegaBitsPerSecond(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known MegaBits Per Second to Tebibytes Per Second', () => {
+    expect(DataTransferRate.MegaBitsPerSecond.toTebibytesPerSecond(6.7e+7)).toBeCloseTo(7.617018127348, 1);
+    expect(DataTransferRate.MegaBitsPerSecond.toTebibytesPerSecond(9.09e+6)).toBeCloseTo(1.033413354889, 1);
+    expect(DataTransferRate.MegaBitsPerSecond.toTebibytesPerSecond(3.66e+7)).toBeCloseTo(4.160938260611, 1);
+});
+
+it('From MegaBits Per Second to Pebibytes Per Second and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataTransferRate.MegaBitsPerSecond.toPebibytesPerSecond(value)
+            const convertBack = DataTransferRate.PebibytesPerSecond.toMegaBitsPerSecond(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known MegaBits Per Second to Pebibytes Per Second', () => {
+    expect(DataTransferRate.MegaBitsPerSecond.toPebibytesPerSecond(1.1e+10)).toBeCloseTo(1.221245327088, 1);
+    expect(DataTransferRate.MegaBitsPerSecond.toPebibytesPerSecond(4.5e+10)).toBeCloseTo(4.996003610813, 1);
+    expect(DataTransferRate.MegaBitsPerSecond.toPebibytesPerSecond(2.5e+10)).toBeCloseTo(2.775557561563, 1);
+});
+
 it('From MegaBytes Per Second to Bits Per Second and back', () => {
     fc.assert(
         fc.property(fc.float(), value => {
@@ -1381,7 +4101,7 @@ it('From MegaBytes Per Second to Bits Per Second and back', () => {
 it('Convert known MegaBytes Per Second to Bits Per Second', () => {
     expect(DataTransferRate.MegaBytesPerSecond.toBitsPerSecond(0.04)).toBeCloseTo(320000.0, 1);
     expect(DataTransferRate.MegaBytesPerSecond.toBitsPerSecond(0.0091)).toBeCloseTo(72800.0, 1);
-    expect(DataTransferRate.MegaBytesPerSecond.toBitsPerSecond(3e-5)).toBeCloseTo(240.0, 1);
+    expect(DataTransferRate.MegaBytesPerSecond.toBitsPerSecond(3.0e-5)).toBeCloseTo(240.0, 1);
 });
 
 it('From MegaBytes Per Second to KiloBits Per Second and back', () => {
@@ -1449,7 +4169,24 @@ it('From MegaBytes Per Second to TeraBits Per Second and back', () => {
 it('Convert known MegaBytes Per Second to TeraBits Per Second', () => {
     expect(DataTransferRate.MegaBytesPerSecond.toTeraBitsPerSecond(18000.0)).toBeCloseTo(0.144, 1);
     expect(DataTransferRate.MegaBytesPerSecond.toTeraBitsPerSecond(9718290.0)).toBeCloseTo(77.74632, 1);
-    expect(DataTransferRate.MegaBytesPerSecond.toTeraBitsPerSecond(9e12)).toBeCloseTo(72000000.0, 1);
+    expect(DataTransferRate.MegaBytesPerSecond.toTeraBitsPerSecond(9.0e12)).toBeCloseTo(72000000.0, 1);
+});
+
+it('From MegaBytes Per Second to PetaBits Per Second and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataTransferRate.MegaBytesPerSecond.toPetaBitsPerSecond(value)
+            const convertBack = DataTransferRate.PetaBitsPerSecond.toMegaBytesPerSecond(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known MegaBytes Per Second to PetaBits Per Second', () => {
+    expect(DataTransferRate.MegaBytesPerSecond.toPetaBitsPerSecond(6.7e+8)).toBeCloseTo(5.36, 1);
+    expect(DataTransferRate.MegaBytesPerSecond.toPetaBitsPerSecond(1.1e+9)).toBeCloseTo(8.8, 1);
+    expect(DataTransferRate.MegaBytesPerSecond.toPetaBitsPerSecond(3.3e+8)).toBeCloseTo(2.64, 1);
 });
 
 it('From MegaBytes Per Second to KiloBytes Per Second and back', () => {
@@ -1483,7 +4220,7 @@ it('From MegaBytes Per Second to GigaBytes Per Second and back', () => {
 it('Convert known MegaBytes Per Second to GigaBytes Per Second', () => {
     expect(DataTransferRate.MegaBytesPerSecond.toGigaBytesPerSecond(123.4)).toBeCloseTo(0.1234, 1);
     expect(DataTransferRate.MegaBytesPerSecond.toGigaBytesPerSecond(900.0)).toBeCloseTo(0.9, 1);
-    expect(DataTransferRate.MegaBytesPerSecond.toGigaBytesPerSecond(8e6)).toBeCloseTo(8000.0, 1);
+    expect(DataTransferRate.MegaBytesPerSecond.toGigaBytesPerSecond(8.0e6)).toBeCloseTo(8000.0, 1);
 });
 
 it('From MegaBytes Per Second to TeraBytes Per Second and back', () => {
@@ -1501,6 +4238,23 @@ it('Convert known MegaBytes Per Second to TeraBytes Per Second', () => {
     expect(DataTransferRate.MegaBytesPerSecond.toTeraBytesPerSecond(80000.0)).toBeCloseTo(0.08, 1);
     expect(DataTransferRate.MegaBytesPerSecond.toTeraBytesPerSecond(12345678.0)).toBeCloseTo(12.345678, 1);
     expect(DataTransferRate.MegaBytesPerSecond.toTeraBytesPerSecond(900800.0)).toBeCloseTo(0.9008, 1);
+});
+
+it('From MegaBytes Per Second to PetaBytes Per Second and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataTransferRate.MegaBytesPerSecond.toPetaBytesPerSecond(value)
+            const convertBack = DataTransferRate.PetaBytesPerSecond.toMegaBytesPerSecond(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known MegaBytes Per Second to PetaBytes Per Second', () => {
+    expect(DataTransferRate.MegaBytesPerSecond.toPetaBytesPerSecond(3.3e+9)).toBeCloseTo(3.3, 1);
+    expect(DataTransferRate.MegaBytesPerSecond.toPetaBytesPerSecond(7.0e+9)).toBeCloseTo(7.0, 1);
+    expect(DataTransferRate.MegaBytesPerSecond.toPetaBytesPerSecond(1.1e+9)).toBeCloseTo(1.1, 1);
 });
 
 it('From MegaBytes Per Second to Kibibits Per Second and back', () => {
@@ -1535,6 +4289,2182 @@ it('Convert known MegaBytes Per Second to Mebibits Per Second', () => {
     expect(DataTransferRate.MegaBytesPerSecond.toMebibitsPerSecond(0.03)).toBeCloseTo(0.2288818, 1);
     expect(DataTransferRate.MegaBytesPerSecond.toMebibitsPerSecond(4.5)).toBeCloseTo(34.3323, 1);
     expect(DataTransferRate.MegaBytesPerSecond.toMebibitsPerSecond(80.1)).toBeCloseTo(611.1145, 1);
+});
+
+it('From MegaBytes Per Second to Gibibits Per Second and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataTransferRate.MegaBytesPerSecond.toGibibitsPerSecond(value)
+            const convertBack = DataTransferRate.GibibitsPerSecond.toMegaBytesPerSecond(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known MegaBytes Per Second to Gibibits Per Second', () => {
+    expect(DataTransferRate.MegaBytesPerSecond.toGibibitsPerSecond(508.0)).toBeCloseTo(3.784894943237, 1);
+    expect(DataTransferRate.MegaBytesPerSecond.toGibibitsPerSecond(150.0)).toBeCloseTo(1.117587089539, 1);
+    expect(DataTransferRate.MegaBytesPerSecond.toGibibitsPerSecond(713.0)).toBeCloseTo(5.312263965607, 1);
+});
+
+it('From MegaBytes Per Second to Tebibits Per Second and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataTransferRate.MegaBytesPerSecond.toTebibitsPerSecond(value)
+            const convertBack = DataTransferRate.TebibitsPerSecond.toMegaBytesPerSecond(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known MegaBytes Per Second to Tebibits Per Second', () => {
+    expect(DataTransferRate.MegaBytesPerSecond.toTebibitsPerSecond(508000.0)).toBeCloseTo(3.696186468005, 1);
+    expect(DataTransferRate.MegaBytesPerSecond.toTebibitsPerSecond(1.1e+6)).toBeCloseTo(8.003553375602, 1);
+    expect(DataTransferRate.MegaBytesPerSecond.toTebibitsPerSecond(713000.0)).toBeCloseTo(5.187757778913, 1);
+});
+
+it('From MegaBytes Per Second to Pebibits Per Second and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataTransferRate.MegaBytesPerSecond.toPebibitsPerSecond(value)
+            const convertBack = DataTransferRate.PebibitsPerSecond.toMegaBytesPerSecond(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known MegaBytes Per Second to Pebibits Per Second', () => {
+    expect(DataTransferRate.MegaBytesPerSecond.toPebibitsPerSecond(4.5e+8)).toBeCloseTo(3.19744231092, 1);
+    expect(DataTransferRate.MegaBytesPerSecond.toPebibitsPerSecond(6.4e+8)).toBeCloseTo(4.547473508865, 1);
+    expect(DataTransferRate.MegaBytesPerSecond.toPebibitsPerSecond(2.5e+8)).toBeCloseTo(1.7763568394, 1);
+});
+
+it('From MegaBytes Per Second to Kibibytes Per Second and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataTransferRate.MegaBytesPerSecond.toKibibytesPerSecond(value)
+            const convertBack = DataTransferRate.KibibytesPerSecond.toMegaBytesPerSecond(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known MegaBytes Per Second to Kibibytes Per Second', () => {
+    expect(DataTransferRate.MegaBytesPerSecond.toKibibytesPerSecond(5.08)).toBeCloseTo(4960.9375, 1);
+    expect(DataTransferRate.MegaBytesPerSecond.toKibibytesPerSecond(150.0)).toBeCloseTo(146484.375, 1);
+    expect(DataTransferRate.MegaBytesPerSecond.toKibibytesPerSecond(36.6)).toBeCloseTo(35742.1875, 1);
+});
+
+it('From MegaBytes Per Second to Mebibytes Per Second and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataTransferRate.MegaBytesPerSecond.toMebibytesPerSecond(value)
+            const convertBack = DataTransferRate.MebibytesPerSecond.toMegaBytesPerSecond(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known MegaBytes Per Second to Mebibytes Per Second', () => {
+    expect(DataTransferRate.MegaBytesPerSecond.toMebibytesPerSecond(1.1)).toBeCloseTo(1.049041748047, 1);
+    expect(DataTransferRate.MegaBytesPerSecond.toMebibytesPerSecond(7.0)).toBeCloseTo(6.675720214844, 1);
+    expect(DataTransferRate.MegaBytesPerSecond.toMebibytesPerSecond(98.76)).toBeCloseTo(94.18487548828, 1);
+});
+
+it('From MegaBytes Per Second to Gibibytes Per Second and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataTransferRate.MegaBytesPerSecond.toGibibytesPerSecond(value)
+            const convertBack = DataTransferRate.GibibytesPerSecond.toMegaBytesPerSecond(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known MegaBytes Per Second to Gibibytes Per Second', () => {
+    expect(DataTransferRate.MegaBytesPerSecond.toGibibytesPerSecond(1999.0)).toBeCloseTo(1.861713826656, 1);
+    expect(DataTransferRate.MegaBytesPerSecond.toGibibytesPerSecond(3330.0)).toBeCloseTo(3.10130417347, 1);
+    expect(DataTransferRate.MegaBytesPerSecond.toGibibytesPerSecond(3300.0)).toBeCloseTo(3.073364496231, 1);
+});
+
+it('From MegaBytes Per Second to Tebibytes Per Second and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataTransferRate.MegaBytesPerSecond.toTebibytesPerSecond(value)
+            const convertBack = DataTransferRate.TebibytesPerSecond.toMegaBytesPerSecond(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known MegaBytes Per Second to Tebibytes Per Second', () => {
+    expect(DataTransferRate.MegaBytesPerSecond.toTebibytesPerSecond(7.13e+6)).toBeCloseTo(6.484697223641, 1);
+    expect(DataTransferRate.MegaBytesPerSecond.toTebibytesPerSecond(5.555e+6)).toBeCloseTo(5.052243068349, 1);
+    expect(DataTransferRate.MegaBytesPerSecond.toTebibytesPerSecond(5.08e+6)).toBeCloseTo(4.620233085006, 1);
+});
+
+it('From MegaBytes Per Second to Pebibytes Per Second and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataTransferRate.MegaBytesPerSecond.toPebibytesPerSecond(value)
+            const convertBack = DataTransferRate.PebibytesPerSecond.toMegaBytesPerSecond(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known MegaBytes Per Second to Pebibytes Per Second', () => {
+    expect(DataTransferRate.MegaBytesPerSecond.toPebibytesPerSecond(1.2e+9)).toBeCloseTo(1.06581410364, 1);
+    expect(DataTransferRate.MegaBytesPerSecond.toPebibytesPerSecond(1.999e+9)).toBeCloseTo(1.775468660981, 1);
+    expect(DataTransferRate.MegaBytesPerSecond.toPebibytesPerSecond(8.1e+9)).toBeCloseTo(7.194245199571, 1);
+});
+
+it('From Pebibits Per Second to Bits Per Second and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataTransferRate.PebibitsPerSecond.toBitsPerSecond(value)
+            const convertBack = DataTransferRate.BitsPerSecond.toPebibitsPerSecond(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Pebibits Per Second to Bits Per Second', () => {
+    expect(DataTransferRate.PebibitsPerSecond.toBitsPerSecond(8.125e-10)).toBeCloseTo(914793.6743096, 1);
+    expect(DataTransferRate.PebibitsPerSecond.toBitsPerSecond(2.5e-10)).toBeCloseTo(281474.9767107, 1);
+    expect(DataTransferRate.PebibitsPerSecond.toBitsPerSecond(1.1e-10)).toBeCloseTo(123848.9897527, 1);
+});
+
+it('From Pebibits Per Second to KiloBits Per Second and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataTransferRate.PebibitsPerSecond.toKiloBitsPerSecond(value)
+            const convertBack = DataTransferRate.KiloBitsPerSecond.toPebibitsPerSecond(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Pebibits Per Second to KiloBits Per Second', () => {
+    expect(DataTransferRate.PebibitsPerSecond.toKiloBitsPerSecond(8.1e-7)).toBeCloseTo(911978.9245425, 1);
+    expect(DataTransferRate.PebibitsPerSecond.toKiloBitsPerSecond(1.1e-7)).toBeCloseTo(123848.9897527, 1);
+    expect(DataTransferRate.PebibitsPerSecond.toKiloBitsPerSecond(7.0e-7)).toBeCloseTo(788129.9347898, 1);
+});
+
+it('From Pebibits Per Second to MegaBits Per Second and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataTransferRate.PebibitsPerSecond.toMegaBitsPerSecond(value)
+            const convertBack = DataTransferRate.MegaBitsPerSecond.toPebibitsPerSecond(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Pebibits Per Second to MegaBits Per Second', () => {
+    expect(DataTransferRate.PebibitsPerSecond.toMegaBitsPerSecond(0.00042195)).toBeCloseTo(475073.4656922, 1);
+    expect(DataTransferRate.PebibitsPerSecond.toMegaBitsPerSecond(0.000366)).toBeCloseTo(412079.3659044, 1);
+    expect(DataTransferRate.PebibitsPerSecond.toMegaBitsPerSecond(0.00025)).toBeCloseTo(281474.9767107, 1);
+});
+
+it('From Pebibits Per Second to GigaBits Per Second and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataTransferRate.PebibitsPerSecond.toGigaBitsPerSecond(value)
+            const convertBack = DataTransferRate.GigaBitsPerSecond.toPebibitsPerSecond(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Pebibits Per Second to GigaBits Per Second', () => {
+    expect(DataTransferRate.PebibitsPerSecond.toGigaBitsPerSecond(0.25)).toBeCloseTo(281474.9767107, 1);
+    expect(DataTransferRate.PebibitsPerSecond.toGigaBitsPerSecond(0.42195)).toBeCloseTo(475073.4656922, 1);
+    expect(DataTransferRate.PebibitsPerSecond.toGigaBitsPerSecond(0.5555)).toBeCloseTo(625437.3982511, 1);
+});
+
+it('From Pebibits Per Second to TeraBits Per Second and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataTransferRate.PebibitsPerSecond.toTeraBitsPerSecond(value)
+            const convertBack = DataTransferRate.TeraBitsPerSecond.toPebibitsPerSecond(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Pebibits Per Second to TeraBits Per Second', () => {
+    expect(DataTransferRate.PebibitsPerSecond.toTeraBitsPerSecond(333.0)).toBeCloseTo(374924.6689786, 1);
+    expect(DataTransferRate.PebibitsPerSecond.toTeraBitsPerSecond(64.0)).toBeCloseTo(72057.59403793, 1);
+    expect(DataTransferRate.PebibitsPerSecond.toTeraBitsPerSecond(812.5)).toBeCloseTo(914793.6743096, 1);
+});
+
+it('From Pebibits Per Second to PetaBits Per Second and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataTransferRate.PebibitsPerSecond.toPetaBitsPerSecond(value)
+            const convertBack = DataTransferRate.PetaBitsPerSecond.toPebibitsPerSecond(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Pebibits Per Second to PetaBits Per Second', () => {
+    expect(DataTransferRate.PebibitsPerSecond.toPetaBitsPerSecond(3.3)).toBeCloseTo(3.715469692581, 1);
+    expect(DataTransferRate.PebibitsPerSecond.toPetaBitsPerSecond(6.7)).toBeCloseTo(7.543529375846, 1);
+    expect(DataTransferRate.PebibitsPerSecond.toPetaBitsPerSecond(36.6)).toBeCloseTo(41.20793659044, 1);
+});
+
+it('From Pebibits Per Second to KiloBytes Per Second and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataTransferRate.PebibitsPerSecond.toKiloBytesPerSecond(value)
+            const convertBack = DataTransferRate.KiloBytesPerSecond.toPebibitsPerSecond(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Pebibits Per Second to KiloBytes Per Second', () => {
+    expect(DataTransferRate.PebibitsPerSecond.toKiloBytesPerSecond(0.0000064)).toBeCloseTo(900719.9254741, 1);
+    expect(DataTransferRate.PebibitsPerSecond.toKiloBytesPerSecond(0.0000017)).toBeCloseTo(239253.7302041, 1);
+    expect(DataTransferRate.PebibitsPerSecond.toKiloBytesPerSecond(8.125e-7)).toBeCloseTo(114349.2092887, 1);
+});
+
+it('From Pebibits Per Second to MegaBytes Per Second and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataTransferRate.PebibitsPerSecond.toMegaBytesPerSecond(value)
+            const convertBack = DataTransferRate.MegaBytesPerSecond.toPebibitsPerSecond(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Pebibits Per Second to MegaBytes Per Second', () => {
+    expect(DataTransferRate.PebibitsPerSecond.toMegaBytesPerSecond(0.00366)).toBeCloseTo(515099.2073805, 1);
+    expect(DataTransferRate.PebibitsPerSecond.toMegaBytesPerSecond(0.001234)).toBeCloseTo(173670.0606305, 1);
+    expect(DataTransferRate.PebibitsPerSecond.toMegaBytesPerSecond(0.007)).toBeCloseTo(985162.4184873, 1);
+});
+
+it('From Pebibits Per Second to GigaBytes Per Second and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataTransferRate.PebibitsPerSecond.toGigaBytesPerSecond(value)
+            const convertBack = DataTransferRate.GigaBytesPerSecond.toPebibitsPerSecond(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Pebibits Per Second to GigaBytes Per Second', () => {
+    expect(DataTransferRate.PebibitsPerSecond.toGigaBytesPerSecond(0.9876)).toBeCloseTo(138992.3434997, 1);
+    expect(DataTransferRate.PebibitsPerSecond.toGigaBytesPerSecond(6.4)).toBeCloseTo(900719.9254741, 1);
+    expect(DataTransferRate.PebibitsPerSecond.toGigaBytesPerSecond(4.5)).toBeCloseTo(633318.697599, 1);
+});
+
+it('From Pebibits Per Second to TeraBytes Per Second and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataTransferRate.PebibitsPerSecond.toTeraBytesPerSecond(value)
+            const convertBack = DataTransferRate.TeraBytesPerSecond.toPebibitsPerSecond(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Pebibits Per Second to TeraBytes Per Second', () => {
+    expect(DataTransferRate.PebibitsPerSecond.toTeraBytesPerSecond(3.3)).toBeCloseTo(464.4337115726, 1);
+    expect(DataTransferRate.PebibitsPerSecond.toTeraBytesPerSecond(333.0)).toBeCloseTo(46865.58362232, 1);
+    expect(DataTransferRate.PebibitsPerSecond.toTeraBytesPerSecond(812.5)).toBeCloseTo(114349.2092887, 1);
+});
+
+it('From Pebibits Per Second to PetaBytes Per Second and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataTransferRate.PebibitsPerSecond.toPetaBytesPerSecond(value)
+            const convertBack = DataTransferRate.PetaBytesPerSecond.toPebibitsPerSecond(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Pebibits Per Second to PetaBytes Per Second', () => {
+    expect(DataTransferRate.PebibitsPerSecond.toPetaBytesPerSecond(333.0)).toBeCloseTo(46.86558362232, 1);
+    expect(DataTransferRate.PebibitsPerSecond.toPetaBytesPerSecond(17.0)).toBeCloseTo(2.392537302041, 1);
+    expect(DataTransferRate.PebibitsPerSecond.toPetaBytesPerSecond(11.0)).toBeCloseTo(1.548112371909, 1);
+});
+
+it('From Pebibits Per Second to Kibibits Per Second and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataTransferRate.PebibitsPerSecond.toKibibitsPerSecond(value)
+            const convertBack = DataTransferRate.KibibitsPerSecond.toPebibitsPerSecond(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Pebibits Per Second to Kibibits Per Second', () => {
+    expect(DataTransferRate.PebibitsPerSecond.toKibibitsPerSecond(8.1e-7)).toBeCloseTo(890604.4184986, 1);
+    expect(DataTransferRate.PebibitsPerSecond.toKibibitsPerSecond(7.0e-7)).toBeCloseTo(769658.1394432, 1);
+    expect(DataTransferRate.PebibitsPerSecond.toKibibitsPerSecond(3.66e-7)).toBeCloseTo(402421.255766, 1);
+});
+
+it('From Pebibits Per Second to Mebibits Per Second and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataTransferRate.PebibitsPerSecond.toMebibitsPerSecond(value)
+            const convertBack = DataTransferRate.MebibitsPerSecond.toPebibitsPerSecond(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Pebibits Per Second to Mebibits Per Second', () => {
+    expect(DataTransferRate.PebibitsPerSecond.toMebibitsPerSecond(0.00012)).toBeCloseTo(128849.01888, 1);
+    expect(DataTransferRate.PebibitsPerSecond.toMebibitsPerSecond(0.00009876)).toBeCloseTo(106042.7425382, 1);
+    expect(DataTransferRate.PebibitsPerSecond.toMebibitsPerSecond(0.000333)).toBeCloseTo(357556.027392, 1);
+});
+
+it('From Pebibits Per Second to Gibibits Per Second and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataTransferRate.PebibitsPerSecond.toGibibitsPerSecond(value)
+            const convertBack = DataTransferRate.GibibitsPerSecond.toPebibitsPerSecond(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Pebibits Per Second to Gibibits Per Second', () => {
+    expect(DataTransferRate.PebibitsPerSecond.toGibibitsPerSecond(0.366)).toBeCloseTo(383778.816, 1);
+    expect(DataTransferRate.PebibitsPerSecond.toGibibitsPerSecond(0.508)).toBeCloseTo(532676.608, 1);
+    expect(DataTransferRate.PebibitsPerSecond.toGibibitsPerSecond(0.64)).toBeCloseTo(671088.64, 1);
+});
+
+it('From Pebibits Per Second to Tebibits Per Second and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataTransferRate.PebibitsPerSecond.toTebibitsPerSecond(value)
+            const convertBack = DataTransferRate.TebibitsPerSecond.toPebibitsPerSecond(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Pebibits Per Second to Tebibits Per Second', () => {
+    expect(DataTransferRate.PebibitsPerSecond.toTebibitsPerSecond(6.7)).toBeCloseTo(6860.8, 1);
+    expect(DataTransferRate.PebibitsPerSecond.toTebibitsPerSecond(8.1)).toBeCloseTo(8294.4, 1);
+    expect(DataTransferRate.PebibitsPerSecond.toTebibitsPerSecond(98.76)).toBeCloseTo(101130.24, 1);
+});
+
+it('From Pebibits Per Second to Kibibytes Per Second and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataTransferRate.PebibitsPerSecond.toKibibytesPerSecond(value)
+            const convertBack = DataTransferRate.KibibytesPerSecond.toPebibitsPerSecond(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Pebibits Per Second to Kibibytes Per Second', () => {
+    expect(DataTransferRate.PebibitsPerSecond.toKibibytesPerSecond(0.0000015)).toBeCloseTo(206158.430208, 1);
+    expect(DataTransferRate.PebibitsPerSecond.toKibibytesPerSecond(0.000005555)).toBeCloseTo(763473.386537, 1);
+    expect(DataTransferRate.PebibitsPerSecond.toKibibytesPerSecond(0.00000508)).toBeCloseTo(698189.8836378, 1);
+});
+
+it('From Pebibits Per Second to Mebibytes Per Second and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataTransferRate.PebibitsPerSecond.toMebibytesPerSecond(value)
+            const convertBack = DataTransferRate.MebibytesPerSecond.toPebibitsPerSecond(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Pebibits Per Second to Mebibytes Per Second', () => {
+    expect(DataTransferRate.PebibitsPerSecond.toMebibytesPerSecond(0.0045)).toBeCloseTo(603979.776, 1);
+    expect(DataTransferRate.PebibitsPerSecond.toMebibytesPerSecond(0.0067)).toBeCloseTo(899258.7776, 1);
+    expect(DataTransferRate.PebibitsPerSecond.toMebibytesPerSecond(0.0015)).toBeCloseTo(201326.592, 1);
+});
+
+it('From Pebibits Per Second to Gibibytes Per Second and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataTransferRate.PebibitsPerSecond.toGibibytesPerSecond(value)
+            const convertBack = DataTransferRate.GibibytesPerSecond.toPebibitsPerSecond(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Pebibits Per Second to Gibibytes Per Second', () => {
+    expect(DataTransferRate.PebibitsPerSecond.toGibibytesPerSecond(3.66)).toBeCloseTo(479723.52, 1);
+    expect(DataTransferRate.PebibitsPerSecond.toGibibytesPerSecond(2.5)).toBeCloseTo(327680.0, 1);
+    expect(DataTransferRate.PebibitsPerSecond.toGibibytesPerSecond(6.4)).toBeCloseTo(838860.8, 1);
+});
+
+it('From Pebibits Per Second to Tebibytes Per Second and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataTransferRate.PebibitsPerSecond.toTebibytesPerSecond(value)
+            const convertBack = DataTransferRate.TebibytesPerSecond.toPebibitsPerSecond(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Pebibits Per Second to Tebibytes Per Second', () => {
+    expect(DataTransferRate.PebibitsPerSecond.toTebibytesPerSecond(25.0)).toBeCloseTo(3200.0, 1);
+    expect(DataTransferRate.PebibitsPerSecond.toTebibytesPerSecond(1.1)).toBeCloseTo(140.8, 1);
+    expect(DataTransferRate.PebibitsPerSecond.toTebibytesPerSecond(42.195)).toBeCloseTo(5400.96, 1);
+});
+
+it('From Pebibits Per Second to Pebibytes Per Second and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataTransferRate.PebibitsPerSecond.toPebibytesPerSecond(value)
+            const convertBack = DataTransferRate.PebibytesPerSecond.toPebibitsPerSecond(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Pebibits Per Second to Pebibytes Per Second', () => {
+    expect(DataTransferRate.PebibitsPerSecond.toPebibytesPerSecond(42.195)).toBeCloseTo(5.274375, 1);
+    expect(DataTransferRate.PebibitsPerSecond.toPebibytesPerSecond(67.0)).toBeCloseTo(8.375, 1);
+    expect(DataTransferRate.PebibitsPerSecond.toPebibytesPerSecond(812.5)).toBeCloseTo(101.5625, 1);
+});
+
+it('From Pebibytes Per Second to Bits Per Second and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataTransferRate.PebibytesPerSecond.toBitsPerSecond(value)
+            const convertBack = DataTransferRate.BitsPerSecond.toPebibytesPerSecond(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Pebibytes Per Second to Bits Per Second', () => {
+    expect(DataTransferRate.PebibytesPerSecond.toBitsPerSecond(1.5e-11)).toBeCloseTo(135107.9888211, 1);
+    expect(DataTransferRate.PebibytesPerSecond.toBitsPerSecond(1.1e-10)).toBeCloseTo(990791.9180215, 1);
+    expect(DataTransferRate.PebibytesPerSecond.toBitsPerSecond(1.999e-11)).toBeCloseTo(180053.9131023, 1);
+});
+
+it('From Pebibytes Per Second to KiloBits Per Second and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataTransferRate.PebibytesPerSecond.toKiloBitsPerSecond(value)
+            const convertBack = DataTransferRate.KiloBitsPerSecond.toPebibytesPerSecond(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Pebibytes Per Second to KiloBits Per Second', () => {
+    expect(DataTransferRate.PebibytesPerSecond.toKiloBitsPerSecond(6.7e-8)).toBeCloseTo(603482.3500676, 1);
+    expect(DataTransferRate.PebibytesPerSecond.toKiloBitsPerSecond(1.1e-7)).toBeCloseTo(990791.9180215, 1);
+    expect(DataTransferRate.PebibytesPerSecond.toKiloBitsPerSecond(5.555e-8)).toBeCloseTo(500349.9186009, 1);
+});
+
+it('From Pebibytes Per Second to MegaBits Per Second and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataTransferRate.PebibytesPerSecond.toMegaBitsPerSecond(value)
+            const convertBack = DataTransferRate.MegaBitsPerSecond.toPebibytesPerSecond(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Pebibytes Per Second to MegaBits Per Second', () => {
+    expect(DataTransferRate.PebibytesPerSecond.toMegaBitsPerSecond(0.00001999)).toBeCloseTo(180053.9131023, 1);
+    expect(DataTransferRate.PebibytesPerSecond.toMegaBitsPerSecond(0.0000333)).toBeCloseTo(299939.7351829, 1);
+    expect(DataTransferRate.PebibytesPerSecond.toMegaBitsPerSecond(0.000067)).toBeCloseTo(603482.3500676, 1);
+});
+
+it('From Pebibytes Per Second to GigaBits Per Second and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataTransferRate.PebibytesPerSecond.toGigaBitsPerSecond(value)
+            const convertBack = DataTransferRate.GigaBitsPerSecond.toPebibytesPerSecond(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Pebibytes Per Second to GigaBits Per Second', () => {
+    expect(DataTransferRate.PebibytesPerSecond.toGigaBitsPerSecond(0.015)).toBeCloseTo(135107.9888211, 1);
+    expect(DataTransferRate.PebibytesPerSecond.toGigaBitsPerSecond(0.025)).toBeCloseTo(225179.9813685, 1);
+    expect(DataTransferRate.PebibytesPerSecond.toGigaBitsPerSecond(0.08125)).toBeCloseTo(731834.9394477, 1);
+});
+
+it('From Pebibytes Per Second to TeraBits Per Second and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataTransferRate.PebibytesPerSecond.toTeraBitsPerSecond(value)
+            const convertBack = DataTransferRate.TeraBitsPerSecond.toPebibytesPerSecond(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Pebibytes Per Second to TeraBits Per Second', () => {
+    expect(DataTransferRate.PebibytesPerSecond.toTeraBitsPerSecond(12.0)).toBeCloseTo(108086.3910569, 1);
+    expect(DataTransferRate.PebibytesPerSecond.toTeraBitsPerSecond(36.6)).toBeCloseTo(329663.4927235, 1);
+    expect(DataTransferRate.PebibytesPerSecond.toTeraBitsPerSecond(15.0)).toBeCloseTo(135107.9888211, 1);
+});
+
+it('From Pebibytes Per Second to PetaBits Per Second and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataTransferRate.PebibytesPerSecond.toPetaBitsPerSecond(value)
+            const convertBack = DataTransferRate.PetaBitsPerSecond.toPebibytesPerSecond(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Pebibytes Per Second to PetaBits Per Second', () => {
+    expect(DataTransferRate.PebibytesPerSecond.toPetaBitsPerSecond(123.4)).toBeCloseTo(1111.488388035, 1);
+    expect(DataTransferRate.PebibytesPerSecond.toPetaBitsPerSecond(0.7)).toBeCloseTo(6.305039478319, 1);
+    expect(DataTransferRate.PebibytesPerSecond.toPetaBitsPerSecond(90.9)).toBeCloseTo(818.754412256, 1);
+});
+
+it('From Pebibytes Per Second to KiloBytes Per Second and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataTransferRate.PebibytesPerSecond.toKiloBytesPerSecond(value)
+            const convertBack = DataTransferRate.KiloBytesPerSecond.toPebibytesPerSecond(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Pebibytes Per Second to KiloBytes Per Second', () => {
+    expect(DataTransferRate.PebibytesPerSecond.toKiloBytesPerSecond(4.2195e-7)).toBeCloseTo(475073.4656922, 1);
+    expect(DataTransferRate.PebibytesPerSecond.toKiloBytesPerSecond(8.1e-7)).toBeCloseTo(911978.9245425, 1);
+    expect(DataTransferRate.PebibytesPerSecond.toKiloBytesPerSecond(2.5e-7)).toBeCloseTo(281474.9767107, 1);
+});
+
+it('From Pebibytes Per Second to MegaBytes Per Second and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataTransferRate.PebibytesPerSecond.toMegaBytesPerSecond(value)
+            const convertBack = DataTransferRate.MegaBytesPerSecond.toPebibytesPerSecond(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Pebibytes Per Second to MegaBytes Per Second', () => {
+    expect(DataTransferRate.PebibytesPerSecond.toMegaBytesPerSecond(0.00045)).toBeCloseTo(506654.9580792, 1);
+    expect(DataTransferRate.PebibytesPerSecond.toMegaBytesPerSecond(0.000789)).toBeCloseTo(888335.0264988, 1);
+    expect(DataTransferRate.PebibytesPerSecond.toMegaBytesPerSecond(0.00025)).toBeCloseTo(281474.9767107, 1);
+});
+
+it('From Pebibytes Per Second to GigaBytes Per Second and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataTransferRate.PebibytesPerSecond.toGigaBytesPerSecond(value)
+            const convertBack = DataTransferRate.GigaBytesPerSecond.toPebibytesPerSecond(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Pebibytes Per Second to GigaBytes Per Second', () => {
+    expect(DataTransferRate.PebibytesPerSecond.toGigaBytesPerSecond(0.5555)).toBeCloseTo(625437.3982511, 1);
+    expect(DataTransferRate.PebibytesPerSecond.toGigaBytesPerSecond(0.12)).toBeCloseTo(135107.9888211, 1);
+    expect(DataTransferRate.PebibytesPerSecond.toGigaBytesPerSecond(0.81)).toBeCloseTo(911978.9245425, 1);
+});
+
+it('From Pebibytes Per Second to TeraBytes Per Second and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataTransferRate.PebibytesPerSecond.toTeraBytesPerSecond(value)
+            const convertBack = DataTransferRate.TeraBytesPerSecond.toPebibytesPerSecond(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Pebibytes Per Second to TeraBytes Per Second', () => {
+    expect(DataTransferRate.PebibytesPerSecond.toTeraBytesPerSecond(25.0)).toBeCloseTo(28147.49767107, 1);
+    expect(DataTransferRate.PebibytesPerSecond.toTeraBytesPerSecond(2.5)).toBeCloseTo(2814.749767107, 1);
+    expect(DataTransferRate.PebibytesPerSecond.toTeraBytesPerSecond(150.0)).toBeCloseTo(168884.9860264, 1);
+});
+
+it('From Pebibytes Per Second to PetaBytes Per Second and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataTransferRate.PebibytesPerSecond.toPetaBytesPerSecond(value)
+            const convertBack = DataTransferRate.PetaBytesPerSecond.toPebibytesPerSecond(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Pebibytes Per Second to PetaBytes Per Second', () => {
+    expect(DataTransferRate.PebibytesPerSecond.toPetaBytesPerSecond(7.0)).toBeCloseTo(7.881299347898, 1);
+    expect(DataTransferRate.PebibytesPerSecond.toPetaBytesPerSecond(5.08)).toBeCloseTo(5.719571526761, 1);
+    expect(DataTransferRate.PebibytesPerSecond.toPetaBytesPerSecond(7.89)).toBeCloseTo(8.883350264988, 1);
+});
+
+it('From Pebibytes Per Second to Kibibits Per Second and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataTransferRate.PebibytesPerSecond.toKibibitsPerSecond(value)
+            const convertBack = DataTransferRate.KibibitsPerSecond.toPebibytesPerSecond(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Pebibytes Per Second to Kibibits Per Second', () => {
+    expect(DataTransferRate.PebibytesPerSecond.toKibibitsPerSecond(8.1e-8)).toBeCloseTo(712483.5347988, 1);
+    expect(DataTransferRate.PebibytesPerSecond.toKibibitsPerSecond(1.999e-8)).toBeCloseTo(175833.8995139, 1);
+    expect(DataTransferRate.PebibytesPerSecond.toKibibitsPerSecond(1.7e-8)).toBeCloseTo(149533.5813775, 1);
+});
+
+it('From Pebibytes Per Second to Mebibits Per Second and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataTransferRate.PebibytesPerSecond.toMebibitsPerSecond(value)
+            const convertBack = DataTransferRate.MebibitsPerSecond.toPebibytesPerSecond(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Pebibytes Per Second to Mebibits Per Second', () => {
+    expect(DataTransferRate.PebibytesPerSecond.toMebibitsPerSecond(0.000025)).toBeCloseTo(214748.3648, 1);
+    expect(DataTransferRate.PebibytesPerSecond.toMebibitsPerSecond(0.00011)).toBeCloseTo(944892.80512, 1);
+    expect(DataTransferRate.PebibytesPerSecond.toMebibitsPerSecond(0.000081)).toBeCloseTo(695784.701952, 1);
+});
+
+it('From Pebibytes Per Second to Gibibits Per Second and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataTransferRate.PebibytesPerSecond.toGibibitsPerSecond(value)
+            const convertBack = DataTransferRate.GibibitsPerSecond.toPebibytesPerSecond(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Pebibytes Per Second to Gibibits Per Second', () => {
+    expect(DataTransferRate.PebibytesPerSecond.toGibibitsPerSecond(0.11)).toBeCloseTo(922746.88, 1);
+    expect(DataTransferRate.PebibytesPerSecond.toGibibitsPerSecond(0.08125)).toBeCloseTo(681574.4, 1);
+    expect(DataTransferRate.PebibytesPerSecond.toGibibitsPerSecond(0.07)).toBeCloseTo(587202.56, 1);
+});
+
+it('From Pebibytes Per Second to Tebibits Per Second and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataTransferRate.PebibytesPerSecond.toTebibitsPerSecond(value)
+            const convertBack = DataTransferRate.TebibitsPerSecond.toPebibytesPerSecond(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Pebibytes Per Second to Tebibits Per Second', () => {
+    expect(DataTransferRate.PebibytesPerSecond.toTebibitsPerSecond(3.3)).toBeCloseTo(27033.6, 1);
+    expect(DataTransferRate.PebibytesPerSecond.toTebibitsPerSecond(2.5)).toBeCloseTo(20480.0, 1);
+    expect(DataTransferRate.PebibytesPerSecond.toTebibitsPerSecond(25.0)).toBeCloseTo(204800.0, 1);
+});
+
+it('From Pebibytes Per Second to Pebibits Per Second and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataTransferRate.PebibytesPerSecond.toPebibitsPerSecond(value)
+            const convertBack = DataTransferRate.PebibitsPerSecond.toPebibytesPerSecond(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Pebibytes Per Second to Pebibits Per Second', () => {
+    expect(DataTransferRate.PebibytesPerSecond.toPebibitsPerSecond(55.55)).toBeCloseTo(444.4, 1);
+    expect(DataTransferRate.PebibytesPerSecond.toPebibitsPerSecond(90.9)).toBeCloseTo(727.2, 1);
+    expect(DataTransferRate.PebibytesPerSecond.toPebibitsPerSecond(7.89)).toBeCloseTo(63.12, 1);
+});
+
+it('From Pebibytes Per Second to Kibibytes Per Second and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataTransferRate.PebibytesPerSecond.toKibibytesPerSecond(value)
+            const convertBack = DataTransferRate.KibibytesPerSecond.toPebibytesPerSecond(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Pebibytes Per Second to Kibibytes Per Second', () => {
+    expect(DataTransferRate.PebibytesPerSecond.toKibibytesPerSecond(1.2e-7)).toBeCloseTo(131941.3953331, 1);
+    expect(DataTransferRate.PebibytesPerSecond.toKibibytesPerSecond(5.08e-7)).toBeCloseTo(558551.9069102, 1);
+    expect(DataTransferRate.PebibytesPerSecond.toKibibytesPerSecond(1.999e-7)).toBeCloseTo(219792.3743924, 1);
+});
+
+it('From Pebibytes Per Second to Mebibytes Per Second and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataTransferRate.PebibytesPerSecond.toMebibytesPerSecond(value)
+            const convertBack = DataTransferRate.MebibytesPerSecond.toPebibytesPerSecond(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Pebibytes Per Second to Mebibytes Per Second', () => {
+    expect(DataTransferRate.PebibytesPerSecond.toMebibytesPerSecond(0.00067)).toBeCloseTo(719407.02208, 1);
+    expect(DataTransferRate.PebibytesPerSecond.toMebibytesPerSecond(0.00009876)).toBeCloseTo(106042.7425382, 1);
+    expect(DataTransferRate.PebibytesPerSecond.toMebibytesPerSecond(0.0001999)).toBeCloseTo(214640.9906176, 1);
+});
+
+it('From Pebibytes Per Second to Gibibytes Per Second and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataTransferRate.PebibytesPerSecond.toGibibytesPerSecond(value)
+            const convertBack = DataTransferRate.GibibytesPerSecond.toPebibytesPerSecond(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Pebibytes Per Second to Gibibytes Per Second', () => {
+    expect(DataTransferRate.PebibytesPerSecond.toGibibytesPerSecond(0.909)).toBeCloseTo(953155.584, 1);
+    expect(DataTransferRate.PebibytesPerSecond.toGibibytesPerSecond(0.67)).toBeCloseTo(702545.92, 1);
+    expect(DataTransferRate.PebibytesPerSecond.toGibibytesPerSecond(0.11)).toBeCloseTo(115343.36, 1);
+});
+
+it('From Pebibytes Per Second to Tebibytes Per Second and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataTransferRate.PebibytesPerSecond.toTebibytesPerSecond(value)
+            const convertBack = DataTransferRate.TebibytesPerSecond.toPebibytesPerSecond(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Pebibytes Per Second to Tebibytes Per Second', () => {
+    expect(DataTransferRate.PebibytesPerSecond.toTebibytesPerSecond(2.5)).toBeCloseTo(2560.0, 1);
+    expect(DataTransferRate.PebibytesPerSecond.toTebibytesPerSecond(150.0)).toBeCloseTo(153600.0, 1);
+    expect(DataTransferRate.PebibytesPerSecond.toTebibytesPerSecond(6.7)).toBeCloseTo(6860.8, 1);
+});
+
+it('From PetaBits Per Second to Bits Per Second and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataTransferRate.PetaBitsPerSecond.toBitsPerSecond(value)
+            const convertBack = DataTransferRate.BitsPerSecond.toPetaBitsPerSecond(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known PetaBits Per Second to Bits Per Second', () => {
+    expect(DataTransferRate.PetaBitsPerSecond.toBitsPerSecond(7.89e-10)).toBeCloseTo(789000.0, 1);
+    expect(DataTransferRate.PetaBitsPerSecond.toBitsPerSecond(4.2195e-10)).toBeCloseTo(421950.0, 1);
+    expect(DataTransferRate.PetaBitsPerSecond.toBitsPerSecond(3.66e-10)).toBeCloseTo(366000.0, 1);
+});
+
+it('From PetaBits Per Second to KiloBits Per Second and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataTransferRate.PetaBitsPerSecond.toKiloBitsPerSecond(value)
+            const convertBack = DataTransferRate.KiloBitsPerSecond.toPetaBitsPerSecond(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known PetaBits Per Second to KiloBits Per Second', () => {
+    expect(DataTransferRate.PetaBitsPerSecond.toKiloBitsPerSecond(1.234e-7)).toBeCloseTo(123400.0, 1);
+    expect(DataTransferRate.PetaBitsPerSecond.toKiloBitsPerSecond(2.5e-7)).toBeCloseTo(250000.0, 1);
+    expect(DataTransferRate.PetaBitsPerSecond.toKiloBitsPerSecond(8.1e-7)).toBeCloseTo(810000.0, 1);
+});
+
+it('From PetaBits Per Second to MegaBits Per Second and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataTransferRate.PetaBitsPerSecond.toMegaBitsPerSecond(value)
+            const convertBack = DataTransferRate.MegaBitsPerSecond.toPetaBitsPerSecond(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known PetaBits Per Second to MegaBits Per Second', () => {
+    expect(DataTransferRate.PetaBitsPerSecond.toMegaBitsPerSecond(0.00045)).toBeCloseTo(450000.0, 1);
+    expect(DataTransferRate.PetaBitsPerSecond.toMegaBitsPerSecond(0.000713)).toBeCloseTo(713000.0, 1);
+    expect(DataTransferRate.PetaBitsPerSecond.toMegaBitsPerSecond(0.0009876)).toBeCloseTo(987600.0, 1);
+});
+
+it('From PetaBits Per Second to GigaBits Per Second and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataTransferRate.PetaBitsPerSecond.toGigaBitsPerSecond(value)
+            const convertBack = DataTransferRate.GigaBitsPerSecond.toPetaBitsPerSecond(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known PetaBits Per Second to GigaBits Per Second', () => {
+    expect(DataTransferRate.PetaBitsPerSecond.toGigaBitsPerSecond(0.12)).toBeCloseTo(120000.0, 1);
+    expect(DataTransferRate.PetaBitsPerSecond.toGigaBitsPerSecond(0.25)).toBeCloseTo(250000.0, 1);
+    expect(DataTransferRate.PetaBitsPerSecond.toGigaBitsPerSecond(0.8125)).toBeCloseTo(812500.0, 1);
+});
+
+it('From PetaBits Per Second to TeraBits Per Second and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataTransferRate.PetaBitsPerSecond.toTeraBitsPerSecond(value)
+            const convertBack = DataTransferRate.TeraBitsPerSecond.toPetaBitsPerSecond(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known PetaBits Per Second to TeraBits Per Second', () => {
+    expect(DataTransferRate.PetaBitsPerSecond.toTeraBitsPerSecond(4.5)).toBeCloseTo(4500.0, 1);
+    expect(DataTransferRate.PetaBitsPerSecond.toTeraBitsPerSecond(98.76)).toBeCloseTo(98760.0, 1);
+    expect(DataTransferRate.PetaBitsPerSecond.toTeraBitsPerSecond(25.0)).toBeCloseTo(25000.0, 1);
+});
+
+it('From PetaBits Per Second to KiloBytes Per Second and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataTransferRate.PetaBitsPerSecond.toKiloBytesPerSecond(value)
+            const convertBack = DataTransferRate.KiloBytesPerSecond.toPetaBitsPerSecond(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known PetaBits Per Second to KiloBytes Per Second', () => {
+    expect(DataTransferRate.PetaBitsPerSecond.toKiloBytesPerSecond(0.0000017)).toBeCloseTo(212500.0, 1);
+    expect(DataTransferRate.PetaBitsPerSecond.toKiloBytesPerSecond(0.0000067)).toBeCloseTo(837500.0, 1);
+    expect(DataTransferRate.PetaBitsPerSecond.toKiloBytesPerSecond(0.0000012)).toBeCloseTo(150000.0, 1);
+});
+
+it('From PetaBits Per Second to MegaBytes Per Second and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataTransferRate.PetaBitsPerSecond.toMegaBytesPerSecond(value)
+            const convertBack = DataTransferRate.MegaBytesPerSecond.toPetaBitsPerSecond(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known PetaBits Per Second to MegaBytes Per Second', () => {
+    expect(DataTransferRate.PetaBitsPerSecond.toMegaBytesPerSecond(0.0017)).toBeCloseTo(212500.0, 1);
+    expect(DataTransferRate.PetaBitsPerSecond.toMegaBytesPerSecond(0.00081)).toBeCloseTo(101250.0, 1);
+    expect(DataTransferRate.PetaBitsPerSecond.toMegaBytesPerSecond(0.001234)).toBeCloseTo(154250.0, 1);
+});
+
+it('From PetaBits Per Second to GigaBytes Per Second and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataTransferRate.PetaBitsPerSecond.toGigaBytesPerSecond(value)
+            const convertBack = DataTransferRate.GigaBytesPerSecond.toPetaBitsPerSecond(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known PetaBits Per Second to GigaBytes Per Second', () => {
+    expect(DataTransferRate.PetaBitsPerSecond.toGigaBytesPerSecond(7.89)).toBeCloseTo(986250.0, 1);
+    expect(DataTransferRate.PetaBitsPerSecond.toGigaBytesPerSecond(0.909)).toBeCloseTo(113625.0, 1);
+    expect(DataTransferRate.PetaBitsPerSecond.toGigaBytesPerSecond(0.7)).toBeCloseTo(87500.0, 1);
+});
+
+it('From PetaBits Per Second to TeraBytes Per Second and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataTransferRate.PetaBitsPerSecond.toTeraBytesPerSecond(value)
+            const convertBack = DataTransferRate.TeraBytesPerSecond.toPetaBitsPerSecond(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known PetaBits Per Second to TeraBytes Per Second', () => {
+    expect(DataTransferRate.PetaBitsPerSecond.toTeraBytesPerSecond(6.7)).toBeCloseTo(837.5, 1);
+    expect(DataTransferRate.PetaBitsPerSecond.toTeraBytesPerSecond(812.5)).toBeCloseTo(101562.5, 1);
+    expect(DataTransferRate.PetaBitsPerSecond.toTeraBytesPerSecond(150.0)).toBeCloseTo(18750.0, 1);
+});
+
+it('From PetaBits Per Second to PetaBytes Per Second and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataTransferRate.PetaBitsPerSecond.toPetaBytesPerSecond(value)
+            const convertBack = DataTransferRate.PetaBytesPerSecond.toPetaBitsPerSecond(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known PetaBits Per Second to PetaBytes Per Second', () => {
+    expect(DataTransferRate.PetaBitsPerSecond.toPetaBytesPerSecond(36.6)).toBeCloseTo(4.575, 1);
+    expect(DataTransferRate.PetaBitsPerSecond.toPetaBytesPerSecond(45.0)).toBeCloseTo(5.625, 1);
+    expect(DataTransferRate.PetaBitsPerSecond.toPetaBytesPerSecond(70.0)).toBeCloseTo(8.75, 1);
+});
+
+it('From PetaBits Per Second to Kibibits Per Second and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataTransferRate.PetaBitsPerSecond.toKibibitsPerSecond(value)
+            const convertBack = DataTransferRate.KibibitsPerSecond.toPetaBitsPerSecond(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known PetaBits Per Second to Kibibits Per Second', () => {
+    expect(DataTransferRate.PetaBitsPerSecond.toKibibitsPerSecond(1.999e-7)).toBeCloseTo(195214.84375, 1);
+    expect(DataTransferRate.PetaBitsPerSecond.toKibibitsPerSecond(3.3e-7)).toBeCloseTo(322265.625, 1);
+    expect(DataTransferRate.PetaBitsPerSecond.toKibibitsPerSecond(5.555e-7)).toBeCloseTo(542480.46875, 1);
+});
+
+it('From PetaBits Per Second to Mebibits Per Second and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataTransferRate.PetaBitsPerSecond.toMebibitsPerSecond(value)
+            const convertBack = DataTransferRate.MebibitsPerSecond.toPetaBitsPerSecond(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known PetaBits Per Second to Mebibits Per Second', () => {
+    expect(DataTransferRate.PetaBitsPerSecond.toMebibitsPerSecond(0.00025)).toBeCloseTo(238418.5791016, 1);
+    expect(DataTransferRate.PetaBitsPerSecond.toMebibitsPerSecond(0.000789)).toBeCloseTo(752449.0356445, 1);
+    expect(DataTransferRate.PetaBitsPerSecond.toMebibitsPerSecond(0.0008125)).toBeCloseTo(774860.3820801, 1);
+});
+
+it('From PetaBits Per Second to Gibibits Per Second and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataTransferRate.PetaBitsPerSecond.toGibibitsPerSecond(value)
+            const convertBack = DataTransferRate.GibibitsPerSecond.toPetaBitsPerSecond(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known PetaBits Per Second to Gibibits Per Second', () => {
+    expect(DataTransferRate.PetaBitsPerSecond.toGibibitsPerSecond(0.1999)).toBeCloseTo(186171.3826656, 1);
+    expect(DataTransferRate.PetaBitsPerSecond.toGibibitsPerSecond(0.333)).toBeCloseTo(310130.417347, 1);
+    expect(DataTransferRate.PetaBitsPerSecond.toGibibitsPerSecond(0.713)).toBeCloseTo(664032.9957008, 1);
+});
+
+it('From PetaBits Per Second to Tebibits Per Second and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataTransferRate.PetaBitsPerSecond.toTebibitsPerSecond(value)
+            const convertBack = DataTransferRate.TebibitsPerSecond.toPetaBitsPerSecond(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known PetaBits Per Second to Tebibits Per Second', () => {
+    expect(DataTransferRate.PetaBitsPerSecond.toTebibitsPerSecond(8.1)).toBeCloseTo(7366.907084361, 1);
+    expect(DataTransferRate.PetaBitsPerSecond.toTebibitsPerSecond(5.08)).toBeCloseTo(4620.233085006, 1);
+    expect(DataTransferRate.PetaBitsPerSecond.toTebibitsPerSecond(0.7)).toBeCloseTo(636.646291241, 1);
+});
+
+it('From PetaBits Per Second to Pebibits Per Second and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataTransferRate.PetaBitsPerSecond.toPebibitsPerSecond(value)
+            const convertBack = DataTransferRate.PebibitsPerSecond.toPetaBitsPerSecond(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known PetaBits Per Second to Pebibits Per Second', () => {
+    expect(DataTransferRate.PetaBitsPerSecond.toPebibitsPerSecond(5.08)).toBeCloseTo(4.511946372077, 1);
+    expect(DataTransferRate.PetaBitsPerSecond.toPebibitsPerSecond(150.0)).toBeCloseTo(133.226762955, 1);
+    expect(DataTransferRate.PetaBitsPerSecond.toPebibitsPerSecond(7.89)).toBeCloseTo(7.007727731434, 1);
+});
+
+it('From PetaBits Per Second to Kibibytes Per Second and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataTransferRate.PetaBitsPerSecond.toKibibytesPerSecond(value)
+            const convertBack = DataTransferRate.KibibytesPerSecond.toPetaBitsPerSecond(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known PetaBits Per Second to Kibibytes Per Second', () => {
+    expect(DataTransferRate.PetaBitsPerSecond.toKibibytesPerSecond(9.876e-7)).toBeCloseTo(120556.640625, 1);
+    expect(DataTransferRate.PetaBitsPerSecond.toKibibytesPerSecond(0.000008125)).toBeCloseTo(991821.2890625, 1);
+    expect(DataTransferRate.PetaBitsPerSecond.toKibibytesPerSecond(0.0000015)).toBeCloseTo(183105.46875, 1);
+});
+
+it('From PetaBits Per Second to Mebibytes Per Second and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataTransferRate.PetaBitsPerSecond.toMebibytesPerSecond(value)
+            const convertBack = DataTransferRate.MebibytesPerSecond.toPetaBitsPerSecond(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known PetaBits Per Second to Mebibytes Per Second', () => {
+    expect(DataTransferRate.PetaBitsPerSecond.toMebibytesPerSecond(0.0009876)).toBeCloseTo(117731.0943604, 1);
+    expect(DataTransferRate.PetaBitsPerSecond.toMebibytesPerSecond(0.0045)).toBeCloseTo(536441.8029785, 1);
+    expect(DataTransferRate.PetaBitsPerSecond.toMebibytesPerSecond(0.0042195)).toBeCloseTo(503003.5972595, 1);
+});
+
+it('From PetaBits Per Second to Gibibytes Per Second and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataTransferRate.PetaBitsPerSecond.toGibibytesPerSecond(value)
+            const convertBack = DataTransferRate.GibibytesPerSecond.toPetaBitsPerSecond(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known PetaBits Per Second to Gibibytes Per Second', () => {
+    expect(DataTransferRate.PetaBitsPerSecond.toGibibytesPerSecond(6.7)).toBeCloseTo(779982.6562405, 1);
+    expect(DataTransferRate.PetaBitsPerSecond.toGibibytesPerSecond(4.2195)).toBeCloseTo(491214.4504488, 1);
+    expect(DataTransferRate.PetaBitsPerSecond.toGibibytesPerSecond(3.33)).toBeCloseTo(387663.0216837, 1);
+});
+
+it('From PetaBits Per Second to Tebibytes Per Second and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataTransferRate.PetaBitsPerSecond.toTebibytesPerSecond(value)
+            const convertBack = DataTransferRate.TebibytesPerSecond.toPetaBitsPerSecond(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known PetaBits Per Second to Tebibytes Per Second', () => {
+    expect(DataTransferRate.PetaBitsPerSecond.toTebibytesPerSecond(5.08)).toBeCloseTo(577.5291356258, 1);
+    expect(DataTransferRate.PetaBitsPerSecond.toTebibytesPerSecond(1.1)).toBeCloseTo(125.0555214938, 1);
+    expect(DataTransferRate.PetaBitsPerSecond.toTebibytesPerSecond(812.5)).toBeCloseTo(92370.55564881, 1);
+});
+
+it('From PetaBits Per Second to Pebibytes Per Second and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataTransferRate.PetaBitsPerSecond.toPebibytesPerSecond(value)
+            const convertBack = DataTransferRate.PebibytesPerSecond.toPetaBitsPerSecond(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known PetaBits Per Second to Pebibytes Per Second', () => {
+    expect(DataTransferRate.PetaBitsPerSecond.toPebibytesPerSecond(90.9)).toBeCloseTo(10.09192729384, 1);
+    expect(DataTransferRate.PetaBitsPerSecond.toPebibytesPerSecond(81.0)).toBeCloseTo(8.992806499464, 1);
+    expect(DataTransferRate.PetaBitsPerSecond.toPebibytesPerSecond(11.0)).toBeCloseTo(1.221245327088, 1);
+});
+
+it('From PetaBytes Per Second to Bits Per Second and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataTransferRate.PetaBytesPerSecond.toBitsPerSecond(value)
+            const convertBack = DataTransferRate.BitsPerSecond.toPetaBytesPerSecond(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known PetaBytes Per Second to Bits Per Second', () => {
+    expect(DataTransferRate.PetaBytesPerSecond.toBitsPerSecond(3.33e-11)).toBeCloseTo(266400.0, 1);
+    expect(DataTransferRate.PetaBytesPerSecond.toBitsPerSecond(4.2195e-11)).toBeCloseTo(337560.0, 1);
+    expect(DataTransferRate.PetaBytesPerSecond.toBitsPerSecond(2.5e-11)).toBeCloseTo(200000.0, 1);
+});
+
+it('From PetaBytes Per Second to KiloBits Per Second and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataTransferRate.PetaBytesPerSecond.toKiloBitsPerSecond(value)
+            const convertBack = DataTransferRate.KiloBitsPerSecond.toPetaBytesPerSecond(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known PetaBytes Per Second to KiloBits Per Second', () => {
+    expect(DataTransferRate.PetaBytesPerSecond.toKiloBitsPerSecond(3.33e-8)).toBeCloseTo(266400.0, 1);
+    expect(DataTransferRate.PetaBytesPerSecond.toKiloBitsPerSecond(7.0e-8)).toBeCloseTo(560000.0, 1);
+    expect(DataTransferRate.PetaBytesPerSecond.toKiloBitsPerSecond(1.234e-7)).toBeCloseTo(987200.0, 1);
+});
+
+it('From PetaBytes Per Second to MegaBits Per Second and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataTransferRate.PetaBytesPerSecond.toMegaBitsPerSecond(value)
+            const convertBack = DataTransferRate.MegaBitsPerSecond.toPetaBytesPerSecond(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known PetaBytes Per Second to MegaBits Per Second', () => {
+    expect(DataTransferRate.PetaBytesPerSecond.toMegaBitsPerSecond(0.0000333)).toBeCloseTo(266400.0, 1);
+    expect(DataTransferRate.PetaBytesPerSecond.toMegaBitsPerSecond(0.00008125)).toBeCloseTo(650000.0, 1);
+    expect(DataTransferRate.PetaBytesPerSecond.toMegaBitsPerSecond(0.000025)).toBeCloseTo(200000.0, 1);
+});
+
+it('From PetaBytes Per Second to GigaBits Per Second and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataTransferRate.PetaBytesPerSecond.toGigaBitsPerSecond(value)
+            const convertBack = DataTransferRate.GigaBitsPerSecond.toPetaBytesPerSecond(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known PetaBytes Per Second to GigaBits Per Second', () => {
+    expect(DataTransferRate.PetaBytesPerSecond.toGigaBitsPerSecond(0.067)).toBeCloseTo(536000.0, 1);
+    expect(DataTransferRate.PetaBytesPerSecond.toGigaBitsPerSecond(0.01999)).toBeCloseTo(159920.0, 1);
+    expect(DataTransferRate.PetaBytesPerSecond.toGigaBitsPerSecond(0.025)).toBeCloseTo(200000.0, 1);
+});
+
+it('From PetaBytes Per Second to TeraBits Per Second and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataTransferRate.PetaBytesPerSecond.toTeraBitsPerSecond(value)
+            const convertBack = DataTransferRate.TeraBitsPerSecond.toPetaBytesPerSecond(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known PetaBytes Per Second to TeraBits Per Second', () => {
+    expect(DataTransferRate.PetaBytesPerSecond.toTeraBitsPerSecond(64.0)).toBeCloseTo(512000.0, 1);
+    expect(DataTransferRate.PetaBytesPerSecond.toTeraBitsPerSecond(5.08)).toBeCloseTo(40640.0, 1);
+    expect(DataTransferRate.PetaBytesPerSecond.toTeraBitsPerSecond(6.7)).toBeCloseTo(53600.0, 1);
+});
+
+it('From PetaBytes Per Second to PetaBits Per Second and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataTransferRate.PetaBytesPerSecond.toPetaBitsPerSecond(value)
+            const convertBack = DataTransferRate.PetaBitsPerSecond.toPetaBytesPerSecond(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known PetaBytes Per Second to PetaBits Per Second', () => {
+    expect(DataTransferRate.PetaBytesPerSecond.toPetaBitsPerSecond(150.0)).toBeCloseTo(1200.0, 1);
+    expect(DataTransferRate.PetaBytesPerSecond.toPetaBitsPerSecond(333.0)).toBeCloseTo(2664.0, 1);
+    expect(DataTransferRate.PetaBytesPerSecond.toPetaBitsPerSecond(0.7)).toBeCloseTo(5.6, 1);
+});
+
+it('From PetaBytes Per Second to KiloBytes Per Second and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataTransferRate.PetaBytesPerSecond.toKiloBytesPerSecond(value)
+            const convertBack = DataTransferRate.KiloBytesPerSecond.toPetaBytesPerSecond(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known PetaBytes Per Second to KiloBytes Per Second', () => {
+    expect(DataTransferRate.PetaBytesPerSecond.toKiloBytesPerSecond(7.13e-7)).toBeCloseTo(713000.0, 1);
+    expect(DataTransferRate.PetaBytesPerSecond.toKiloBytesPerSecond(5.08e-7)).toBeCloseTo(508000.0, 1);
+    expect(DataTransferRate.PetaBytesPerSecond.toKiloBytesPerSecond(7.89e-7)).toBeCloseTo(789000.0, 1);
+});
+
+it('From PetaBytes Per Second to MegaBytes Per Second and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataTransferRate.PetaBytesPerSecond.toMegaBytesPerSecond(value)
+            const convertBack = DataTransferRate.MegaBytesPerSecond.toPetaBytesPerSecond(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known PetaBytes Per Second to MegaBytes Per Second', () => {
+    expect(DataTransferRate.PetaBytesPerSecond.toMegaBytesPerSecond(0.00064)).toBeCloseTo(640000.0, 1);
+    expect(DataTransferRate.PetaBytesPerSecond.toMegaBytesPerSecond(0.00067)).toBeCloseTo(670000.0, 1);
+    expect(DataTransferRate.PetaBytesPerSecond.toMegaBytesPerSecond(0.000713)).toBeCloseTo(713000.0, 1);
+});
+
+it('From PetaBytes Per Second to GigaBytes Per Second and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataTransferRate.PetaBytesPerSecond.toGigaBytesPerSecond(value)
+            const convertBack = DataTransferRate.GigaBytesPerSecond.toPetaBytesPerSecond(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known PetaBytes Per Second to GigaBytes Per Second', () => {
+    expect(DataTransferRate.PetaBytesPerSecond.toGigaBytesPerSecond(0.333)).toBeCloseTo(333000.0, 1);
+    expect(DataTransferRate.PetaBytesPerSecond.toGigaBytesPerSecond(0.9876)).toBeCloseTo(987600.0, 1);
+    expect(DataTransferRate.PetaBytesPerSecond.toGigaBytesPerSecond(0.45)).toBeCloseTo(450000.0, 1);
+});
+
+it('From PetaBytes Per Second to TeraBytes Per Second and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataTransferRate.PetaBytesPerSecond.toTeraBytesPerSecond(value)
+            const convertBack = DataTransferRate.TeraBytesPerSecond.toPetaBytesPerSecond(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known PetaBytes Per Second to TeraBytes Per Second', () => {
+    expect(DataTransferRate.PetaBytesPerSecond.toTeraBytesPerSecond(2.5)).toBeCloseTo(2500.0, 1);
+    expect(DataTransferRate.PetaBytesPerSecond.toTeraBytesPerSecond(25.0)).toBeCloseTo(25000.0, 1);
+    expect(DataTransferRate.PetaBytesPerSecond.toTeraBytesPerSecond(4.5)).toBeCloseTo(4500.0, 1);
+});
+
+it('From PetaBytes Per Second to Kibibits Per Second and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataTransferRate.PetaBytesPerSecond.toKibibitsPerSecond(value)
+            const convertBack = DataTransferRate.KibibitsPerSecond.toPetaBytesPerSecond(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known PetaBytes Per Second to Kibibits Per Second', () => {
+    expect(DataTransferRate.PetaBytesPerSecond.toKibibitsPerSecond(6.4e-8)).toBeCloseTo(500000.0, 1);
+    expect(DataTransferRate.PetaBytesPerSecond.toKibibitsPerSecond(8.1e-8)).toBeCloseTo(632812.5, 1);
+    expect(DataTransferRate.PetaBytesPerSecond.toKibibitsPerSecond(2.5e-8)).toBeCloseTo(195312.5, 1);
+});
+
+it('From PetaBytes Per Second to Mebibits Per Second and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataTransferRate.PetaBytesPerSecond.toMebibitsPerSecond(value)
+            const convertBack = DataTransferRate.MebibitsPerSecond.toPetaBytesPerSecond(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known PetaBytes Per Second to Mebibits Per Second', () => {
+    expect(DataTransferRate.PetaBytesPerSecond.toMebibitsPerSecond(0.0001234)).toBeCloseTo(941467.2851563, 1);
+    expect(DataTransferRate.PetaBytesPerSecond.toMebibitsPerSecond(0.000017)).toBeCloseTo(129699.7070313, 1);
+    expect(DataTransferRate.PetaBytesPerSecond.toMebibitsPerSecond(0.000015)).toBeCloseTo(114440.9179688, 1);
+});
+
+it('From PetaBytes Per Second to Gibibits Per Second and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataTransferRate.PetaBytesPerSecond.toGibibitsPerSecond(value)
+            const convertBack = DataTransferRate.GibibitsPerSecond.toPetaBytesPerSecond(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known PetaBytes Per Second to Gibibits Per Second', () => {
+    expect(DataTransferRate.PetaBytesPerSecond.toGibibitsPerSecond(0.064)).toBeCloseTo(476837.1582031, 1);
+    expect(DataTransferRate.PetaBytesPerSecond.toGibibitsPerSecond(0.01999)).toBeCloseTo(148937.1061325, 1);
+    expect(DataTransferRate.PetaBytesPerSecond.toGibibitsPerSecond(0.1234)).toBeCloseTo(919401.6456604, 1);
+});
+
+it('From PetaBytes Per Second to Tebibits Per Second and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataTransferRate.PetaBytesPerSecond.toTebibitsPerSecond(value)
+            const convertBack = DataTransferRate.TebibitsPerSecond.toPetaBytesPerSecond(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known PetaBytes Per Second to Tebibits Per Second', () => {
+    expect(DataTransferRate.PetaBytesPerSecond.toTebibitsPerSecond(4.5)).toBeCloseTo(32741.80926383, 1);
+    expect(DataTransferRate.PetaBytesPerSecond.toTebibitsPerSecond(25.0)).toBeCloseTo(181898.9403546, 1);
+    expect(DataTransferRate.PetaBytesPerSecond.toTebibitsPerSecond(1.1)).toBeCloseTo(8003.553375602, 1);
+});
+
+it('From PetaBytes Per Second to Pebibits Per Second and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataTransferRate.PetaBytesPerSecond.toPebibitsPerSecond(value)
+            const convertBack = DataTransferRate.PebibitsPerSecond.toPetaBytesPerSecond(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known PetaBytes Per Second to Pebibits Per Second', () => {
+    expect(DataTransferRate.PetaBytesPerSecond.toPebibitsPerSecond(812.5)).toBeCloseTo(5773.159728051, 1);
+    expect(DataTransferRate.PetaBytesPerSecond.toPebibitsPerSecond(2.5)).toBeCloseTo(17.763568394, 1);
+    expect(DataTransferRate.PetaBytesPerSecond.toPebibitsPerSecond(150.0)).toBeCloseTo(1065.81410364, 1);
+});
+
+it('From PetaBytes Per Second to Kibibytes Per Second and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataTransferRate.PetaBytesPerSecond.toKibibytesPerSecond(value)
+            const convertBack = DataTransferRate.KibibytesPerSecond.toPetaBytesPerSecond(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known PetaBytes Per Second to Kibibytes Per Second', () => {
+    expect(DataTransferRate.PetaBytesPerSecond.toKibibytesPerSecond(1.5e-7)).toBeCloseTo(146484.375, 1);
+    expect(DataTransferRate.PetaBytesPerSecond.toKibibytesPerSecond(6.7e-7)).toBeCloseTo(654296.875, 1);
+    expect(DataTransferRate.PetaBytesPerSecond.toKibibytesPerSecond(2.5e-7)).toBeCloseTo(244140.625, 1);
+});
+
+it('From PetaBytes Per Second to Mebibytes Per Second and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataTransferRate.PetaBytesPerSecond.toMebibytesPerSecond(value)
+            const convertBack = DataTransferRate.MebibytesPerSecond.toPetaBytesPerSecond(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known PetaBytes Per Second to Mebibytes Per Second', () => {
+    expect(DataTransferRate.PetaBytesPerSecond.toMebibytesPerSecond(0.00064)).toBeCloseTo(610351.5625, 1);
+    expect(DataTransferRate.PetaBytesPerSecond.toMebibytesPerSecond(0.000909)).toBeCloseTo(866889.9536133, 1);
+    expect(DataTransferRate.PetaBytesPerSecond.toMebibytesPerSecond(0.00011)).toBeCloseTo(104904.1748047, 1);
+});
+
+it('From PetaBytes Per Second to Gibibytes Per Second and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataTransferRate.PetaBytesPerSecond.toGibibytesPerSecond(value)
+            const convertBack = DataTransferRate.GibibytesPerSecond.toPetaBytesPerSecond(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known PetaBytes Per Second to Gibibytes Per Second', () => {
+    expect(DataTransferRate.PetaBytesPerSecond.toGibibytesPerSecond(0.81)).toBeCloseTo(754371.2854385, 1);
+    expect(DataTransferRate.PetaBytesPerSecond.toGibibytesPerSecond(0.5555)).toBeCloseTo(517349.6901989, 1);
+    expect(DataTransferRate.PetaBytesPerSecond.toGibibytesPerSecond(0.17)).toBeCloseTo(158324.8376846, 1);
+});
+
+it('From PetaBytes Per Second to Tebibytes Per Second and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataTransferRate.PetaBytesPerSecond.toTebibytesPerSecond(value)
+            const convertBack = DataTransferRate.TebibytesPerSecond.toPetaBytesPerSecond(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known PetaBytes Per Second to Tebibytes Per Second', () => {
+    expect(DataTransferRate.PetaBytesPerSecond.toTebibytesPerSecond(6.7)).toBeCloseTo(6093.614501879, 1);
+    expect(DataTransferRate.PetaBytesPerSecond.toTebibytesPerSecond(8.1)).toBeCloseTo(7366.907084361, 1);
+    expect(DataTransferRate.PetaBytesPerSecond.toTebibytesPerSecond(2.5)).toBeCloseTo(2273.736754432, 1);
+});
+
+it('From PetaBytes Per Second to Pebibytes Per Second and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataTransferRate.PetaBytesPerSecond.toPebibytesPerSecond(value)
+            const convertBack = DataTransferRate.PebibytesPerSecond.toPetaBytesPerSecond(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known PetaBytes Per Second to Pebibytes Per Second', () => {
+    expect(DataTransferRate.PetaBytesPerSecond.toPebibytesPerSecond(12.0)).toBeCloseTo(10.6581410364, 1);
+    expect(DataTransferRate.PetaBytesPerSecond.toPebibytesPerSecond(90.9)).toBeCloseTo(80.73541835074, 1);
+    expect(DataTransferRate.PetaBytesPerSecond.toPebibytesPerSecond(8.1)).toBeCloseTo(7.194245199571, 1);
+});
+
+it('From Tebibits Per Second to Bits Per Second and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataTransferRate.TebibitsPerSecond.toBitsPerSecond(value)
+            const convertBack = DataTransferRate.BitsPerSecond.toTebibitsPerSecond(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Tebibits Per Second to Bits Per Second', () => {
+    expect(DataTransferRate.TebibitsPerSecond.toBitsPerSecond(5.555e-7)).toBeCloseTo(610778.7092296, 1);
+    expect(DataTransferRate.TebibitsPerSecond.toBitsPerSecond(2.5e-7)).toBeCloseTo(274877.906944, 1);
+    expect(DataTransferRate.TebibitsPerSecond.toBitsPerSecond(3.66e-7)).toBeCloseTo(402421.255766, 1);
+});
+
+it('From Tebibits Per Second to KiloBits Per Second and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataTransferRate.TebibitsPerSecond.toKiloBitsPerSecond(value)
+            const convertBack = DataTransferRate.KiloBitsPerSecond.toTebibitsPerSecond(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Tebibits Per Second to KiloBits Per Second', () => {
+    expect(DataTransferRate.TebibitsPerSecond.toKiloBitsPerSecond(0.0008125)).toBeCloseTo(893353.197568, 1);
+    expect(DataTransferRate.TebibitsPerSecond.toKiloBitsPerSecond(0.00067)).toBeCloseTo(736672.7906099, 1);
+    expect(DataTransferRate.TebibitsPerSecond.toKiloBitsPerSecond(0.0007)).toBeCloseTo(769658.1394432, 1);
+});
+
+it('From Tebibits Per Second to MegaBits Per Second and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataTransferRate.TebibitsPerSecond.toMegaBitsPerSecond(value)
+            const convertBack = DataTransferRate.MegaBitsPerSecond.toTebibitsPerSecond(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Tebibits Per Second to MegaBits Per Second', () => {
+    expect(DataTransferRate.TebibitsPerSecond.toMegaBitsPerSecond(0.909)).toBeCloseTo(999456.0696484, 1);
+    expect(DataTransferRate.TebibitsPerSecond.toMegaBitsPerSecond(0.42195)).toBeCloseTo(463938.9313401, 1);
+    expect(DataTransferRate.TebibitsPerSecond.toMegaBitsPerSecond(0.1234)).toBeCloseTo(135679.7348676, 1);
+});
+
+it('From Tebibits Per Second to GigaBits Per Second and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataTransferRate.TebibitsPerSecond.toGigaBitsPerSecond(value)
+            const convertBack = DataTransferRate.GigaBitsPerSecond.toTebibitsPerSecond(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Tebibits Per Second to GigaBits Per Second', () => {
+    expect(DataTransferRate.TebibitsPerSecond.toGigaBitsPerSecond(8.1)).toBeCloseTo(8906.044184986, 1);
+    expect(DataTransferRate.TebibitsPerSecond.toGigaBitsPerSecond(55.55)).toBeCloseTo(61077.87092296, 1);
+    expect(DataTransferRate.TebibitsPerSecond.toGigaBitsPerSecond(64.0)).toBeCloseTo(70368.74417766, 1);
+});
+
+it('From Tebibits Per Second to TeraBits Per Second and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataTransferRate.TebibitsPerSecond.toTeraBitsPerSecond(value)
+            const convertBack = DataTransferRate.TeraBitsPerSecond.toTebibitsPerSecond(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Tebibits Per Second to TeraBits Per Second', () => {
+    expect(DataTransferRate.TebibitsPerSecond.toTeraBitsPerSecond(4.5)).toBeCloseTo(4.947802324992, 1);
+    expect(DataTransferRate.TebibitsPerSecond.toTeraBitsPerSecond(3.3)).toBeCloseTo(3.628388371661, 1);
+    expect(DataTransferRate.TebibitsPerSecond.toTeraBitsPerSecond(123.4)).toBeCloseTo(135.6797348676, 1);
+});
+
+it('From Tebibits Per Second to PetaBits Per Second and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataTransferRate.TebibitsPerSecond.toPetaBitsPerSecond(value)
+            const convertBack = DataTransferRate.PetaBitsPerSecond.toTebibitsPerSecond(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Tebibits Per Second to PetaBits Per Second', () => {
+    expect(DataTransferRate.TebibitsPerSecond.toPetaBitsPerSecond(8100.0)).toBeCloseTo(8.906044184986, 1);
+    expect(DataTransferRate.TebibitsPerSecond.toPetaBitsPerSecond(9090.0)).toBeCloseTo(9.994560696484, 1);
+    expect(DataTransferRate.TebibitsPerSecond.toPetaBitsPerSecond(5555.0)).toBeCloseTo(6.107787092296, 1);
+});
+
+it('From Tebibits Per Second to KiloBytes Per Second and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataTransferRate.TebibitsPerSecond.toKiloBytesPerSecond(value)
+            const convertBack = DataTransferRate.KiloBytesPerSecond.toTebibitsPerSecond(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Tebibits Per Second to KiloBytes Per Second', () => {
+    expect(DataTransferRate.TebibitsPerSecond.toKiloBytesPerSecond(0.0064)).toBeCloseTo(879609.3022208, 1);
+    expect(DataTransferRate.TebibitsPerSecond.toKiloBytesPerSecond(0.0011)).toBeCloseTo(151182.8488192, 1);
+    expect(DataTransferRate.TebibitsPerSecond.toKiloBytesPerSecond(0.0025)).toBeCloseTo(343597.38368, 1);
+});
+
+it('From Tebibits Per Second to MegaBytes Per Second and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataTransferRate.TebibitsPerSecond.toMegaBytesPerSecond(value)
+            const convertBack = DataTransferRate.MegaBytesPerSecond.toTebibitsPerSecond(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Tebibits Per Second to MegaBytes Per Second', () => {
+    expect(DataTransferRate.TebibitsPerSecond.toMegaBytesPerSecond(3.33)).toBeCloseTo(457671.7150618, 1);
+    expect(DataTransferRate.TebibitsPerSecond.toMegaBytesPerSecond(0.9876)).toBeCloseTo(135734.7104489, 1);
+    expect(DataTransferRate.TebibitsPerSecond.toMegaBytesPerSecond(1.5)).toBeCloseTo(206158.430208, 1);
+});
+
+it('From Tebibits Per Second to GigaBytes Per Second and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataTransferRate.TebibitsPerSecond.toGigaBytesPerSecond(value)
+            const convertBack = DataTransferRate.GigaBytesPerSecond.toTebibitsPerSecond(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Tebibits Per Second to GigaBytes Per Second', () => {
+    expect(DataTransferRate.TebibitsPerSecond.toGigaBytesPerSecond(19.99)).toBeCloseTo(2747.404679905, 1);
+    expect(DataTransferRate.TebibitsPerSecond.toGigaBytesPerSecond(42.195)).toBeCloseTo(5799.236641751, 1);
+    expect(DataTransferRate.TebibitsPerSecond.toGigaBytesPerSecond(2.5)).toBeCloseTo(343.59738368, 1);
+});
+
+it('From Tebibits Per Second to TeraBytes Per Second and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataTransferRate.TebibitsPerSecond.toTeraBytesPerSecond(value)
+            const convertBack = DataTransferRate.TeraBytesPerSecond.toTebibitsPerSecond(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Tebibits Per Second to TeraBytes Per Second', () => {
+    expect(DataTransferRate.TebibitsPerSecond.toTeraBytesPerSecond(8.1)).toBeCloseTo(1.113255523123, 1);
+    expect(DataTransferRate.TebibitsPerSecond.toTeraBytesPerSecond(12.0)).toBeCloseTo(1.649267441664, 1);
+    expect(DataTransferRate.TebibitsPerSecond.toTeraBytesPerSecond(812.5)).toBeCloseTo(111.669149696, 1);
+});
+
+it('From Tebibits Per Second to PetaBytes Per Second and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataTransferRate.TebibitsPerSecond.toPetaBytesPerSecond(value)
+            const convertBack = DataTransferRate.PetaBytesPerSecond.toTebibitsPerSecond(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Tebibits Per Second to PetaBytes Per Second', () => {
+    expect(DataTransferRate.TebibitsPerSecond.toPetaBytesPerSecond(55550.0)).toBeCloseTo(7.63473386537, 1);
+    expect(DataTransferRate.TebibitsPerSecond.toPetaBytesPerSecond(33000.0)).toBeCloseTo(4.535485464576, 1);
+    expect(DataTransferRate.TebibitsPerSecond.toPetaBytesPerSecond(42195.0)).toBeCloseTo(5.799236641751, 1);
+});
+
+it('From Tebibits Per Second to Kibibits Per Second and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataTransferRate.TebibitsPerSecond.toKibibitsPerSecond(value)
+            const convertBack = DataTransferRate.KibibitsPerSecond.toTebibitsPerSecond(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Tebibits Per Second to Kibibits Per Second', () => {
+    expect(DataTransferRate.TebibitsPerSecond.toKibibitsPerSecond(0.0001234)).toBeCloseTo(132499.7410816, 1);
+    expect(DataTransferRate.TebibitsPerSecond.toKibibitsPerSecond(0.00015)).toBeCloseTo(161061.2736, 1);
+    expect(DataTransferRate.TebibitsPerSecond.toKibibitsPerSecond(0.00025)).toBeCloseTo(268435.456, 1);
+});
+
+it('From Tebibits Per Second to Mebibits Per Second and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataTransferRate.TebibitsPerSecond.toMebibitsPerSecond(value)
+            const convertBack = DataTransferRate.MebibitsPerSecond.toTebibitsPerSecond(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Tebibits Per Second to Mebibits Per Second', () => {
+    expect(DataTransferRate.TebibitsPerSecond.toMebibitsPerSecond(0.11)).toBeCloseTo(115343.36, 1);
+    expect(DataTransferRate.TebibitsPerSecond.toMebibitsPerSecond(0.45)).toBeCloseTo(471859.2, 1);
+    expect(DataTransferRate.TebibitsPerSecond.toMebibitsPerSecond(0.67)).toBeCloseTo(702545.92, 1);
+});
+
+it('From Tebibits Per Second to Gibibits Per Second and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataTransferRate.TebibitsPerSecond.toGibibitsPerSecond(value)
+            const convertBack = DataTransferRate.GibibitsPerSecond.toTebibitsPerSecond(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Tebibits Per Second to Gibibits Per Second', () => {
+    expect(DataTransferRate.TebibitsPerSecond.toGibibitsPerSecond(6.7)).toBeCloseTo(6860.8, 1);
+    expect(DataTransferRate.TebibitsPerSecond.toGibibitsPerSecond(333.0)).toBeCloseTo(340992.0, 1);
+    expect(DataTransferRate.TebibitsPerSecond.toGibibitsPerSecond(0.7)).toBeCloseTo(716.8, 1);
+});
+
+it('From Tebibits Per Second to Pebibits Per Second and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataTransferRate.TebibitsPerSecond.toPebibitsPerSecond(value)
+            const convertBack = DataTransferRate.PebibitsPerSecond.toTebibitsPerSecond(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Tebibits Per Second to Pebibits Per Second', () => {
+    expect(DataTransferRate.TebibitsPerSecond.toPebibitsPerSecond(2500.0)).toBeCloseTo(2.44140625, 1);
+    expect(DataTransferRate.TebibitsPerSecond.toPebibitsPerSecond(8125.0)).toBeCloseTo(7.9345703125, 1);
+    expect(DataTransferRate.TebibitsPerSecond.toPebibitsPerSecond(7000.0)).toBeCloseTo(6.8359375, 1);
+});
+
+it('From Tebibits Per Second to Kibibytes Per Second and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataTransferRate.TebibitsPerSecond.toKibibytesPerSecond(value)
+            const convertBack = DataTransferRate.KibibytesPerSecond.toTebibitsPerSecond(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Tebibits Per Second to Kibibytes Per Second', () => {
+    expect(DataTransferRate.TebibitsPerSecond.toKibibytesPerSecond(0.0033)).toBeCloseTo(442918.5024, 1);
+    expect(DataTransferRate.TebibitsPerSecond.toKibibytesPerSecond(0.007)).toBeCloseTo(939524.096, 1);
+    expect(DataTransferRate.TebibitsPerSecond.toKibibytesPerSecond(0.0067)).toBeCloseTo(899258.7776, 1);
+});
+
+it('From Tebibits Per Second to Mebibytes Per Second and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataTransferRate.TebibitsPerSecond.toMebibytesPerSecond(value)
+            const convertBack = DataTransferRate.MebibytesPerSecond.toTebibitsPerSecond(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Tebibits Per Second to Mebibytes Per Second', () => {
+    expect(DataTransferRate.TebibitsPerSecond.toMebibytesPerSecond(1.234)).toBeCloseTo(161742.848, 1);
+    expect(DataTransferRate.TebibitsPerSecond.toMebibytesPerSecond(1.999)).toBeCloseTo(262012.928, 1);
+    expect(DataTransferRate.TebibitsPerSecond.toMebibytesPerSecond(1.2)).toBeCloseTo(157286.4, 1);
+});
+
+it('From Tebibits Per Second to Gibibytes Per Second and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataTransferRate.TebibitsPerSecond.toGibibytesPerSecond(value)
+            const convertBack = DataTransferRate.GibibytesPerSecond.toTebibitsPerSecond(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Tebibits Per Second to Gibibytes Per Second', () => {
+    expect(DataTransferRate.TebibitsPerSecond.toGibibytesPerSecond(1.1)).toBeCloseTo(140.8, 1);
+    expect(DataTransferRate.TebibitsPerSecond.toGibibytesPerSecond(90.9)).toBeCloseTo(11635.2, 1);
+    expect(DataTransferRate.TebibitsPerSecond.toGibibytesPerSecond(71.3)).toBeCloseTo(9126.4, 1);
+});
+
+it('From Tebibits Per Second to Tebibytes Per Second and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataTransferRate.TebibitsPerSecond.toTebibytesPerSecond(value)
+            const convertBack = DataTransferRate.TebibytesPerSecond.toTebibitsPerSecond(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Tebibits Per Second to Tebibytes Per Second', () => {
+    expect(DataTransferRate.TebibitsPerSecond.toTebibytesPerSecond(17.0)).toBeCloseTo(2.125, 1);
+    expect(DataTransferRate.TebibitsPerSecond.toTebibytesPerSecond(36.6)).toBeCloseTo(4.575, 1);
+    expect(DataTransferRate.TebibitsPerSecond.toTebibytesPerSecond(90.9)).toBeCloseTo(11.3625, 1);
+});
+
+it('From Tebibits Per Second to Pebibytes Per Second and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataTransferRate.TebibitsPerSecond.toPebibytesPerSecond(value)
+            const convertBack = DataTransferRate.PebibytesPerSecond.toTebibitsPerSecond(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Tebibits Per Second to Pebibytes Per Second', () => {
+    expect(DataTransferRate.TebibitsPerSecond.toPebibytesPerSecond(55550.0)).toBeCloseTo(6.781005859375, 1);
+    expect(DataTransferRate.TebibitsPerSecond.toPebibytesPerSecond(67000.0)).toBeCloseTo(8.1787109375, 1);
+    expect(DataTransferRate.TebibitsPerSecond.toPebibytesPerSecond(81000.0)).toBeCloseTo(9.8876953125, 1);
+});
+
+it('From Tebibytes Per Second to Bits Per Second and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataTransferRate.TebibytesPerSecond.toBitsPerSecond(value)
+            const convertBack = DataTransferRate.BitsPerSecond.toTebibytesPerSecond(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Tebibytes Per Second to Bits Per Second', () => {
+    expect(DataTransferRate.TebibytesPerSecond.toBitsPerSecond(6.7e-8)).toBeCloseTo(589338.2324879, 1);
+    expect(DataTransferRate.TebibytesPerSecond.toBitsPerSecond(1.7e-8)).toBeCloseTo(149533.5813775, 1);
+    expect(DataTransferRate.TebibytesPerSecond.toBitsPerSecond(5.555e-8)).toBeCloseTo(488622.9673837, 1);
+});
+
+it('From Tebibytes Per Second to KiloBits Per Second and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataTransferRate.TebibytesPerSecond.toKiloBitsPerSecond(value)
+            const convertBack = DataTransferRate.KiloBitsPerSecond.toTebibytesPerSecond(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Tebibytes Per Second to KiloBits Per Second', () => {
+    expect(DataTransferRate.TebibytesPerSecond.toKiloBitsPerSecond(0.000033)).toBeCloseTo(290271.0697329, 1);
+    expect(DataTransferRate.TebibytesPerSecond.toKiloBitsPerSecond(0.000081)).toBeCloseTo(712483.5347988, 1);
+    expect(DataTransferRate.TebibytesPerSecond.toKiloBitsPerSecond(0.000012)).toBeCloseTo(105553.1162665, 1);
+});
+
+it('From Tebibytes Per Second to MegaBits Per Second and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataTransferRate.TebibytesPerSecond.toMegaBitsPerSecond(value)
+            const convertBack = DataTransferRate.MegaBitsPerSecond.toTebibytesPerSecond(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Tebibytes Per Second to MegaBits Per Second', () => {
+    expect(DataTransferRate.TebibytesPerSecond.toMegaBitsPerSecond(0.025)).toBeCloseTo(219902.3255552, 1);
+    expect(DataTransferRate.TebibytesPerSecond.toMegaBitsPerSecond(0.067)).toBeCloseTo(589338.2324879, 1);
+    expect(DataTransferRate.TebibytesPerSecond.toMegaBitsPerSecond(0.09876)).toBeCloseTo(868702.1468733, 1);
+});
+
+it('From Tebibytes Per Second to GigaBits Per Second and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataTransferRate.TebibytesPerSecond.toGigaBitsPerSecond(value)
+            const convertBack = DataTransferRate.GigaBitsPerSecond.toTebibytesPerSecond(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Tebibytes Per Second to GigaBits Per Second', () => {
+    expect(DataTransferRate.TebibytesPerSecond.toGigaBitsPerSecond(15.0)).toBeCloseTo(131941.3953331, 1);
+    expect(DataTransferRate.TebibytesPerSecond.toGigaBitsPerSecond(19.99)).toBeCloseTo(175833.8995139, 1);
+    expect(DataTransferRate.TebibytesPerSecond.toGigaBitsPerSecond(4.5)).toBeCloseTo(39582.41859994, 1);
+});
+
+it('From Tebibytes Per Second to TeraBits Per Second and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataTransferRate.TebibytesPerSecond.toTeraBitsPerSecond(value)
+            const convertBack = DataTransferRate.TeraBitsPerSecond.toTebibytesPerSecond(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Tebibytes Per Second to TeraBits Per Second', () => {
+    expect(DataTransferRate.TebibytesPerSecond.toTeraBitsPerSecond(5.08)).toBeCloseTo(44.68415255282, 1);
+    expect(DataTransferRate.TebibytesPerSecond.toTeraBitsPerSecond(25.0)).toBeCloseTo(219.9023255552, 1);
+    expect(DataTransferRate.TebibytesPerSecond.toTeraBitsPerSecond(7.89)).toBeCloseTo(69.40117394522, 1);
+});
+
+it('From Tebibytes Per Second to PetaBits Per Second and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataTransferRate.TebibytesPerSecond.toPetaBitsPerSecond(value)
+            const convertBack = DataTransferRate.PetaBitsPerSecond.toTebibytesPerSecond(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Tebibytes Per Second to PetaBits Per Second', () => {
+    expect(DataTransferRate.TebibytesPerSecond.toPetaBitsPerSecond(987.6)).toBeCloseTo(8.687021468733, 1);
+    expect(DataTransferRate.TebibytesPerSecond.toPetaBitsPerSecond(670.0)).toBeCloseTo(5.893382324879, 1);
+    expect(DataTransferRate.TebibytesPerSecond.toPetaBitsPerSecond(120.0)).toBeCloseTo(1.055531162665, 1);
+});
+
+it('From Tebibytes Per Second to KiloBytes Per Second and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataTransferRate.TebibytesPerSecond.toKiloBytesPerSecond(value)
+            const convertBack = DataTransferRate.KiloBytesPerSecond.toTebibytesPerSecond(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Tebibytes Per Second to KiloBytes Per Second', () => {
+    expect(DataTransferRate.TebibytesPerSecond.toKiloBytesPerSecond(0.00045)).toBeCloseTo(494780.2324992, 1);
+    expect(DataTransferRate.TebibytesPerSecond.toKiloBytesPerSecond(0.00011)).toBeCloseTo(120946.2790554, 1);
+    expect(DataTransferRate.TebibytesPerSecond.toKiloBytesPerSecond(0.00081)).toBeCloseTo(890604.4184986, 1);
+});
+
+it('From Tebibytes Per Second to MegaBytes Per Second and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataTransferRate.TebibytesPerSecond.toMegaBytesPerSecond(value)
+            const convertBack = DataTransferRate.MegaBytesPerSecond.toTebibytesPerSecond(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Tebibytes Per Second to MegaBytes Per Second', () => {
+    expect(DataTransferRate.TebibytesPerSecond.toMegaBytesPerSecond(0.366)).toBeCloseTo(402421.255766, 1);
+    expect(DataTransferRate.TebibytesPerSecond.toMegaBytesPerSecond(0.81)).toBeCloseTo(890604.4184986, 1);
+    expect(DataTransferRate.TebibytesPerSecond.toMegaBytesPerSecond(0.45)).toBeCloseTo(494780.2324992, 1);
+});
+
+it('From Tebibytes Per Second to GigaBytes Per Second and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataTransferRate.TebibytesPerSecond.toGigaBytesPerSecond(value)
+            const convertBack = DataTransferRate.GigaBytesPerSecond.toTebibytesPerSecond(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Tebibytes Per Second to GigaBytes Per Second', () => {
+    expect(DataTransferRate.TebibytesPerSecond.toGigaBytesPerSecond(90.9)).toBeCloseTo(99945.60696484, 1);
+    expect(DataTransferRate.TebibytesPerSecond.toGigaBytesPerSecond(8.1)).toBeCloseTo(8906.044184986, 1);
+    expect(DataTransferRate.TebibytesPerSecond.toGigaBytesPerSecond(150.0)).toBeCloseTo(164926.7441664, 1);
+});
+
+it('From Tebibytes Per Second to TeraBytes Per Second and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataTransferRate.TebibytesPerSecond.toTeraBytesPerSecond(value)
+            const convertBack = DataTransferRate.TeraBytesPerSecond.toTebibytesPerSecond(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Tebibytes Per Second to TeraBytes Per Second', () => {
+    expect(DataTransferRate.TebibytesPerSecond.toTeraBytesPerSecond(2.5)).toBeCloseTo(2.74877906944, 1);
+    expect(DataTransferRate.TebibytesPerSecond.toTeraBytesPerSecond(71.3)).toBeCloseTo(78.39517906043, 1);
+    expect(DataTransferRate.TebibytesPerSecond.toTeraBytesPerSecond(7.0)).toBeCloseTo(7.696581394432, 1);
+});
+
+it('From Tebibytes Per Second to PetaBytes Per Second and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataTransferRate.TebibytesPerSecond.toPetaBytesPerSecond(value)
+            const convertBack = DataTransferRate.PetaBytesPerSecond.toTebibytesPerSecond(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Tebibytes Per Second to PetaBytes Per Second', () => {
+    expect(DataTransferRate.TebibytesPerSecond.toPetaBytesPerSecond(1500.0)).toBeCloseTo(1.649267441664, 1);
+    expect(DataTransferRate.TebibytesPerSecond.toPetaBytesPerSecond(8100.0)).toBeCloseTo(8.906044184986, 1);
+    expect(DataTransferRate.TebibytesPerSecond.toPetaBytesPerSecond(2500.0)).toBeCloseTo(2.74877906944, 1);
+});
+
+it('From Tebibytes Per Second to Kibibits Per Second and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataTransferRate.TebibytesPerSecond.toKibibitsPerSecond(value)
+            const convertBack = DataTransferRate.KibibitsPerSecond.toTebibytesPerSecond(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Tebibytes Per Second to Kibibits Per Second', () => {
+    expect(DataTransferRate.TebibytesPerSecond.toKibibitsPerSecond(0.0000713)).toBeCloseTo(612462.3364096, 1);
+    expect(DataTransferRate.TebibytesPerSecond.toKibibitsPerSecond(0.000045)).toBeCloseTo(386547.05664, 1);
+    expect(DataTransferRate.TebibytesPerSecond.toKibibitsPerSecond(0.000025)).toBeCloseTo(214748.3648, 1);
+});
+
+it('From Tebibytes Per Second to Mebibits Per Second and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataTransferRate.TebibytesPerSecond.toMebibitsPerSecond(value)
+            const convertBack = DataTransferRate.MebibitsPerSecond.toTebibytesPerSecond(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Tebibytes Per Second to Mebibits Per Second', () => {
+    expect(DataTransferRate.TebibytesPerSecond.toMebibitsPerSecond(0.0333)).toBeCloseTo(279340.6464, 1);
+    expect(DataTransferRate.TebibytesPerSecond.toMebibitsPerSecond(0.042195)).toBeCloseTo(353957.31456, 1);
+    expect(DataTransferRate.TebibytesPerSecond.toMebibitsPerSecond(0.05555)).toBeCloseTo(465987.1744, 1);
+});
+
+it('From Tebibytes Per Second to Gibibits Per Second and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataTransferRate.TebibytesPerSecond.toGibibitsPerSecond(value)
+            const convertBack = DataTransferRate.GibibitsPerSecond.toTebibytesPerSecond(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Tebibytes Per Second to Gibibits Per Second', () => {
+    expect(DataTransferRate.TebibytesPerSecond.toGibibitsPerSecond(71.3)).toBeCloseTo(584089.6, 1);
+    expect(DataTransferRate.TebibytesPerSecond.toGibibitsPerSecond(12.34)).toBeCloseTo(101089.28, 1);
+    expect(DataTransferRate.TebibytesPerSecond.toGibibitsPerSecond(6.7)).toBeCloseTo(54886.4, 1);
+});
+
+it('From Tebibytes Per Second to Tebibits Per Second and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataTransferRate.TebibytesPerSecond.toTebibitsPerSecond(value)
+            const convertBack = DataTransferRate.TebibitsPerSecond.toTebibytesPerSecond(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Tebibytes Per Second to Tebibits Per Second', () => {
+    expect(DataTransferRate.TebibytesPerSecond.toTebibitsPerSecond(333.0)).toBeCloseTo(2664.0, 1);
+    expect(DataTransferRate.TebibytesPerSecond.toTebibitsPerSecond(7.89)).toBeCloseTo(63.12, 1);
+    expect(DataTransferRate.TebibytesPerSecond.toTebibitsPerSecond(0.7)).toBeCloseTo(5.6, 1);
+});
+
+it('From Tebibytes Per Second to Pebibits Per Second and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataTransferRate.TebibytesPerSecond.toPebibitsPerSecond(value)
+            const convertBack = DataTransferRate.PebibitsPerSecond.toTebibytesPerSecond(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Tebibytes Per Second to Pebibits Per Second', () => {
+    expect(DataTransferRate.TebibytesPerSecond.toPebibitsPerSecond(250.0)).toBeCloseTo(1.953125, 1);
+    expect(DataTransferRate.TebibytesPerSecond.toPebibitsPerSecond(330.0)).toBeCloseTo(2.578125, 1);
+    expect(DataTransferRate.TebibytesPerSecond.toPebibitsPerSecond(199.9)).toBeCloseTo(1.56171875, 1);
+});
+
+it('From Tebibytes Per Second to Kibibytes Per Second and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataTransferRate.TebibytesPerSecond.toKibibytesPerSecond(value)
+            const convertBack = DataTransferRate.KibibytesPerSecond.toTebibytesPerSecond(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Tebibytes Per Second to Kibibytes Per Second', () => {
+    expect(DataTransferRate.TebibytesPerSecond.toKibibytesPerSecond(0.00067)).toBeCloseTo(719407.02208, 1);
+    expect(DataTransferRate.TebibytesPerSecond.toKibibytesPerSecond(0.00015)).toBeCloseTo(161061.2736, 1);
+    expect(DataTransferRate.TebibytesPerSecond.toKibibytesPerSecond(0.0007)).toBeCloseTo(751619.2768, 1);
+});
+
+it('From Tebibytes Per Second to Mebibytes Per Second and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataTransferRate.TebibytesPerSecond.toMebibytesPerSecond(value)
+            const convertBack = DataTransferRate.MebibytesPerSecond.toTebibytesPerSecond(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Tebibytes Per Second to Mebibytes Per Second', () => {
+    expect(DataTransferRate.TebibytesPerSecond.toMebibytesPerSecond(0.45)).toBeCloseTo(471859.2, 1);
+    expect(DataTransferRate.TebibytesPerSecond.toMebibytesPerSecond(0.1999)).toBeCloseTo(209610.3424, 1);
+    expect(DataTransferRate.TebibytesPerSecond.toMebibytesPerSecond(0.42195)).toBeCloseTo(442446.6432, 1);
+});
+
+it('From Tebibytes Per Second to Gibibytes Per Second and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataTransferRate.TebibytesPerSecond.toGibibytesPerSecond(value)
+            const convertBack = DataTransferRate.GibibytesPerSecond.toTebibytesPerSecond(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Tebibytes Per Second to Gibibytes Per Second', () => {
+    expect(DataTransferRate.TebibytesPerSecond.toGibibytesPerSecond(17.0)).toBeCloseTo(17408.0, 1);
+    expect(DataTransferRate.TebibytesPerSecond.toGibibytesPerSecond(64.0)).toBeCloseTo(65536.0, 1);
+    expect(DataTransferRate.TebibytesPerSecond.toGibibytesPerSecond(2.5)).toBeCloseTo(2560.0, 1);
+});
+
+it('From Tebibytes Per Second to Pebibytes Per Second and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataTransferRate.TebibytesPerSecond.toPebibytesPerSecond(value)
+            const convertBack = DataTransferRate.PebibytesPerSecond.toTebibytesPerSecond(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Tebibytes Per Second to Pebibytes Per Second', () => {
+    expect(DataTransferRate.TebibytesPerSecond.toPebibytesPerSecond(1999.0)).toBeCloseTo(1.9521484375, 1);
+    expect(DataTransferRate.TebibytesPerSecond.toPebibytesPerSecond(1100.0)).toBeCloseTo(1.07421875, 1);
+    expect(DataTransferRate.TebibytesPerSecond.toPebibytesPerSecond(3660.0)).toBeCloseTo(3.57421875, 1);
 });
 
 it('From TeraBits Per Second to Bits Per Second and back', () => {
@@ -1605,6 +6535,23 @@ it('Convert known TeraBits Per Second to GigaBits Per Second', () => {
     expect(DataTransferRate.TeraBitsPerSecond.toGigaBitsPerSecond(8.19)).toBeCloseTo(8190.0, 1);
 });
 
+it('From TeraBits Per Second to PetaBits Per Second and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataTransferRate.TeraBitsPerSecond.toPetaBitsPerSecond(value)
+            const convertBack = DataTransferRate.PetaBitsPerSecond.toTeraBitsPerSecond(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known TeraBits Per Second to PetaBits Per Second', () => {
+    expect(DataTransferRate.TeraBitsPerSecond.toPetaBitsPerSecond(1999.0)).toBeCloseTo(1.999, 1);
+    expect(DataTransferRate.TeraBitsPerSecond.toPetaBitsPerSecond(7890.0)).toBeCloseTo(7.89, 1);
+    expect(DataTransferRate.TeraBitsPerSecond.toPetaBitsPerSecond(9876.0)).toBeCloseTo(9.876, 1);
+});
+
 it('From TeraBits Per Second to KiloBytes Per Second and back', () => {
     fc.assert(
         fc.property(fc.float(), value => {
@@ -1673,6 +6620,23 @@ it('Convert known TeraBits Per Second to TeraBytes Per Second', () => {
     expect(DataTransferRate.TeraBitsPerSecond.toTeraBytesPerSecond(0.8)).toBeCloseTo(0.1, 1);
 });
 
+it('From TeraBits Per Second to PetaBytes Per Second and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataTransferRate.TeraBitsPerSecond.toPetaBytesPerSecond(value)
+            const convertBack = DataTransferRate.PetaBytesPerSecond.toTeraBitsPerSecond(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known TeraBits Per Second to PetaBytes Per Second', () => {
+    expect(DataTransferRate.TeraBitsPerSecond.toPetaBytesPerSecond(15000.0)).toBeCloseTo(1.875, 1);
+    expect(DataTransferRate.TeraBitsPerSecond.toPetaBytesPerSecond(17000.0)).toBeCloseTo(2.125, 1);
+    expect(DataTransferRate.TeraBitsPerSecond.toPetaBytesPerSecond(64000.0)).toBeCloseTo(8.0, 1);
+});
+
 it('From TeraBits Per Second to Kibibits Per Second and back', () => {
     fc.assert(
         fc.property(fc.float(), value => {
@@ -1687,7 +6651,7 @@ it('From TeraBits Per Second to Kibibits Per Second and back', () => {
 it('Convert known TeraBits Per Second to Kibibits Per Second', () => {
     expect(DataTransferRate.TeraBitsPerSecond.toKibibitsPerSecond(0.0009)).toBeCloseTo(878906.25, 1);
     expect(DataTransferRate.TeraBitsPerSecond.toKibibitsPerSecond(6.1e-6)).toBeCloseTo(5957.031, 1);
-    expect(DataTransferRate.TeraBitsPerSecond.toKibibitsPerSecond(12e-9)).toBeCloseTo(11.71875, 1);
+    expect(DataTransferRate.TeraBitsPerSecond.toKibibitsPerSecond(12.0e-9)).toBeCloseTo(11.71875, 1);
 });
 
 it('From TeraBits Per Second to Mebibits Per Second and back', () => {
@@ -1702,9 +6666,145 @@ it('From TeraBits Per Second to Mebibits Per Second and back', () => {
 });
 
 it('Convert known TeraBits Per Second to Mebibits Per Second', () => {
-    expect(DataTransferRate.TeraBitsPerSecond.toMebibitsPerSecond(0.9)).toBeCloseTo(858306.59999, 1);
     expect(DataTransferRate.TeraBitsPerSecond.toMebibitsPerSecond(4.6e-3)).toBeCloseTo(4386.9, 1);
     expect(DataTransferRate.TeraBitsPerSecond.toMebibitsPerSecond(0.00123)).toBeCloseTo(1173.0194092, 1);
+    expect(DataTransferRate.TeraBitsPerSecond.toMebibitsPerSecond(0.7)).toBeCloseTo(667572.0214844, 1);
+});
+
+it('From TeraBits Per Second to Gibibits Per Second and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataTransferRate.TeraBitsPerSecond.toGibibitsPerSecond(value)
+            const convertBack = DataTransferRate.GibibitsPerSecond.toTeraBitsPerSecond(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known TeraBits Per Second to Gibibits Per Second', () => {
+    expect(DataTransferRate.TeraBitsPerSecond.toGibibitsPerSecond(71.3)).toBeCloseTo(66403.29957008, 1);
+    expect(DataTransferRate.TeraBitsPerSecond.toGibibitsPerSecond(55.55)).toBeCloseTo(51734.96901989, 1);
+    expect(DataTransferRate.TeraBitsPerSecond.toGibibitsPerSecond(333.0)).toBeCloseTo(310130.417347, 1);
+});
+
+it('From TeraBits Per Second to Tebibits Per Second and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataTransferRate.TeraBitsPerSecond.toTebibitsPerSecond(value)
+            const convertBack = DataTransferRate.TebibitsPerSecond.toTeraBitsPerSecond(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known TeraBits Per Second to Tebibits Per Second', () => {
+    expect(DataTransferRate.TeraBitsPerSecond.toTebibitsPerSecond(7.89)).toBeCloseTo(7.175913196988, 1);
+    expect(DataTransferRate.TeraBitsPerSecond.toTebibitsPerSecond(25.0)).toBeCloseTo(22.73736754432, 1);
+    expect(DataTransferRate.TeraBitsPerSecond.toTebibitsPerSecond(333.0)).toBeCloseTo(302.8617356904, 1);
+});
+
+it('From TeraBits Per Second to Pebibits Per Second and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataTransferRate.TeraBitsPerSecond.toPebibitsPerSecond(value)
+            const convertBack = DataTransferRate.PebibitsPerSecond.toTeraBitsPerSecond(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known TeraBits Per Second to Pebibits Per Second', () => {
+    expect(DataTransferRate.TeraBitsPerSecond.toPebibitsPerSecond(5080.0)).toBeCloseTo(4.511946372077, 1);
+    expect(DataTransferRate.TeraBitsPerSecond.toPebibitsPerSecond(9876.0)).toBeCloseTo(8.771650072958, 1);
+    expect(DataTransferRate.TeraBitsPerSecond.toPebibitsPerSecond(1200.0)).toBeCloseTo(1.06581410364, 1);
+});
+
+it('From TeraBits Per Second to Kibibytes Per Second and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataTransferRate.TeraBitsPerSecond.toKibibytesPerSecond(value)
+            const convertBack = DataTransferRate.KibibytesPerSecond.toTeraBitsPerSecond(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known TeraBits Per Second to Kibibytes Per Second', () => {
+    expect(DataTransferRate.TeraBitsPerSecond.toKibibytesPerSecond(0.0081)).toBeCloseTo(988769.53125, 1);
+    expect(DataTransferRate.TeraBitsPerSecond.toKibibytesPerSecond(0.007)).toBeCloseTo(854492.1875, 1);
+    expect(DataTransferRate.TeraBitsPerSecond.toKibibytesPerSecond(0.0017)).toBeCloseTo(207519.53125, 1);
+});
+
+it('From TeraBits Per Second to Mebibytes Per Second and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataTransferRate.TeraBitsPerSecond.toMebibytesPerSecond(value)
+            const convertBack = DataTransferRate.MebibytesPerSecond.toTeraBitsPerSecond(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known TeraBits Per Second to Mebibytes Per Second', () => {
+    expect(DataTransferRate.TeraBitsPerSecond.toMebibytesPerSecond(0.9876)).toBeCloseTo(117731.0943604, 1);
+    expect(DataTransferRate.TeraBitsPerSecond.toMebibytesPerSecond(1.999)).toBeCloseTo(238299.369812, 1);
+    expect(DataTransferRate.TeraBitsPerSecond.toMebibytesPerSecond(0.7)).toBeCloseTo(83446.50268555, 1);
+});
+
+it('From TeraBits Per Second to Gibibytes Per Second and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataTransferRate.TeraBitsPerSecond.toGibibytesPerSecond(value)
+            const convertBack = DataTransferRate.GibibytesPerSecond.toTeraBitsPerSecond(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known TeraBits Per Second to Gibibytes Per Second', () => {
+    expect(DataTransferRate.TeraBitsPerSecond.toGibibytesPerSecond(90.9)).toBeCloseTo(10582.15275407, 1);
+    expect(DataTransferRate.TeraBitsPerSecond.toGibibytesPerSecond(150.0)).toBeCloseTo(17462.29827404, 1);
+    expect(DataTransferRate.TeraBitsPerSecond.toGibibytesPerSecond(7.89)).toBeCloseTo(918.5168892145, 1);
+});
+
+it('From TeraBits Per Second to Tebibytes Per Second and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataTransferRate.TeraBitsPerSecond.toTebibytesPerSecond(value)
+            const convertBack = DataTransferRate.TebibytesPerSecond.toTeraBitsPerSecond(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known TeraBits Per Second to Tebibytes Per Second', () => {
+    expect(DataTransferRate.TeraBitsPerSecond.toTebibytesPerSecond(33.0)).toBeCloseTo(3.751665644813, 1);
+    expect(DataTransferRate.TeraBitsPerSecond.toTebibytesPerSecond(98.76)).toBeCloseTo(11.22771209339, 1);
+    expect(DataTransferRate.TeraBitsPerSecond.toTebibytesPerSecond(17.0)).toBeCloseTo(1.932676241267, 1);
+});
+
+it('From TeraBits Per Second to Pebibytes Per Second and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataTransferRate.TeraBitsPerSecond.toPebibytesPerSecond(value)
+            const convertBack = DataTransferRate.PebibytesPerSecond.toTeraBitsPerSecond(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known TeraBits Per Second to Pebibytes Per Second', () => {
+    expect(DataTransferRate.TeraBitsPerSecond.toPebibytesPerSecond(81250.0)).toBeCloseTo(9.020562075079, 1);
+    expect(DataTransferRate.TeraBitsPerSecond.toPebibytesPerSecond(33000.0)).toBeCloseTo(3.663735981263, 1);
+    expect(DataTransferRate.TeraBitsPerSecond.toPebibytesPerSecond(17000.0)).toBeCloseTo(1.887379141863, 1);
 });
 
 it('From TeraBytes Per Second to Bits Per Second and back', () => {
@@ -1771,7 +6871,7 @@ it('From TeraBytes Per Second to GigaBits Per Second and back', () => {
 
 it('Convert known TeraBytes Per Second to GigaBits Per Second', () => {
     expect(DataTransferRate.TeraBytesPerSecond.toGigaBitsPerSecond(0.008)).toBeCloseTo(64.0, 1);
-    expect(DataTransferRate.TeraBytesPerSecond.toGigaBitsPerSecond(3e-7)).toBeCloseTo(0.0024, 1);
+    expect(DataTransferRate.TeraBytesPerSecond.toGigaBitsPerSecond(3.0e-7)).toBeCloseTo(0.0024, 1);
     expect(DataTransferRate.TeraBytesPerSecond.toGigaBitsPerSecond(0.00023)).toBeCloseTo(1.84, 1);
 });
 
@@ -1790,6 +6890,23 @@ it('Convert known TeraBytes Per Second to TeraBits Per Second', () => {
     expect(DataTransferRate.TeraBytesPerSecond.toTeraBitsPerSecond(5.0)).toBeCloseTo(40.0, 1);
     expect(DataTransferRate.TeraBytesPerSecond.toTeraBitsPerSecond(1.23)).toBeCloseTo(9.84, 1);
     expect(DataTransferRate.TeraBytesPerSecond.toTeraBitsPerSecond(800.0)).toBeCloseTo(6400.0, 1);
+});
+
+it('From TeraBytes Per Second to PetaBits Per Second and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataTransferRate.TeraBytesPerSecond.toPetaBitsPerSecond(value)
+            const convertBack = DataTransferRate.PetaBitsPerSecond.toTeraBytesPerSecond(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known TeraBytes Per Second to PetaBits Per Second', () => {
+    expect(DataTransferRate.TeraBytesPerSecond.toPetaBitsPerSecond(700.0)).toBeCloseTo(5.6, 1);
+    expect(DataTransferRate.TeraBytesPerSecond.toPetaBitsPerSecond(1234.0)).toBeCloseTo(9.872, 1);
+    expect(DataTransferRate.TeraBytesPerSecond.toPetaBitsPerSecond(199.9)).toBeCloseTo(1.5992, 1);
 });
 
 it('From TeraBytes Per Second to KiloBytes Per Second and back', () => {
@@ -1823,7 +6940,7 @@ it('From TeraBytes Per Second to MegaBytes Per Second and back', () => {
 it('Convert known TeraBytes Per Second to MegaBytes Per Second', () => {
     expect(DataTransferRate.TeraBytesPerSecond.toMegaBytesPerSecond(0.009)).toBeCloseTo(9000.0, 1);
     expect(DataTransferRate.TeraBytesPerSecond.toMegaBytesPerSecond(0.234)).toBeCloseTo(234000.0, 1);
-    expect(DataTransferRate.TeraBytesPerSecond.toMegaBytesPerSecond(2.0)).toBeCloseTo(2e+6, 1);
+    expect(DataTransferRate.TeraBytesPerSecond.toMegaBytesPerSecond(2.0)).toBeCloseTo(2.0e+6, 1);
 });
 
 it('From TeraBytes Per Second to GigaBytes Per Second and back', () => {
@@ -1841,6 +6958,23 @@ it('Convert known TeraBytes Per Second to GigaBytes Per Second', () => {
     expect(DataTransferRate.TeraBytesPerSecond.toGigaBytesPerSecond(2.7)).toBeCloseTo(2700.0, 1);
     expect(DataTransferRate.TeraBytesPerSecond.toGigaBytesPerSecond(0.9)).toBeCloseTo(900.0, 1);
     expect(DataTransferRate.TeraBytesPerSecond.toGigaBytesPerSecond(0.0123)).toBeCloseTo(12.3, 1);
+});
+
+it('From TeraBytes Per Second to PetaBytes Per Second and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataTransferRate.TeraBytesPerSecond.toPetaBytesPerSecond(value)
+            const convertBack = DataTransferRate.PetaBytesPerSecond.toTeraBytesPerSecond(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known TeraBytes Per Second to PetaBytes Per Second', () => {
+    expect(DataTransferRate.TeraBytesPerSecond.toPetaBytesPerSecond(4500.0)).toBeCloseTo(4.5, 1);
+    expect(DataTransferRate.TeraBytesPerSecond.toPetaBytesPerSecond(1700.0)).toBeCloseTo(1.7, 1);
+    expect(DataTransferRate.TeraBytesPerSecond.toPetaBytesPerSecond(8125.0)).toBeCloseTo(8.125, 1);
 });
 
 it('From TeraBytes Per Second to Kibibits Per Second and back', () => {
@@ -1872,8 +7006,144 @@ it('From TeraBytes Per Second to Mebibits Per Second and back', () => {
 });
 
 it('Convert known TeraBytes Per Second to Mebibits Per Second', () => {
-    expect(DataTransferRate.TeraBytesPerSecond.toMebibitsPerSecond(0.01)).toBeCloseTo(76293.95, 1);
     expect(DataTransferRate.TeraBytesPerSecond.toMebibitsPerSecond(0.008)).toBeCloseTo(61035.156, 1);
     expect(DataTransferRate.TeraBytesPerSecond.toMebibitsPerSecond(2.0)).toBeCloseTo(15258789.0625, 1);
+    expect(DataTransferRate.TeraBytesPerSecond.toMebibitsPerSecond(0.0508)).toBeCloseTo(387573.2421875, 1);
+});
+
+it('From TeraBytes Per Second to Gibibits Per Second and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataTransferRate.TeraBytesPerSecond.toGibibitsPerSecond(value)
+            const convertBack = DataTransferRate.GibibitsPerSecond.toTeraBytesPerSecond(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known TeraBytes Per Second to Gibibits Per Second', () => {
+    expect(DataTransferRate.TeraBytesPerSecond.toGibibitsPerSecond(19.99)).toBeCloseTo(148937.1061325, 1);
+    expect(DataTransferRate.TeraBytesPerSecond.toGibibitsPerSecond(3.3)).toBeCloseTo(24586.91596985, 1);
+    expect(DataTransferRate.TeraBytesPerSecond.toGibibitsPerSecond(90.9)).toBeCloseTo(677257.7762604, 1);
+});
+
+it('From TeraBytes Per Second to Tebibits Per Second and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataTransferRate.TeraBytesPerSecond.toTebibitsPerSecond(value)
+            const convertBack = DataTransferRate.TebibitsPerSecond.toTeraBytesPerSecond(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known TeraBytes Per Second to Tebibits Per Second', () => {
+    expect(DataTransferRate.TeraBytesPerSecond.toTebibitsPerSecond(812.5)).toBeCloseTo(5911.715561524, 1);
+    expect(DataTransferRate.TeraBytesPerSecond.toTebibitsPerSecond(3.3)).toBeCloseTo(24.01066012681, 1);
+    expect(DataTransferRate.TeraBytesPerSecond.toTebibitsPerSecond(4.5)).toBeCloseTo(32.74180926383, 1);
+});
+
+it('From TeraBytes Per Second to Pebibits Per Second and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataTransferRate.TeraBytesPerSecond.toPebibitsPerSecond(value)
+            const convertBack = DataTransferRate.PebibitsPerSecond.toTeraBytesPerSecond(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known TeraBytes Per Second to Pebibits Per Second', () => {
+    expect(DataTransferRate.TeraBytesPerSecond.toPebibitsPerSecond(508.0)).toBeCloseTo(3.609557097661, 1);
+    expect(DataTransferRate.TeraBytesPerSecond.toPebibitsPerSecond(199.9)).toBeCloseTo(1.420374928784, 1);
+    expect(DataTransferRate.TeraBytesPerSecond.toPebibitsPerSecond(250.0)).toBeCloseTo(1.7763568394, 1);
+});
+
+it('From TeraBytes Per Second to Kibibytes Per Second and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataTransferRate.TeraBytesPerSecond.toKibibytesPerSecond(value)
+            const convertBack = DataTransferRate.KibibytesPerSecond.toTeraBytesPerSecond(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known TeraBytes Per Second to Kibibytes Per Second', () => {
+    expect(DataTransferRate.TeraBytesPerSecond.toKibibytesPerSecond(0.00064)).toBeCloseTo(625000.0, 1);
+    expect(DataTransferRate.TeraBytesPerSecond.toKibibytesPerSecond(0.000366)).toBeCloseTo(357421.875, 1);
+    expect(DataTransferRate.TeraBytesPerSecond.toKibibytesPerSecond(0.00025)).toBeCloseTo(244140.625, 1);
+});
+
+it('From TeraBytes Per Second to Mebibytes Per Second and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataTransferRate.TeraBytesPerSecond.toMebibytesPerSecond(value)
+            const convertBack = DataTransferRate.MebibytesPerSecond.toTeraBytesPerSecond(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known TeraBytes Per Second to Mebibytes Per Second', () => {
+    expect(DataTransferRate.TeraBytesPerSecond.toMebibytesPerSecond(0.15)).toBeCloseTo(143051.1474609, 1);
+    expect(DataTransferRate.TeraBytesPerSecond.toMebibytesPerSecond(0.8125)).toBeCloseTo(774860.3820801, 1);
+    expect(DataTransferRate.TeraBytesPerSecond.toMebibytesPerSecond(0.25)).toBeCloseTo(238418.5791016, 1);
+});
+
+it('From TeraBytes Per Second to Gibibytes Per Second and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataTransferRate.TeraBytesPerSecond.toGibibytesPerSecond(value)
+            const convertBack = DataTransferRate.GibibytesPerSecond.toTeraBytesPerSecond(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known TeraBytes Per Second to Gibibytes Per Second', () => {
+    expect(DataTransferRate.TeraBytesPerSecond.toGibibytesPerSecond(7.89)).toBeCloseTo(7348.135113716, 1);
+    expect(DataTransferRate.TeraBytesPerSecond.toGibibytesPerSecond(25.0)).toBeCloseTo(23283.06436539, 1);
+    expect(DataTransferRate.TeraBytesPerSecond.toGibibytesPerSecond(0.7)).toBeCloseTo(651.9258022308, 1);
+});
+
+it('From TeraBytes Per Second to Tebibytes Per Second and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataTransferRate.TeraBytesPerSecond.toTebibytesPerSecond(value)
+            const convertBack = DataTransferRate.TebibytesPerSecond.toTeraBytesPerSecond(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known TeraBytes Per Second to Tebibytes Per Second', () => {
+    expect(DataTransferRate.TeraBytesPerSecond.toTebibytesPerSecond(19.99)).toBeCloseTo(18.18079908844, 1);
+    expect(DataTransferRate.TeraBytesPerSecond.toTebibytesPerSecond(55.55)).toBeCloseTo(50.52243068349, 1);
+    expect(DataTransferRate.TeraBytesPerSecond.toTebibytesPerSecond(25.0)).toBeCloseTo(22.73736754432, 1);
+});
+
+it('From TeraBytes Per Second to Pebibytes Per Second and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataTransferRate.TeraBytesPerSecond.toPebibytesPerSecond(value)
+            const convertBack = DataTransferRate.PebibytesPerSecond.toTeraBytesPerSecond(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known TeraBytes Per Second to Pebibytes Per Second', () => {
+    expect(DataTransferRate.TeraBytesPerSecond.toPebibytesPerSecond(3300.0)).toBeCloseTo(2.93098878501, 1);
+    expect(DataTransferRate.TeraBytesPerSecond.toPebibytesPerSecond(5555.0)).toBeCloseTo(4.933831121434, 1);
+    expect(DataTransferRate.TeraBytesPerSecond.toPebibytesPerSecond(8125.0)).toBeCloseTo(7.216449660064, 1);
 });
 

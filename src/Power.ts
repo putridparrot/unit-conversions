@@ -5,15 +5,111 @@
 // </auto-generated>
 
 export namespace Power {
+	export class BtuPerHour {
+		static toMechanicalHorsePower(value: number): number {
+			return value / 2544.4335776440241;
+		}
+		static toMetricHorsePower(value: number): number {
+			return value / 2509.6259059885599;
+		}
+		static toWatts(value: number): number {
+			return value / 3.4121416331279419;
+		}
+		static toKilowatts(value: number): number {
+			return value / 3412.1416331279419;
+		}
+		static toMegawatts(value: number): number {
+			return value / 3412141.6331279419;
+		}
+	}
+
+	export class Kilowatts {
+		static toMechanicalHorsePower(value: number): number {
+			return value / 0.74569987158227022;
+		}
+		static toMetricHorsePower(value: number): number {
+			return value / 0.73549875;
+		}
+		static toWatts(value: number): number {
+			return value * 1000.0;
+		}
+		static toMegawatts(value: number): number {
+			return value / 1000.0;
+		}
+		static toBtuPerHour(value: number): number {
+			return value * 3412.1416331279419;
+		}
+	}
+
 	export class MechanicalHorsePower {
 		static toMetricHorsePower(value: number): number {
 			return value * 1.013869665424;
+		}
+		static toWatts(value: number): number {
+			return value * 745.69987158227022;
+		}
+		static toKilowatts(value: number): number {
+			return value * 0.74569987158227022;
+		}
+		static toMegawatts(value: number): number {
+			return value * 0.00074569987158227022;
+		}
+		static toBtuPerHour(value: number): number {
+			return value * 2544.4335776440241;
+		}
+	}
+
+	export class Megawatts {
+		static toMechanicalHorsePower(value: number): number {
+			return value / 0.00074569987158227022;
+		}
+		static toMetricHorsePower(value: number): number {
+			return value / 0.00073549875;
+		}
+		static toWatts(value: number): number {
+			return value * 1.0e+6;
+		}
+		static toKilowatts(value: number): number {
+			return value * 1000.0;
+		}
+		static toBtuPerHour(value: number): number {
+			return value * 3412141.6331279419;
 		}
 	}
 
 	export class MetricHorsePower {
 		static toMechanicalHorsePower(value: number): number {
 			return value / 1.013869665424;
+		}
+		static toWatts(value: number): number {
+			return value * 735.49875;
+		}
+		static toKilowatts(value: number): number {
+			return value * 0.73549875;
+		}
+		static toMegawatts(value: number): number {
+			return value * 0.00073549875;
+		}
+		static toBtuPerHour(value: number): number {
+			return value * 2509.6259059885599;
+		}
+	}
+
+	export class Watts {
+		static toMechanicalHorsePower(value: number): number {
+			return value / 745.69987158227022;
+		}
+		static toMetricHorsePower(value: number): number {
+			return value / 735.49875;
+		}
+		static toKilowatts(value: number): number {
+			return value / 1000.0;
+		}
+		static toMegawatts(value: number): number {
+			return value / 1.0e+6;
+		}
+		static toBtuPerHour(value: number): number {
+			return value * 3.4121416331279419;
 		}
 	}
 }

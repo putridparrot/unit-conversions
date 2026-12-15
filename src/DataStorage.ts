@@ -9,98 +9,395 @@ export namespace DataStorage {
 		static toKilobits(value: number): number {
 			return value / 1000.0;
 		}
+		static toKibibits(value: number): number {
+			return value / 1024.0;
+		}
 		static toMegabits(value: number): number {
-			return value / 1e+6;
+			return value / 1.0e+6;
+		}
+		static toMebibits(value: number): number {
+			return value / 1048576.0;
 		}
 		static toGigabits(value: number): number {
-			return value / 1e+9;
+			return value / 1.0e+9;
+		}
+		static toGibibits(value: number): number {
+			return value / 1073741824.0;
 		}
 		static toTerabits(value: number): number {
-			return value / 1e+12;
+			return value / 1.0e+12;
+		}
+		static toTebibits(value: number): number {
+			return value / 1099511627776.0;
+		}
+		static toPetabits(value: number): number {
+			return value / 1.0e+15;
+		}
+		static toPebibits(value: number): number {
+			return value / 1125899906842624.0;
+		}
+		static toBytes(value: number): number {
+			return value / 8.0;
 		}
 		static toKilobytes(value: number): number {
 			return value / 8000.0;
 		}
+		static toKibibytes(value: number): number {
+			return value / 8192.0;
+		}
 		static toMegabytes(value: number): number {
-			return value / 8e+6;
+			return value / 8.0e+6;
+		}
+		static toMebibytes(value: number): number {
+			return value / 8388608.0;
 		}
 		static toGigabytes(value: number): number {
-			return value / 8e+9;
+			return value / 8.0e+9;
+		}
+		static toGibibytes(value: number): number {
+			return value / 8589934592.0;
 		}
 		static toTerabytes(value: number): number {
-			return value / 8e+12;
+			return value / 8.0e+12;
+		}
+		static toTebibytes(value: number): number {
+			return value / 8796093022208.0;
+		}
+		static toPetabytes(value: number): number {
+			return value / 8.0e+15;
+		}
+		static toPebibytes(value: number): number {
+			return value / 9007199254740992.0;
+		}
+	}
+
+	export class Bytes {
+		static toBits(value: number): number {
+			return value * 8.0;
+		}
+		static toKilobits(value: number): number {
+			return value / 125.0;
 		}
 		static toKibibits(value: number): number {
-			return value / 1024.0;
+			return value / 128.0;
+		}
+		static toMegabits(value: number): number {
+			return value / 125000.0;
 		}
 		static toMebibits(value: number): number {
+			return value / 131072.0;
+		}
+		static toGigabits(value: number): number {
+			return value / 1.25e+8;
+		}
+		static toGibibits(value: number): number {
+			return value / 134217728.0;
+		}
+		static toTerabits(value: number): number {
+			return value / 1.25e+11;
+		}
+		static toTebibits(value: number): number {
+			return value / 137438953472.0;
+		}
+		static toPetabits(value: number): number {
+			return value / 1.25e+14;
+		}
+		static toPebibits(value: number): number {
+			return value / 140737488355328.0;
+		}
+		static toKilobytes(value: number): number {
+			return value / 1000.0;
+		}
+		static toKibibytes(value: number): number {
+			return value / 1024.0;
+		}
+		static toMegabytes(value: number): number {
+			return value / 1.0e+6;
+		}
+		static toMebibytes(value: number): number {
+			return value / 1048576.0;
+		}
+		static toGigabytes(value: number): number {
+			return value / 1.0e+9;
+		}
+		static toGibibytes(value: number): number {
+			return value / 1073741824.0;
+		}
+		static toTerabytes(value: number): number {
+			return value / 1.0e+12;
+		}
+		static toTebibytes(value: number): number {
+			return value / 1099511627776.0;
+		}
+		static toPetabytes(value: number): number {
+			return value / 1.0e+15;
+		}
+		static toPebibytes(value: number): number {
+			return value / 1125899906842624.0;
+		}
+	}
+
+	export class Gibibits {
+		static toBits(value: number): number {
+			return value * 1073741824.0;
+		}
+		static toKilobits(value: number): number {
+			return value * 1073741.824;
+		}
+		static toKibibits(value: number): number {
+			return value * 1048576.0;
+		}
+		static toMegabits(value: number): number {
+			return value * 1073.741824;
+		}
+		static toMebibits(value: number): number {
+			return value * 1024.0;
+		}
+		static toGigabits(value: number): number {
+			return value * 1.073741824;
+		}
+		static toTerabits(value: number): number {
+			return value * 0.001073741824;
+		}
+		static toTebibits(value: number): number {
+			return value / 1024.0;
+		}
+		static toPetabits(value: number): number {
+			return value * 0.000001073741824;
+		}
+		static toPebibits(value: number): number {
+			return value / 1048576.0;
+		}
+		static toBytes(value: number): number {
+			return value * 134217728.0;
+		}
+		static toKilobytes(value: number): number {
+			return value * 134217.728;
+		}
+		static toKibibytes(value: number): number {
+			return value * 131072.0;
+		}
+		static toMegabytes(value: number): number {
+			return value * 134.217728;
+		}
+		static toMebibytes(value: number): number {
+			return value * 128.0;
+		}
+		static toGigabytes(value: number): number {
+			return value * 0.134217728;
+		}
+		static toGibibytes(value: number): number {
+			return value / 8.0;
+		}
+		static toTerabytes(value: number): number {
+			return value * 0.000134217728;
+		}
+		static toTebibytes(value: number): number {
+			return value / 8192.0;
+		}
+		static toPetabytes(value: number): number {
+			return value * 1.34217728e-7;
+		}
+		static toPebibytes(value: number): number {
+			return value / 8388608.0;
+		}
+	}
+
+	export class Gibibytes {
+		static toBits(value: number): number {
+			return value * 8589934592.0;
+		}
+		static toKilobits(value: number): number {
+			return value * 8589934.592;
+		}
+		static toKibibits(value: number): number {
+			return value * 8388608.0;
+		}
+		static toMegabits(value: number): number {
+			return value * 8589.934592;
+		}
+		static toMebibits(value: number): number {
+			return value * 8192.0;
+		}
+		static toGigabits(value: number): number {
+			return value * 8.589934592;
+		}
+		static toGibibits(value: number): number {
+			return value * 8.0;
+		}
+		static toTerabits(value: number): number {
+			return value * 0.008589934592;
+		}
+		static toTebibits(value: number): number {
+			return value / 128.0;
+		}
+		static toPetabits(value: number): number {
+			return value * 0.000008589934592;
+		}
+		static toPebibits(value: number): number {
+			return value / 131072.0;
+		}
+		static toBytes(value: number): number {
+			return value * 1073741824.0;
+		}
+		static toKilobytes(value: number): number {
+			return value * 1073741.824;
+		}
+		static toKibibytes(value: number): number {
+			return value * 1048576.0;
+		}
+		static toMegabytes(value: number): number {
+			return value * 1073.741824;
+		}
+		static toMebibytes(value: number): number {
+			return value * 1024.0;
+		}
+		static toGigabytes(value: number): number {
+			return value * 1.073741824;
+		}
+		static toTerabytes(value: number): number {
+			return value * 0.001073741824;
+		}
+		static toTebibytes(value: number): number {
+			return value / 1024.0;
+		}
+		static toPetabytes(value: number): number {
+			return value * 0.000001073741824;
+		}
+		static toPebibytes(value: number): number {
 			return value / 1048576.0;
 		}
 	}
 
 	export class Gigabits {
 		static toBits(value: number): number {
-			return value * 1e+9;
+			return value * 1.0e+9;
 		}
 		static toKilobits(value: number): number {
-			return value * 1e+6;
-		}
-		static toMegabits(value: number): number {
-			return value * 1000.0;
-		}
-		static toTerabits(value: number): number {
-			return value / 1000.0;
-		}
-		static toKilobytes(value: number): number {
-			return value * 125000.0;
-		}
-		static toMegabytes(value: number): number {
-			return value * 125.0;
-		}
-		static toGigabytes(value: number): number {
-			return value / 8.0;
-		}
-		static toTerabytes(value: number): number {
-			return value / 8000.0;
+			return value * 1.0e+6;
 		}
 		static toKibibits(value: number): number {
 			return value * 976562.5;
 		}
+		static toMegabits(value: number): number {
+			return value * 1000.0;
+		}
 		static toMebibits(value: number): number {
 			return value * 953.67431640625;
+		}
+		static toGibibits(value: number): number {
+			return value / 1.073741824;
+		}
+		static toTerabits(value: number): number {
+			return value / 1000.0;
+		}
+		static toTebibits(value: number): number {
+			return value / 1099.511627776;
+		}
+		static toPetabits(value: number): number {
+			return value / 1.0e+6;
+		}
+		static toPebibits(value: number): number {
+			return value / 1125899.906842624;
+		}
+		static toBytes(value: number): number {
+			return value * 1.25e+8;
+		}
+		static toKilobytes(value: number): number {
+			return value * 125000.0;
+		}
+		static toKibibytes(value: number): number {
+			return value / 0.000008192;
+		}
+		static toMegabytes(value: number): number {
+			return value * 125.0;
+		}
+		static toMebibytes(value: number): number {
+			return value / 0.008388608;
+		}
+		static toGigabytes(value: number): number {
+			return value / 8.0;
+		}
+		static toGibibytes(value: number): number {
+			return value / 8.589934592;
+		}
+		static toTerabytes(value: number): number {
+			return value / 8000.0;
+		}
+		static toTebibytes(value: number): number {
+			return value / 8796.093022208;
+		}
+		static toPetabytes(value: number): number {
+			return value / 8.0e+6;
+		}
+		static toPebibytes(value: number): number {
+			return value / 9007199.254740992;
 		}
 	}
 
 	export class Gigabytes {
 		static toBits(value: number): number {
-			return value * 8e+9;
+			return value * 8.0e+9;
 		}
 		static toKilobits(value: number): number {
-			return value * 8e+6;
-		}
-		static toMegabits(value: number): number {
-			return value * 8000.0;
-		}
-		static toGigabits(value: number): number {
-			return value * 8.0;
-		}
-		static toTerabits(value: number): number {
-			return value / 125.0;
-		}
-		static toKilobytes(value: number): number {
-			return value * 1e+6;
-		}
-		static toMegabytes(value: number): number {
-			return value * 1000.0;
-		}
-		static toTerabytes(value: number): number {
-			return value / 1000.0;
+			return value * 8.0e+6;
 		}
 		static toKibibits(value: number): number {
 			return value * 7812500.0;
 		}
+		static toMegabits(value: number): number {
+			return value * 8000.0;
+		}
 		static toMebibits(value: number): number {
-			return value * 7629.39;
+			return value / 0.000131072;
+		}
+		static toGigabits(value: number): number {
+			return value * 8.0;
+		}
+		static toGibibits(value: number): number {
+			return value / 0.134217728;
+		}
+		static toTerabits(value: number): number {
+			return value / 125.0;
+		}
+		static toTebibits(value: number): number {
+			return value / 137.438953472;
+		}
+		static toPetabits(value: number): number {
+			return value / 125000.0;
+		}
+		static toPebibits(value: number): number {
+			return value / 140737.488355328;
+		}
+		static toBytes(value: number): number {
+			return value * 1.0e+9;
+		}
+		static toKilobytes(value: number): number {
+			return value * 1.0e+6;
+		}
+		static toKibibytes(value: number): number {
+			return value / 0.000001024;
+		}
+		static toMegabytes(value: number): number {
+			return value * 1000.0;
+		}
+		static toMebibytes(value: number): number {
+			return value / 0.001048576;
+		}
+		static toGibibytes(value: number): number {
+			return value / 1.073741824;
+		}
+		static toTerabytes(value: number): number {
+			return value / 1000.0;
+		}
+		static toTebibytes(value: number): number {
+			return value / 1099.511627776;
+		}
+		static toPetabytes(value: number): number {
+			return value / 1.0e+6;
+		}
+		static toPebibytes(value: number): number {
+			return value / 1125899.906842624;
 		}
 	}
 
@@ -112,28 +409,127 @@ export namespace DataStorage {
 			return value * 1.024;
 		}
 		static toMegabits(value: number): number {
-			return value / 976.563;
+			return value * 0.001024;
+		}
+		static toMebibits(value: number): number {
+			return value / 1024.0;
 		}
 		static toGigabits(value: number): number {
 			return value / 976562.5;
 		}
+		static toGibibits(value: number): number {
+			return value / 1048576.0;
+		}
 		static toTerabits(value: number): number {
 			return value / 976562500.0;
+		}
+		static toTebibits(value: number): number {
+			return value / 1073741824.0;
+		}
+		static toPetabits(value: number): number {
+			return value / 976562500000.0;
+		}
+		static toPebibits(value: number): number {
+			return value / 1099511627776.0;
+		}
+		static toBytes(value: number): number {
+			return value * 128.0;
 		}
 		static toKilobytes(value: number): number {
 			return value / 7.8125;
 		}
+		static toKibibytes(value: number): number {
+			return value / 8.0;
+		}
 		static toMegabytes(value: number): number {
 			return value / 7812.5;
+		}
+		static toMebibytes(value: number): number {
+			return value / 8192.0;
 		}
 		static toGigabytes(value: number): number {
 			return value / 7812500.0;
 		}
+		static toGibibytes(value: number): number {
+			return value / 8388608.0;
+		}
 		static toTerabytes(value: number): number {
 			return value / 7812500000.0;
 		}
+		static toTebibytes(value: number): number {
+			return value / 8589934592.0;
+		}
+		static toPetabytes(value: number): number {
+			return value / 7812500000000.0;
+		}
+		static toPebibytes(value: number): number {
+			return value / 8796093022208.0;
+		}
+	}
+
+	export class Kibibytes {
+		static toBits(value: number): number {
+			return value * 8192.0;
+		}
+		static toKilobits(value: number): number {
+			return value * 8.192;
+		}
+		static toKibibits(value: number): number {
+			return value * 8.0;
+		}
+		static toMegabits(value: number): number {
+			return value * 0.008192;
+		}
 		static toMebibits(value: number): number {
+			return value / 128.0;
+		}
+		static toGigabits(value: number): number {
+			return value * 0.000008192;
+		}
+		static toGibibits(value: number): number {
+			return value / 131072.0;
+		}
+		static toTerabits(value: number): number {
+			return value * 8.192e-9;
+		}
+		static toTebibits(value: number): number {
+			return value / 134217728.0;
+		}
+		static toPetabits(value: number): number {
+			return value / 122070312500.0;
+		}
+		static toPebibits(value: number): number {
+			return value / 137438953472.0;
+		}
+		static toBytes(value: number): number {
+			return value * 1024.0;
+		}
+		static toKilobytes(value: number): number {
+			return value * 1.024;
+		}
+		static toMegabytes(value: number): number {
+			return value * 0.001024;
+		}
+		static toMebibytes(value: number): number {
 			return value / 1024.0;
+		}
+		static toGigabytes(value: number): number {
+			return value * 0.000001024;
+		}
+		static toGibibytes(value: number): number {
+			return value / 1048576.0;
+		}
+		static toTerabytes(value: number): number {
+			return value / 976562500.0;
+		}
+		static toTebibytes(value: number): number {
+			return value / 1073741824.0;
+		}
+		static toPetabytes(value: number): number {
+			return value / 976562500000.0;
+		}
+		static toPebibytes(value: number): number {
+			return value / 1099511627776.0;
 		}
 	}
 
@@ -141,32 +537,65 @@ export namespace DataStorage {
 		static toBits(value: number): number {
 			return value * 1000.0;
 		}
+		static toKibibits(value: number): number {
+			return value / 1.024;
+		}
 		static toMegabits(value: number): number {
 			return value / 1000.0;
 		}
+		static toMebibits(value: number): number {
+			return value / 1048.576;
+		}
 		static toGigabits(value: number): number {
-			return value / 1e+6;
+			return value / 1.0e+6;
+		}
+		static toGibibits(value: number): number {
+			return value / 1073741.824;
 		}
 		static toTerabits(value: number): number {
-			return value / 1e+9;
+			return value / 1.0e+9;
+		}
+		static toTebibits(value: number): number {
+			return value / 1099511627.776;
+		}
+		static toPetabits(value: number): number {
+			return value / 1.0e+12;
+		}
+		static toPebibits(value: number): number {
+			return value / 1125899906842.624;
+		}
+		static toBytes(value: number): number {
+			return value * 125.0;
 		}
 		static toKilobytes(value: number): number {
 			return value / 8.0;
 		}
+		static toKibibytes(value: number): number {
+			return value / 8.192;
+		}
 		static toMegabytes(value: number): number {
 			return value / 8000.0;
 		}
+		static toMebibytes(value: number): number {
+			return value / 8388.608;
+		}
 		static toGigabytes(value: number): number {
-			return value / 8e+6;
+			return value / 8.0e+6;
+		}
+		static toGibibytes(value: number): number {
+			return value / 8589934.592;
 		}
 		static toTerabytes(value: number): number {
-			return value / 8e+9;
+			return value / 8.0e+9;
 		}
-		static toKibibits(value: number): number {
-			return value / 1.024;
+		static toTebibytes(value: number): number {
+			return value / 8796093022.208;
 		}
-		static toMebibits(value: number): number {
-			return value / 1048.58;
+		static toPetabytes(value: number): number {
+			return value / 8.0e+12;
+		}
+		static toPebibytes(value: number): number {
+			return value / 9007199254740.992;
 		}
 	}
 
@@ -177,29 +606,62 @@ export namespace DataStorage {
 		static toKilobits(value: number): number {
 			return value * 8.0;
 		}
+		static toKibibits(value: number): number {
+			return value * 7.8125;
+		}
 		static toMegabits(value: number): number {
 			return value / 125.0;
+		}
+		static toMebibits(value: number): number {
+			return value / 131.072;
 		}
 		static toGigabits(value: number): number {
 			return value / 125000.0;
 		}
+		static toGibibits(value: number): number {
+			return value / 134217.728;
+		}
 		static toTerabits(value: number): number {
 			return value / 1.25e+8;
+		}
+		static toTebibits(value: number): number {
+			return value / 137438953.472;
+		}
+		static toPetabits(value: number): number {
+			return value / 1.25e+11;
+		}
+		static toPebibits(value: number): number {
+			return value / 140737488355.328;
+		}
+		static toBytes(value: number): number {
+			return value * 1000.0;
+		}
+		static toKibibytes(value: number): number {
+			return value / 1.024;
 		}
 		static toMegabytes(value: number): number {
 			return value / 1000.0;
 		}
+		static toMebibytes(value: number): number {
+			return value / 1048.576;
+		}
 		static toGigabytes(value: number): number {
-			return value / 1e+6;
+			return value / 1.0e+6;
+		}
+		static toGibibytes(value: number): number {
+			return value / 1073741.824;
 		}
 		static toTerabytes(value: number): number {
-			return value / 1e+9;
+			return value / 1.0e+9;
 		}
-		static toKibibits(value: number): number {
-			return value * 7.8125;
+		static toTebibytes(value: number): number {
+			return value / 1099511627.776;
 		}
-		static toMebibits(value: number): number {
-			return value * 0.00762939;
+		static toPetabytes(value: number): number {
+			return value / 1.0e+12;
+		}
+		static toPebibytes(value: number): number {
+			return value / 1125899906842.624;
 		}
 	}
 
@@ -208,163 +670,790 @@ export namespace DataStorage {
 			return value * 1048576.0;
 		}
 		static toKilobits(value: number): number {
-			return value * 1048.58;
+			return value * 1048.576;
+		}
+		static toKibibits(value: number): number {
+			return value * 1024.0;
 		}
 		static toMegabits(value: number): number {
-			return value * 1.04858;
+			return value * 1.048576;
 		}
 		static toGigabits(value: number): number {
 			return value / 953.67431640625;
 		}
+		static toGibibits(value: number): number {
+			return value / 1024.0;
+		}
 		static toTerabits(value: number): number {
-			return value / 953674.0;
+			return value * 0.000001048576;
+		}
+		static toTebibits(value: number): number {
+			return value / 1048576.0;
+		}
+		static toPetabits(value: number): number {
+			return value * 1.048576e-9;
+		}
+		static toPebibits(value: number): number {
+			return value / 1073741824.0;
+		}
+		static toBytes(value: number): number {
+			return value * 131072.0;
 		}
 		static toKilobytes(value: number): number {
-			return value / 0.00762939;
+			return value * 131.072;
+		}
+		static toKibibytes(value: number): number {
+			return value * 128.0;
 		}
 		static toMegabytes(value: number): number {
-			return value / 7.62939;
+			return value * 0.131072;
+		}
+		static toMebibytes(value: number): number {
+			return value / 8.0;
 		}
 		static toGigabytes(value: number): number {
-			return value / 7629.39;
+			return value * 0.000131072;
+		}
+		static toGibibytes(value: number): number {
+			return value / 8192.0;
 		}
 		static toTerabytes(value: number): number {
 			return value * 0.000000131072;
 		}
+		static toTebibytes(value: number): number {
+			return value / 8388608.0;
+		}
+		static toPetabytes(value: number): number {
+			return value * 1.31072e-10;
+		}
+		static toPebibytes(value: number): number {
+			return value / 8589934592.0;
+		}
+	}
+
+	export class Mebibytes {
+		static toBits(value: number): number {
+			return value * 8388608.0;
+		}
+		static toKilobits(value: number): number {
+			return value * 8388.608;
+		}
 		static toKibibits(value: number): number {
+			return value * 8192.0;
+		}
+		static toMegabits(value: number): number {
+			return value * 8.388608;
+		}
+		static toMebibits(value: number): number {
+			return value * 8.0;
+		}
+		static toGigabits(value: number): number {
+			return value * 0.008388608;
+		}
+		static toGibibits(value: number): number {
+			return value / 128.0;
+		}
+		static toTerabits(value: number): number {
+			return value * 0.000008388608;
+		}
+		static toTebibits(value: number): number {
+			return value / 131072.0;
+		}
+		static toPetabits(value: number): number {
+			return value * 8.388608e-9;
+		}
+		static toPebibits(value: number): number {
+			return value / 134217728.0;
+		}
+		static toBytes(value: number): number {
+			return value * 1048576.0;
+		}
+		static toKilobytes(value: number): number {
+			return value * 1048.576;
+		}
+		static toKibibytes(value: number): number {
 			return value * 1024.0;
+		}
+		static toMegabytes(value: number): number {
+			return value * 1.048576;
+		}
+		static toGigabytes(value: number): number {
+			return value * 0.001048576;
+		}
+		static toGibibytes(value: number): number {
+			return value / 1024.0;
+		}
+		static toTerabytes(value: number): number {
+			return value * 0.000001048576;
+		}
+		static toTebibytes(value: number): number {
+			return value / 1048576.0;
+		}
+		static toPetabytes(value: number): number {
+			return value * 1.048576e-9;
+		}
+		static toPebibytes(value: number): number {
+			return value / 1073741824.0;
 		}
 	}
 
 	export class Megabits {
 		static toBits(value: number): number {
-			return value * 1e+6;
+			return value * 1.0e+6;
 		}
 		static toKilobits(value: number): number {
 			return value * 1000.0;
 		}
+		static toKibibits(value: number): number {
+			return value / 0.001024;
+		}
+		static toMebibits(value: number): number {
+			return value / 1.048576;
+		}
 		static toGigabits(value: number): number {
 			return value / 1000.0;
 		}
+		static toGibibits(value: number): number {
+			return value / 1073.741824;
+		}
 		static toTerabits(value: number): number {
-			return value / 1e+6;
+			return value / 1.0e+6;
+		}
+		static toTebibits(value: number): number {
+			return value / 1099511.627776;
+		}
+		static toPetabits(value: number): number {
+			return value / 1.0e+9;
+		}
+		static toPebibits(value: number): number {
+			return value / 1125899906.842624;
+		}
+		static toBytes(value: number): number {
+			return value * 125000.0;
 		}
 		static toKilobytes(value: number): number {
 			return value * 125.0;
 		}
+		static toKibibytes(value: number): number {
+			return value / 0.008192;
+		}
 		static toMegabytes(value: number): number {
 			return value / 8.0;
+		}
+		static toMebibytes(value: number): number {
+			return value / 8.388608;
 		}
 		static toGigabytes(value: number): number {
 			return value / 8000.0;
 		}
+		static toGibibytes(value: number): number {
+			return value / 8589.934592;
+		}
 		static toTerabytes(value: number): number {
-			return value / 8e+6;
+			return value / 8.0e+6;
 		}
-		static toKibibits(value: number): number {
-			return value * 976.563;
+		static toTebibytes(value: number): number {
+			return value / 8796093.022208;
 		}
-		static toMebibits(value: number): number {
-			return value / 1.04858;
+		static toPetabytes(value: number): number {
+			return value / 8.0e+9;
+		}
+		static toPebibytes(value: number): number {
+			return value / 9007199254.740992;
 		}
 	}
 
 	export class Megabytes {
 		static toBits(value: number): number {
-			return value * 8e+6;
+			return value * 8.0e+6;
 		}
 		static toKilobits(value: number): number {
 			return value * 8000.0;
 		}
+		static toKibibits(value: number): number {
+			return value * 7812.5;
+		}
 		static toMegabits(value: number): number {
 			return value * 8.0;
+		}
+		static toMebibits(value: number): number {
+			return value / 0.131072;
 		}
 		static toGigabits(value: number): number {
 			return value / 125.0;
 		}
+		static toGibibits(value: number): number {
+			return value / 134.217728;
+		}
 		static toTerabits(value: number): number {
 			return value / 125000.0;
+		}
+		static toTebibits(value: number): number {
+			return value / 137438.953472;
+		}
+		static toPetabits(value: number): number {
+			return value / 1.25e+8;
+		}
+		static toPebibits(value: number): number {
+			return value / 140737488.355328;
+		}
+		static toBytes(value: number): number {
+			return value * 1.0e+6;
 		}
 		static toKilobytes(value: number): number {
 			return value * 1000.0;
 		}
+		static toKibibytes(value: number): number {
+			return value / 0.001024;
+		}
+		static toMebibytes(value: number): number {
+			return value / 1.048576;
+		}
 		static toGigabytes(value: number): number {
 			return value / 1000.0;
 		}
+		static toGibibytes(value: number): number {
+			return value / 1073.741824;
+		}
 		static toTerabytes(value: number): number {
-			return value / 1e+6;
+			return value / 1.0e+6;
+		}
+		static toTebibytes(value: number): number {
+			return value / 1099511.627776;
+		}
+		static toPetabytes(value: number): number {
+			return value / 1.0e+9;
+		}
+		static toPebibytes(value: number): number {
+			return value / 1125899906.842624;
+		}
+	}
+
+	export class Pebibits {
+		static toBits(value: number): number {
+			return value * 1125899906842624.0;
+		}
+		static toKilobits(value: number): number {
+			return value * 1125899906842.624;
 		}
 		static toKibibits(value: number): number {
-			return value * 7812.5;
+			return value * 1099511627776.0;
+		}
+		static toMegabits(value: number): number {
+			return value * 1125899906.842624;
 		}
 		static toMebibits(value: number): number {
-			return value * 7.62939;
+			return value * 1073741824.0;
+		}
+		static toGigabits(value: number): number {
+			return value * 1125899.906842624;
+		}
+		static toGibibits(value: number): number {
+			return value * 1048576.0;
+		}
+		static toTerabits(value: number): number {
+			return value * 1125.899906842624;
+		}
+		static toTebibits(value: number): number {
+			return value * 1024.0;
+		}
+		static toPetabits(value: number): number {
+			return value * 1.125899906842624;
+		}
+		static toBytes(value: number): number {
+			return value * 140737488355328.0;
+		}
+		static toKilobytes(value: number): number {
+			return value * 140737488355.328;
+		}
+		static toKibibytes(value: number): number {
+			return value * 137438953472.0;
+		}
+		static toMegabytes(value: number): number {
+			return value * 140737488.355328;
+		}
+		static toMebibytes(value: number): number {
+			return value * 134217728.0;
+		}
+		static toGigabytes(value: number): number {
+			return value * 140737.488355328;
+		}
+		static toGibibytes(value: number): number {
+			return value * 131072.0;
+		}
+		static toTerabytes(value: number): number {
+			return value * 140.737488355328;
+		}
+		static toTebibytes(value: number): number {
+			return value * 128.0;
+		}
+		static toPetabytes(value: number): number {
+			return value * 0.140737488355328;
+		}
+		static toPebibytes(value: number): number {
+			return value / 8.0;
+		}
+	}
+
+	export class Pebibytes {
+		static toBits(value: number): number {
+			return value * 9007199254740992.0;
+		}
+		static toKilobits(value: number): number {
+			return value * 9007199254740.992;
+		}
+		static toKibibits(value: number): number {
+			return value * 8796093022208.0;
+		}
+		static toMegabits(value: number): number {
+			return value * 9007199254.740992;
+		}
+		static toMebibits(value: number): number {
+			return value * 8589934592.0;
+		}
+		static toGigabits(value: number): number {
+			return value * 9007199.254740992;
+		}
+		static toGibibits(value: number): number {
+			return value * 8388608.0;
+		}
+		static toTerabits(value: number): number {
+			return value * 9007.199254740992;
+		}
+		static toTebibits(value: number): number {
+			return value * 8192.0;
+		}
+		static toPetabits(value: number): number {
+			return value * 9.007199254740992;
+		}
+		static toPebibits(value: number): number {
+			return value * 8.0;
+		}
+		static toBytes(value: number): number {
+			return value * 1125899906842624.0;
+		}
+		static toKilobytes(value: number): number {
+			return value * 1125899906842.624;
+		}
+		static toKibibytes(value: number): number {
+			return value * 1099511627776.0;
+		}
+		static toMegabytes(value: number): number {
+			return value * 1125899906.842624;
+		}
+		static toMebibytes(value: number): number {
+			return value * 1073741824.0;
+		}
+		static toGigabytes(value: number): number {
+			return value * 1125899.906842624;
+		}
+		static toGibibytes(value: number): number {
+			return value * 1048576.0;
+		}
+		static toTerabytes(value: number): number {
+			return value * 1125.899906842624;
+		}
+		static toTebibytes(value: number): number {
+			return value * 1024.0;
+		}
+		static toPetabytes(value: number): number {
+			return value * 1.125899906842624;
+		}
+	}
+
+	export class Petabits {
+		static toBits(value: number): number {
+			return value * 1.0e+15;
+		}
+		static toKilobits(value: number): number {
+			return value * 1.0e+12;
+		}
+		static toKibibits(value: number): number {
+			return value * 976562500000.0;
+		}
+		static toMegabits(value: number): number {
+			return value * 1.0e+9;
+		}
+		static toMebibits(value: number): number {
+			return value / 1.048576e-9;
+		}
+		static toGigabits(value: number): number {
+			return value * 1.0e+6;
+		}
+		static toGibibits(value: number): number {
+			return value / 0.000001073741824;
+		}
+		static toTerabits(value: number): number {
+			return value * 1000.0;
+		}
+		static toTebibits(value: number): number {
+			return value / 0.001099511627776;
+		}
+		static toPebibits(value: number): number {
+			return value / 1.125899906842624;
+		}
+		static toBytes(value: number): number {
+			return value * 1.25e+14;
+		}
+		static toKilobytes(value: number): number {
+			return value * 1.25e+11;
+		}
+		static toKibibytes(value: number): number {
+			return value * 122070312500.0;
+		}
+		static toMegabytes(value: number): number {
+			return value * 1.25e+8;
+		}
+		static toMebibytes(value: number): number {
+			return value / 8.388608e-9;
+		}
+		static toGigabytes(value: number): number {
+			return value * 125000.0;
+		}
+		static toGibibytes(value: number): number {
+			return value / 0.000008589934592;
+		}
+		static toTerabytes(value: number): number {
+			return value * 125.0;
+		}
+		static toTebibytes(value: number): number {
+			return value / 0.008796093022208;
+		}
+		static toPetabytes(value: number): number {
+			return value / 8.0;
+		}
+		static toPebibytes(value: number): number {
+			return value / 9.007199254740992;
+		}
+	}
+
+	export class Petabytes {
+		static toBits(value: number): number {
+			return value * 8.0e+15;
+		}
+		static toKilobits(value: number): number {
+			return value * 8.0e+12;
+		}
+		static toKibibits(value: number): number {
+			return value * 7812500000000.0;
+		}
+		static toMegabits(value: number): number {
+			return value * 8.0e+9;
+		}
+		static toMebibits(value: number): number {
+			return value / 1.31072e-10;
+		}
+		static toGigabits(value: number): number {
+			return value * 8.0e+6;
+		}
+		static toGibibits(value: number): number {
+			return value / 1.34217728e-7;
+		}
+		static toTerabits(value: number): number {
+			return value * 8000.0;
+		}
+		static toTebibits(value: number): number {
+			return value / 0.000137438953472;
+		}
+		static toPetabits(value: number): number {
+			return value * 8.0;
+		}
+		static toPebibits(value: number): number {
+			return value / 0.140737488355328;
+		}
+		static toBytes(value: number): number {
+			return value * 1.0e+15;
+		}
+		static toKilobytes(value: number): number {
+			return value * 1.0e+12;
+		}
+		static toKibibytes(value: number): number {
+			return value * 976562500000.0;
+		}
+		static toMegabytes(value: number): number {
+			return value * 1.0e+9;
+		}
+		static toMebibytes(value: number): number {
+			return value / 1.048576e-9;
+		}
+		static toGigabytes(value: number): number {
+			return value * 1.0e+6;
+		}
+		static toGibibytes(value: number): number {
+			return value / 0.000001073741824;
+		}
+		static toTerabytes(value: number): number {
+			return value * 1000.0;
+		}
+		static toTebibytes(value: number): number {
+			return value / 0.001099511627776;
+		}
+		static toPebibytes(value: number): number {
+			return value / 1.125899906842624;
+		}
+	}
+
+	export class Tebibits {
+		static toBits(value: number): number {
+			return value * 1099511627776.0;
+		}
+		static toKilobits(value: number): number {
+			return value * 1099511627.776;
+		}
+		static toKibibits(value: number): number {
+			return value * 1073741824.0;
+		}
+		static toMegabits(value: number): number {
+			return value * 1099511.627776;
+		}
+		static toMebibits(value: number): number {
+			return value * 1048576.0;
+		}
+		static toGigabits(value: number): number {
+			return value * 1099.511627776;
+		}
+		static toGibibits(value: number): number {
+			return value * 1024.0;
+		}
+		static toTerabits(value: number): number {
+			return value * 1.099511627776;
+		}
+		static toPetabits(value: number): number {
+			return value * 0.001099511627776;
+		}
+		static toPebibits(value: number): number {
+			return value / 1024.0;
+		}
+		static toBytes(value: number): number {
+			return value * 137438953472.0;
+		}
+		static toKilobytes(value: number): number {
+			return value * 137438953.472;
+		}
+		static toKibibytes(value: number): number {
+			return value * 134217728.0;
+		}
+		static toMegabytes(value: number): number {
+			return value * 137438.953472;
+		}
+		static toMebibytes(value: number): number {
+			return value * 131072.0;
+		}
+		static toGigabytes(value: number): number {
+			return value * 137.438953472;
+		}
+		static toGibibytes(value: number): number {
+			return value * 128.0;
+		}
+		static toTerabytes(value: number): number {
+			return value * 0.137438953472;
+		}
+		static toTebibytes(value: number): number {
+			return value / 8.0;
+		}
+		static toPetabytes(value: number): number {
+			return value * 0.000137438953472;
+		}
+		static toPebibytes(value: number): number {
+			return value / 8192.0;
+		}
+	}
+
+	export class Tebibytes {
+		static toBits(value: number): number {
+			return value * 8796093022208.0;
+		}
+		static toKilobits(value: number): number {
+			return value * 8796093022.208;
+		}
+		static toKibibits(value: number): number {
+			return value * 8589934592.0;
+		}
+		static toMegabits(value: number): number {
+			return value * 8796093.022208;
+		}
+		static toMebibits(value: number): number {
+			return value * 8388608.0;
+		}
+		static toGigabits(value: number): number {
+			return value * 8796.093022208;
+		}
+		static toGibibits(value: number): number {
+			return value * 8192.0;
+		}
+		static toTerabits(value: number): number {
+			return value * 8.796093022208;
+		}
+		static toTebibits(value: number): number {
+			return value * 8.0;
+		}
+		static toPetabits(value: number): number {
+			return value * 0.008796093022208;
+		}
+		static toPebibits(value: number): number {
+			return value / 128.0;
+		}
+		static toBytes(value: number): number {
+			return value * 1099511627776.0;
+		}
+		static toKilobytes(value: number): number {
+			return value * 1099511627.776;
+		}
+		static toKibibytes(value: number): number {
+			return value * 1073741824.0;
+		}
+		static toMegabytes(value: number): number {
+			return value * 1099511.627776;
+		}
+		static toMebibytes(value: number): number {
+			return value * 1048576.0;
+		}
+		static toGigabytes(value: number): number {
+			return value * 1099.511627776;
+		}
+		static toGibibytes(value: number): number {
+			return value * 1024.0;
+		}
+		static toTerabytes(value: number): number {
+			return value * 1.099511627776;
+		}
+		static toPetabytes(value: number): number {
+			return value * 0.001099511627776;
+		}
+		static toPebibytes(value: number): number {
+			return value / 1024.0;
 		}
 	}
 
 	export class Terabits {
 		static toBits(value: number): number {
-			return value * 1e+12;
+			return value * 1.0e+12;
 		}
 		static toKilobits(value: number): number {
-			return value * 1e+9;
-		}
-		static toMegabits(value: number): number {
-			return value * 1e+6;
-		}
-		static toGigabits(value: number): number {
-			return value * 1000.0;
-		}
-		static toKilobytes(value: number): number {
-			return value * 1.25e+8;
-		}
-		static toMegabytes(value: number): number {
-			return value * 125000.0;
-		}
-		static toGigabytes(value: number): number {
-			return value * 125.0;
-		}
-		static toTerabytes(value: number): number {
-			return value / 8.0;
+			return value * 1.0e+9;
 		}
 		static toKibibits(value: number): number {
 			return value * 976562500.0;
 		}
+		static toMegabits(value: number): number {
+			return value * 1.0e+6;
+		}
 		static toMebibits(value: number): number {
-			return value * 953674.0;
+			return value / 0.000001048576;
+		}
+		static toGigabits(value: number): number {
+			return value * 1000.0;
+		}
+		static toGibibits(value: number): number {
+			return value / 0.001073741824;
+		}
+		static toTebibits(value: number): number {
+			return value / 1.099511627776;
+		}
+		static toPetabits(value: number): number {
+			return value / 1000.0;
+		}
+		static toPebibits(value: number): number {
+			return value / 1125.899906842624;
+		}
+		static toBytes(value: number): number {
+			return value * 1.25e+11;
+		}
+		static toKilobytes(value: number): number {
+			return value * 1.25e+8;
+		}
+		static toKibibytes(value: number): number {
+			return value / 8.192e-9;
+		}
+		static toMegabytes(value: number): number {
+			return value * 125000.0;
+		}
+		static toMebibytes(value: number): number {
+			return value / 0.000008388608;
+		}
+		static toGigabytes(value: number): number {
+			return value * 125.0;
+		}
+		static toGibibytes(value: number): number {
+			return value / 0.008589934592;
+		}
+		static toTerabytes(value: number): number {
+			return value / 8.0;
+		}
+		static toTebibytes(value: number): number {
+			return value / 8.796093022208;
+		}
+		static toPetabytes(value: number): number {
+			return value / 8000.0;
+		}
+		static toPebibytes(value: number): number {
+			return value / 9007.199254740992;
 		}
 	}
 
 	export class Terabytes {
 		static toBits(value: number): number {
-			return value * 8e+12;
+			return value * 8.0e+12;
 		}
 		static toKilobits(value: number): number {
-			return value * 8e+9;
-		}
-		static toMegabits(value: number): number {
-			return value * 8e+6;
-		}
-		static toGigabits(value: number): number {
-			return value * 8000.0;
-		}
-		static toTerabits(value: number): number {
-			return value * 8.0;
-		}
-		static toKilobytes(value: number): number {
-			return value * 1e+9;
-		}
-		static toMegabytes(value: number): number {
-			return value * 1e+6;
-		}
-		static toGigabytes(value: number): number {
-			return value * 1000.0;
+			return value * 8.0e+9;
 		}
 		static toKibibits(value: number): number {
 			return value * 7812500000.0;
 		}
+		static toMegabits(value: number): number {
+			return value * 8.0e+6;
+		}
 		static toMebibits(value: number): number {
 			return value / 0.000000131072;
+		}
+		static toGigabits(value: number): number {
+			return value * 8000.0;
+		}
+		static toGibibits(value: number): number {
+			return value / 0.000134217728;
+		}
+		static toTerabits(value: number): number {
+			return value * 8.0;
+		}
+		static toTebibits(value: number): number {
+			return value / 0.137438953472;
+		}
+		static toPetabits(value: number): number {
+			return value / 125.0;
+		}
+		static toPebibits(value: number): number {
+			return value / 140.737488355328;
+		}
+		static toBytes(value: number): number {
+			return value * 1.0e+12;
+		}
+		static toKilobytes(value: number): number {
+			return value * 1.0e+9;
+		}
+		static toKibibytes(value: number): number {
+			return value * 976562500.0;
+		}
+		static toMegabytes(value: number): number {
+			return value * 1.0e+6;
+		}
+		static toMebibytes(value: number): number {
+			return value / 0.000001048576;
+		}
+		static toGigabytes(value: number): number {
+			return value * 1000.0;
+		}
+		static toGibibytes(value: number): number {
+			return value / 0.001073741824;
+		}
+		static toTebibytes(value: number): number {
+			return value / 1.099511627776;
+		}
+		static toPetabytes(value: number): number {
+			return value / 1000.0;
+		}
+		static toPebibytes(value: number): number {
+			return value / 1125.899906842624;
 		}
 	}
 }

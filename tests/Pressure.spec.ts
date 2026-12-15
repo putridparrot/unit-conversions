@@ -75,6 +75,91 @@ it('Convert known Atmospheres to Psi', () => {
     expect(Pressure.Atmospheres.toPsi(1.2)).toBeCloseTo(17.6351, 1);
 });
 
+it('From Atmospheres to Kilopascals and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = Pressure.Atmospheres.toKilopascals(value)
+            const convertBack = Pressure.Kilopascals.toAtmospheres(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Atmospheres to Kilopascals', () => {
+    expect(Pressure.Atmospheres.toKilopascals(25.0)).toBeCloseTo(2533.125, 1);
+    expect(Pressure.Atmospheres.toKilopascals(1.1)).toBeCloseTo(111.4575, 1);
+    expect(Pressure.Atmospheres.toKilopascals(12.0)).toBeCloseTo(1215.9, 1);
+});
+
+it('From Atmospheres to Hectopascals and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = Pressure.Atmospheres.toHectopascals(value)
+            const convertBack = Pressure.Hectopascals.toAtmospheres(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Atmospheres to Hectopascals', () => {
+    expect(Pressure.Atmospheres.toHectopascals(4.5)).toBeCloseTo(4559.625, 1);
+    expect(Pressure.Atmospheres.toHectopascals(812.5)).toBeCloseTo(823265.625, 1);
+    expect(Pressure.Atmospheres.toHectopascals(2.5)).toBeCloseTo(2533.125, 1);
+});
+
+it('From Atmospheres to Megapascals and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = Pressure.Atmospheres.toMegapascals(value)
+            const convertBack = Pressure.Megapascals.toAtmospheres(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Atmospheres to Megapascals', () => {
+    expect(Pressure.Atmospheres.toMegapascals(17.0)).toBeCloseTo(1.722525, 1);
+    expect(Pressure.Atmospheres.toMegapascals(36.6)).toBeCloseTo(3.708495, 1);
+    expect(Pressure.Atmospheres.toMegapascals(25.0)).toBeCloseTo(2.533125, 1);
+});
+
+it('From Atmospheres to Millimetres Of Mercury and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = Pressure.Atmospheres.toMillimetresOfMercury(value)
+            const convertBack = Pressure.MillimetresOfMercury.toAtmospheres(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Atmospheres to Millimetres Of Mercury', () => {
+    expect(Pressure.Atmospheres.toMillimetresOfMercury(7.89)).toBeCloseTo(5996.399145715, 1);
+    expect(Pressure.Atmospheres.toMillimetresOfMercury(17.0)).toBeCloseTo(12919.99815934, 1);
+    expect(Pressure.Atmospheres.toMillimetresOfMercury(812.5)).toBeCloseTo(617499.9120271, 1);
+});
+
+it('From Atmospheres to Inches Of Mercury and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = Pressure.Atmospheres.toInchesOfMercury(value)
+            const convertBack = Pressure.InchesOfMercury.toAtmospheres(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Atmospheres to Inches Of Mercury', () => {
+    expect(Pressure.Atmospheres.toInchesOfMercury(6.7)).toBeCloseTo(200.4724123843, 1);
+    expect(Pressure.Atmospheres.toInchesOfMercury(71.3)).toBeCloseTo(2133.385522836, 1);
+    expect(Pressure.Atmospheres.toInchesOfMercury(1.1)).toBeCloseTo(32.91338113772, 1);
+});
+
 it('From Bars to Atmospheres and back', () => {
     fc.assert(
         fc.property(fc.float(), value => {
@@ -141,6 +226,856 @@ it('Convert known Bars to Psi', () => {
     expect(Pressure.Bars.toPsi(8.1)).toBeCloseTo(117.481, 1);
     expect(Pressure.Bars.toPsi(1001.0)).toBeCloseTo(14518.29290, 1);
     expect(Pressure.Bars.toPsi(6.0)).toBeCloseTo(87.0226, 1);
+});
+
+it('From Bars to Kilopascals and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = Pressure.Bars.toKilopascals(value)
+            const convertBack = Pressure.Kilopascals.toBars(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Bars to Kilopascals', () => {
+    expect(Pressure.Bars.toKilopascals(36.6)).toBeCloseTo(3660.0, 1);
+    expect(Pressure.Bars.toKilopascals(5.08)).toBeCloseTo(508.0, 1);
+    expect(Pressure.Bars.toKilopascals(6.7)).toBeCloseTo(670.0, 1);
+});
+
+it('From Bars to Hectopascals and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = Pressure.Bars.toHectopascals(value)
+            const convertBack = Pressure.Hectopascals.toBars(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Bars to Hectopascals', () => {
+    expect(Pressure.Bars.toHectopascals(55.55)).toBeCloseTo(55550.0, 1);
+    expect(Pressure.Bars.toHectopascals(6.7)).toBeCloseTo(6700.0, 1);
+    expect(Pressure.Bars.toHectopascals(98.76)).toBeCloseTo(98760.0, 1);
+});
+
+it('From Bars to Megapascals and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = Pressure.Bars.toMegapascals(value)
+            const convertBack = Pressure.Megapascals.toBars(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Bars to Megapascals', () => {
+    expect(Pressure.Bars.toMegapascals(19.99)).toBeCloseTo(1.999, 1);
+    expect(Pressure.Bars.toMegapascals(70.0)).toBeCloseTo(7.0, 1);
+    expect(Pressure.Bars.toMegapascals(45.0)).toBeCloseTo(4.5, 1);
+});
+
+it('From Bars to Millimetres Of Mercury and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = Pressure.Bars.toMillimetresOfMercury(value)
+            const convertBack = Pressure.MillimetresOfMercury.toBars(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Bars to Millimetres Of Mercury', () => {
+    expect(Pressure.Bars.toMillimetresOfMercury(4.5)).toBeCloseTo(3375.277091305, 1);
+    expect(Pressure.Bars.toMillimetresOfMercury(90.9)).toBeCloseTo(68180.59724437, 1);
+    expect(Pressure.Bars.toMillimetresOfMercury(17.0)).toBeCloseTo(12751.04678938, 1);
+});
+
+it('From Bars to Inches Of Mercury and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = Pressure.Bars.toInchesOfMercury(value)
+            const convertBack = Pressure.InchesOfMercury.toBars(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Bars to Inches Of Mercury', () => {
+    expect(Pressure.Bars.toInchesOfMercury(1.1)).toBeCloseTo(32.48298163111, 1);
+    expect(Pressure.Bars.toInchesOfMercury(42.195)).toBeCloseTo(1246.017645386, 1);
+    expect(Pressure.Bars.toInchesOfMercury(333.0)).toBeCloseTo(9833.484439236, 1);
+});
+
+it('From Hectopascals to Pascals and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = Pressure.Hectopascals.toPascals(value)
+            const convertBack = Pressure.Pascals.toHectopascals(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Hectopascals to Pascals', () => {
+    expect(Pressure.Hectopascals.toPascals(98.76)).toBeCloseTo(9876.0, 1);
+    expect(Pressure.Hectopascals.toPascals(19.99)).toBeCloseTo(1999.0, 1);
+    expect(Pressure.Hectopascals.toPascals(36.6)).toBeCloseTo(3660.0, 1);
+});
+
+it('From Hectopascals to Bars and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = Pressure.Hectopascals.toBars(value)
+            const convertBack = Pressure.Bars.toHectopascals(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Hectopascals to Bars', () => {
+    expect(Pressure.Hectopascals.toBars(6400.0)).toBeCloseTo(6.4, 1);
+    expect(Pressure.Hectopascals.toBars(8125.0)).toBeCloseTo(8.125, 1);
+    expect(Pressure.Hectopascals.toBars(4500.0)).toBeCloseTo(4.5, 1);
+});
+
+it('From Hectopascals to Atmospheres and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = Pressure.Hectopascals.toAtmospheres(value)
+            const convertBack = Pressure.Atmospheres.toHectopascals(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Hectopascals to Atmospheres', () => {
+    expect(Pressure.Hectopascals.toAtmospheres(3660.0)).toBeCloseTo(3.612139156181, 1);
+    expect(Pressure.Hectopascals.toAtmospheres(6700.0)).toBeCloseTo(6.612385886997, 1);
+    expect(Pressure.Hectopascals.toAtmospheres(1200.0)).toBeCloseTo(1.184307920059, 1);
+});
+
+it('From Hectopascals to Torrs and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = Pressure.Hectopascals.toTorrs(value)
+            const convertBack = Pressure.Torrs.toHectopascals(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Hectopascals to Torrs', () => {
+    expect(Pressure.Hectopascals.toTorrs(333.0)).toBeCloseTo(249.7705403405, 1);
+    expect(Pressure.Hectopascals.toTorrs(98.76)).toBeCloseTo(74.07609178386, 1);
+    expect(Pressure.Hectopascals.toTorrs(36.6)).toBeCloseTo(27.45225758697, 1);
+});
+
+it('From Hectopascals to Psi and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = Pressure.Hectopascals.toPsi(value)
+            const convertBack = Pressure.Psi.toHectopascals(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Hectopascals to Psi', () => {
+    expect(Pressure.Hectopascals.toPsi(150.0)).toBeCloseTo(2.175566065953, 1);
+    expect(Pressure.Hectopascals.toPsi(250.0)).toBeCloseTo(3.625943443255, 1);
+    expect(Pressure.Hectopascals.toPsi(123.4)).toBeCloseTo(1.789765683591, 1);
+});
+
+it('From Hectopascals to Kilopascals and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = Pressure.Hectopascals.toKilopascals(value)
+            const convertBack = Pressure.Kilopascals.toHectopascals(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Hectopascals to Kilopascals', () => {
+    expect(Pressure.Hectopascals.toKilopascals(25.0)).toBeCloseTo(2.5, 1);
+    expect(Pressure.Hectopascals.toKilopascals(70.0)).toBeCloseTo(7.0, 1);
+    expect(Pressure.Hectopascals.toKilopascals(333.0)).toBeCloseTo(33.3, 1);
+});
+
+it('From Hectopascals to Megapascals and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = Pressure.Hectopascals.toMegapascals(value)
+            const convertBack = Pressure.Megapascals.toHectopascals(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Hectopascals to Megapascals', () => {
+    expect(Pressure.Hectopascals.toMegapascals(71300.0)).toBeCloseTo(7.13, 1);
+    expect(Pressure.Hectopascals.toMegapascals(78900.0)).toBeCloseTo(7.89, 1);
+    expect(Pressure.Hectopascals.toMegapascals(33300.0)).toBeCloseTo(3.33, 1);
+});
+
+it('From Hectopascals to Millimetres Of Mercury and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = Pressure.Hectopascals.toMillimetresOfMercury(value)
+            const convertBack = Pressure.MillimetresOfMercury.toHectopascals(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Hectopascals to Millimetres Of Mercury', () => {
+    expect(Pressure.Hectopascals.toMillimetresOfMercury(12.0)).toBeCloseTo(9.000738910148, 1);
+    expect(Pressure.Hectopascals.toMillimetresOfMercury(333.0)).toBeCloseTo(249.7705047566, 1);
+    expect(Pressure.Hectopascals.toMillimetresOfMercury(98.76)).toBeCloseTo(74.07608123052, 1);
+});
+
+it('From Hectopascals to Inches Of Mercury and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = Pressure.Hectopascals.toInchesOfMercury(value)
+            const convertBack = Pressure.InchesOfMercury.toHectopascals(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Hectopascals to Inches Of Mercury', () => {
+    expect(Pressure.Hectopascals.toInchesOfMercury(199.9)).toBeCloseTo(5.903043661872, 1);
+    expect(Pressure.Hectopascals.toInchesOfMercury(42.195)).toBeCloseTo(1.246017645386, 1);
+    expect(Pressure.Hectopascals.toInchesOfMercury(50.8)).toBeCloseTo(1.500123151691, 1);
+});
+
+it('From Inches Of Mercury to Pascals and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = Pressure.InchesOfMercury.toPascals(value)
+            const convertBack = Pressure.Pascals.toInchesOfMercury(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Inches Of Mercury to Pascals', () => {
+    expect(Pressure.InchesOfMercury.toPascals(25.0)).toBeCloseTo(84659.71600853, 1);
+    expect(Pressure.InchesOfMercury.toPascals(3.3)).toBeCloseTo(11175.08251313, 1);
+    expect(Pressure.InchesOfMercury.toPascals(17.0)).toBeCloseTo(57568.6068858, 1);
+});
+
+it('From Inches Of Mercury to Bars and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = Pressure.InchesOfMercury.toBars(value)
+            const convertBack = Pressure.Bars.toInchesOfMercury(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Inches Of Mercury to Bars', () => {
+    expect(Pressure.InchesOfMercury.toBars(170.0)).toBeCloseTo(5.75686068858, 1);
+    expect(Pressure.InchesOfMercury.toBars(42.195)).toBeCloseTo(1.428886686792, 1);
+    expect(Pressure.InchesOfMercury.toBars(199.9)).toBeCloseTo(6.769390892042, 1);
+});
+
+it('From Inches Of Mercury to Atmospheres and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = Pressure.InchesOfMercury.toAtmospheres(value)
+            const convertBack = Pressure.Atmospheres.toInchesOfMercury(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Inches Of Mercury to Atmospheres', () => {
+    expect(Pressure.InchesOfMercury.toAtmospheres(78.9)).toBeCloseTo(2.636921428304, 1);
+    expect(Pressure.InchesOfMercury.toAtmospheres(45.0)).toBeCloseTo(1.503947582683, 1);
+    expect(Pressure.InchesOfMercury.toAtmospheres(55.55)).toBeCloseTo(1.856539738179, 1);
+});
+
+it('From Inches Of Mercury to Torrs and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = Pressure.InchesOfMercury.toTorrs(value)
+            const convertBack = Pressure.Torrs.toInchesOfMercury(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Inches Of Mercury to Torrs', () => {
+    expect(Pressure.InchesOfMercury.toTorrs(4.5)).toBeCloseTo(114.3000162839, 1);
+    expect(Pressure.InchesOfMercury.toTorrs(90.9)).toBeCloseTo(2308.860328935, 1);
+    expect(Pressure.InchesOfMercury.toTorrs(812.5)).toBeCloseTo(20637.50294015, 1);
+});
+
+it('From Inches Of Mercury to Psi and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = Pressure.InchesOfMercury.toPsi(value)
+            const convertBack = Pressure.Psi.toInchesOfMercury(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Inches Of Mercury to Psi', () => {
+    expect(Pressure.InchesOfMercury.toPsi(36.6)).toBeCloseTo(17.97624179741, 1);
+    expect(Pressure.InchesOfMercury.toPsi(42.195)).toBeCloseTo(20.72424925251, 1);
+    expect(Pressure.InchesOfMercury.toPsi(55.55)).toBeCloseTo(27.28361289198, 1);
+});
+
+it('From Inches Of Mercury to Kilopascals and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = Pressure.InchesOfMercury.toKilopascals(value)
+            const convertBack = Pressure.Kilopascals.toInchesOfMercury(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Inches Of Mercury to Kilopascals', () => {
+    expect(Pressure.InchesOfMercury.toKilopascals(2.5)).toBeCloseTo(8.465971600853, 1);
+    expect(Pressure.InchesOfMercury.toKilopascals(150.0)).toBeCloseTo(507.9582960512, 1);
+    expect(Pressure.InchesOfMercury.toKilopascals(98.76)).toBeCloseTo(334.4397421201, 1);
+});
+
+it('From Inches Of Mercury to Hectopascals and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = Pressure.InchesOfMercury.toHectopascals(value)
+            const convertBack = Pressure.Hectopascals.toInchesOfMercury(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Inches Of Mercury to Hectopascals', () => {
+    expect(Pressure.InchesOfMercury.toHectopascals(42.195)).toBeCloseTo(1428.886686792, 1);
+    expect(Pressure.InchesOfMercury.toHectopascals(71.3)).toBeCloseTo(2414.495100563, 1);
+    expect(Pressure.InchesOfMercury.toHectopascals(25.0)).toBeCloseTo(846.5971600853, 1);
+});
+
+it('From Inches Of Mercury to Megapascals and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = Pressure.InchesOfMercury.toMegapascals(value)
+            const convertBack = Pressure.Megapascals.toInchesOfMercury(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Inches Of Mercury to Megapascals', () => {
+    expect(Pressure.InchesOfMercury.toMegapascals(366.0)).toBeCloseTo(1.239418242365, 1);
+    expect(Pressure.InchesOfMercury.toMegapascals(555.5)).toBeCloseTo(1.881138889709, 1);
+    expect(Pressure.InchesOfMercury.toMegapascals(987.6)).toBeCloseTo(3.344397421201, 1);
+});
+
+it('From Inches Of Mercury to Millimetres Of Mercury and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = Pressure.InchesOfMercury.toMillimetresOfMercury(value)
+            const convertBack = Pressure.MillimetresOfMercury.toInchesOfMercury(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Inches Of Mercury to Millimetres Of Mercury', () => {
+    expect(Pressure.InchesOfMercury.toMillimetresOfMercury(64.0)).toBeCloseTo(1625.6, 1);
+    expect(Pressure.InchesOfMercury.toMillimetresOfMercury(0.7)).toBeCloseTo(17.78, 1);
+    expect(Pressure.InchesOfMercury.toMillimetresOfMercury(25.0)).toBeCloseTo(635.0, 1);
+});
+
+it('From Kilopascals to Pascals and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = Pressure.Kilopascals.toPascals(value)
+            const convertBack = Pressure.Pascals.toKilopascals(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Kilopascals to Pascals', () => {
+    expect(Pressure.Kilopascals.toPascals(98.76)).toBeCloseTo(98760.0, 1);
+    expect(Pressure.Kilopascals.toPascals(8.1)).toBeCloseTo(8100.0, 1);
+    expect(Pressure.Kilopascals.toPascals(90.9)).toBeCloseTo(90900.0, 1);
+});
+
+it('From Kilopascals to Bars and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = Pressure.Kilopascals.toBars(value)
+            const convertBack = Pressure.Bars.toKilopascals(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Kilopascals to Bars', () => {
+    expect(Pressure.Kilopascals.toBars(333.0)).toBeCloseTo(3.33, 1);
+    expect(Pressure.Kilopascals.toBars(640.0)).toBeCloseTo(6.4, 1);
+    expect(Pressure.Kilopascals.toBars(150.0)).toBeCloseTo(1.5, 1);
+});
+
+it('From Kilopascals to Atmospheres and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = Pressure.Kilopascals.toAtmospheres(value)
+            const convertBack = Pressure.Atmospheres.toKilopascals(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Kilopascals to Atmospheres', () => {
+    expect(Pressure.Kilopascals.toAtmospheres(700.0)).toBeCloseTo(6.908462867012, 1);
+    expect(Pressure.Kilopascals.toAtmospheres(120.0)).toBeCloseTo(1.184307920059, 1);
+    expect(Pressure.Kilopascals.toAtmospheres(150.0)).toBeCloseTo(1.480384900074, 1);
+});
+
+it('From Kilopascals to Torrs and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = Pressure.Kilopascals.toTorrs(value)
+            const convertBack = Pressure.Torrs.toKilopascals(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Kilopascals to Torrs', () => {
+    expect(Pressure.Kilopascals.toTorrs(3.3)).toBeCloseTo(24.75203552924, 1);
+    expect(Pressure.Kilopascals.toTorrs(98.76)).toBeCloseTo(740.7609178386, 1);
+    expect(Pressure.Kilopascals.toTorrs(55.55)).toBeCloseTo(416.6592647422, 1);
+});
+
+it('From Kilopascals to Psi and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = Pressure.Kilopascals.toPsi(value)
+            const convertBack = Pressure.Psi.toKilopascals(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Kilopascals to Psi', () => {
+    expect(Pressure.Kilopascals.toPsi(71.3)).toBeCloseTo(10.34119070016, 1);
+    expect(Pressure.Kilopascals.toPsi(25.0)).toBeCloseTo(3.625943443255, 1);
+    expect(Pressure.Kilopascals.toPsi(150.0)).toBeCloseTo(21.75566065953, 1);
+});
+
+it('From Kilopascals to Hectopascals and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = Pressure.Kilopascals.toHectopascals(value)
+            const convertBack = Pressure.Hectopascals.toKilopascals(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Kilopascals to Hectopascals', () => {
+    expect(Pressure.Kilopascals.toHectopascals(36.6)).toBeCloseTo(366.0, 1);
+    expect(Pressure.Kilopascals.toHectopascals(7.89)).toBeCloseTo(78.9, 1);
+    expect(Pressure.Kilopascals.toHectopascals(123.4)).toBeCloseTo(1234.0, 1);
+});
+
+it('From Kilopascals to Megapascals and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = Pressure.Kilopascals.toMegapascals(value)
+            const convertBack = Pressure.Megapascals.toKilopascals(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Kilopascals to Megapascals', () => {
+    expect(Pressure.Kilopascals.toMegapascals(3300.0)).toBeCloseTo(3.3, 1);
+    expect(Pressure.Kilopascals.toMegapascals(6400.0)).toBeCloseTo(6.4, 1);
+    expect(Pressure.Kilopascals.toMegapascals(7000.0)).toBeCloseTo(7.0, 1);
+});
+
+it('From Kilopascals to Millimetres Of Mercury and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = Pressure.Kilopascals.toMillimetresOfMercury(value)
+            const convertBack = Pressure.MillimetresOfMercury.toKilopascals(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Kilopascals to Millimetres Of Mercury', () => {
+    expect(Pressure.Kilopascals.toMillimetresOfMercury(55.55)).toBeCloseTo(416.6592053823, 1);
+    expect(Pressure.Kilopascals.toMillimetresOfMercury(19.99)).toBeCloseTo(149.9373090115, 1);
+    expect(Pressure.Kilopascals.toMillimetresOfMercury(812.5)).toBeCloseTo(6094.250303746, 1);
+});
+
+it('From Kilopascals to Inches Of Mercury and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = Pressure.Kilopascals.toInchesOfMercury(value)
+            const convertBack = Pressure.InchesOfMercury.toKilopascals(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Kilopascals to Inches Of Mercury', () => {
+    expect(Pressure.Kilopascals.toInchesOfMercury(12.0)).toBeCloseTo(3.543597996121, 1);
+    expect(Pressure.Kilopascals.toInchesOfMercury(333.0)).toBeCloseTo(98.33484439236, 1);
+    expect(Pressure.Kilopascals.toInchesOfMercury(25.0)).toBeCloseTo(7.382495825253, 1);
+});
+
+it('From Megapascals to Pascals and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = Pressure.Megapascals.toPascals(value)
+            const convertBack = Pressure.Pascals.toMegapascals(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Megapascals to Pascals', () => {
+    expect(Pressure.Megapascals.toPascals(0.67)).toBeCloseTo(670000.0, 1);
+    expect(Pressure.Megapascals.toPascals(0.8125)).toBeCloseTo(812500.0, 1);
+    expect(Pressure.Megapascals.toPascals(0.9876)).toBeCloseTo(987600.0, 1);
+});
+
+it('From Megapascals to Bars and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = Pressure.Megapascals.toBars(value)
+            const convertBack = Pressure.Bars.toMegapascals(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Megapascals to Bars', () => {
+    expect(Pressure.Megapascals.toBars(123.4)).toBeCloseTo(1234.0, 1);
+    expect(Pressure.Megapascals.toBars(333.0)).toBeCloseTo(3330.0, 1);
+    expect(Pressure.Megapascals.toBars(64.0)).toBeCloseTo(640.0, 1);
+});
+
+it('From Megapascals to Atmospheres and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = Pressure.Megapascals.toAtmospheres(value)
+            const convertBack = Pressure.Atmospheres.toMegapascals(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Megapascals to Atmospheres', () => {
+    expect(Pressure.Megapascals.toAtmospheres(64.0)).toBeCloseTo(631.6308906982, 1);
+    expect(Pressure.Megapascals.toAtmospheres(6.7)).toBeCloseTo(66.12385886997, 1);
+    expect(Pressure.Megapascals.toAtmospheres(12.0)).toBeCloseTo(118.4307920059, 1);
+});
+
+it('From Megapascals to Torrs and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = Pressure.Megapascals.toTorrs(value)
+            const convertBack = Pressure.Torrs.toMegapascals(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Megapascals to Torrs', () => {
+    expect(Pressure.Megapascals.toTorrs(123.4)).toBeCloseTo(925576.1164569, 1);
+    expect(Pressure.Megapascals.toTorrs(4.5)).toBeCloseTo(33752.77572169, 1);
+    expect(Pressure.Megapascals.toTorrs(3.3)).toBeCloseTo(24752.03552924, 1);
+});
+
+it('From Megapascals to Psi and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = Pressure.Megapascals.toPsi(value)
+            const convertBack = Pressure.Psi.toMegapascals(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Megapascals to Psi', () => {
+    expect(Pressure.Megapascals.toPsi(1.1)).toBeCloseTo(159.5415115032, 1);
+    expect(Pressure.Megapascals.toPsi(17.0)).toBeCloseTo(2465.641541414, 1);
+    expect(Pressure.Megapascals.toPsi(98.76)).toBeCloseTo(14323.92697824, 1);
+});
+
+it('From Megapascals to Kilopascals and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = Pressure.Megapascals.toKilopascals(value)
+            const convertBack = Pressure.Kilopascals.toMegapascals(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Megapascals to Kilopascals', () => {
+    expect(Pressure.Megapascals.toKilopascals(64.0)).toBeCloseTo(64000.0, 1);
+    expect(Pressure.Megapascals.toKilopascals(333.0)).toBeCloseTo(333000.0, 1);
+    expect(Pressure.Megapascals.toKilopascals(8.1)).toBeCloseTo(8100.0, 1);
+});
+
+it('From Megapascals to Hectopascals and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = Pressure.Megapascals.toHectopascals(value)
+            const convertBack = Pressure.Hectopascals.toMegapascals(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Megapascals to Hectopascals', () => {
+    expect(Pressure.Megapascals.toHectopascals(12.34)).toBeCloseTo(123400.0, 1);
+    expect(Pressure.Megapascals.toHectopascals(90.9)).toBeCloseTo(909000.0, 1);
+    expect(Pressure.Megapascals.toHectopascals(3.3)).toBeCloseTo(33000.0, 1);
+});
+
+it('From Megapascals to Millimetres Of Mercury and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = Pressure.Megapascals.toMillimetresOfMercury(value)
+            const convertBack = Pressure.MillimetresOfMercury.toMegapascals(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Megapascals to Millimetres Of Mercury', () => {
+    expect(Pressure.Megapascals.toMillimetresOfMercury(123.4)).toBeCloseTo(925575.9845935, 1);
+    expect(Pressure.Megapascals.toMillimetresOfMercury(17.0)).toBeCloseTo(127510.4678938, 1);
+    expect(Pressure.Megapascals.toMillimetresOfMercury(8.1)).toBeCloseTo(60754.9876435, 1);
+});
+
+it('From Megapascals to Inches Of Mercury and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = Pressure.Megapascals.toInchesOfMercury(value)
+            const convertBack = Pressure.InchesOfMercury.toMegapascals(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Megapascals to Inches Of Mercury', () => {
+    expect(Pressure.Megapascals.toInchesOfMercury(5.08)).toBeCloseTo(1500.123151691, 1);
+    expect(Pressure.Megapascals.toInchesOfMercury(8.1)).toBeCloseTo(2391.928647382, 1);
+    expect(Pressure.Megapascals.toInchesOfMercury(123.4)).toBeCloseTo(36439.99939345, 1);
+});
+
+it('From Millimetres Of Mercury to Pascals and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = Pressure.MillimetresOfMercury.toPascals(value)
+            const convertBack = Pressure.Pascals.toMillimetresOfMercury(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Millimetres Of Mercury to Pascals', () => {
+    expect(Pressure.MillimetresOfMercury.toPascals(42.195)).toBeCloseTo(5625.538136976, 1);
+    expect(Pressure.MillimetresOfMercury.toPascals(123.4)).toBeCloseTo(16451.98260701, 1);
+    expect(Pressure.MillimetresOfMercury.toPascals(19.99)).toBeCloseTo(2665.114524426, 1);
+});
+
+it('From Millimetres Of Mercury to Bars and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = Pressure.MillimetresOfMercury.toBars(value)
+            const convertBack = Pressure.Bars.toMillimetresOfMercury(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Millimetres Of Mercury to Bars', () => {
+    expect(Pressure.MillimetresOfMercury.toBars(5555.0)).toBeCloseTo(7.406058620903, 1);
+    expect(Pressure.MillimetresOfMercury.toBars(1999.0)).toBeCloseTo(2.665114524426, 1);
+    expect(Pressure.MillimetresOfMercury.toBars(3330.0)).toBeCloseTo(4.43963550092, 1);
+});
+
+it('From Millimetres Of Mercury to Atmospheres and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = Pressure.MillimetresOfMercury.toAtmospheres(value)
+            const convertBack = Pressure.Atmospheres.toMillimetresOfMercury(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Millimetres Of Mercury to Atmospheres', () => {
+    expect(Pressure.MillimetresOfMercury.toAtmospheres(5555.0)).toBeCloseTo(7.309211567632, 1);
+    expect(Pressure.MillimetresOfMercury.toAtmospheres(2500.0)).toBeCloseTo(3.28947415285, 1);
+    expect(Pressure.MillimetresOfMercury.toAtmospheres(6700.0)).toBeCloseTo(8.815790729637, 1);
+});
+
+it('From Millimetres Of Mercury to Torrs and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = Pressure.MillimetresOfMercury.toTorrs(value)
+            const convertBack = Pressure.Torrs.toMillimetresOfMercury(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Millimetres Of Mercury to Torrs', () => {
+    expect(Pressure.MillimetresOfMercury.toTorrs(90.9)).toBeCloseTo(90.90001295019, 1);
+    expect(Pressure.MillimetresOfMercury.toTorrs(333.0)).toBeCloseTo(333.0000474413, 1);
+    expect(Pressure.MillimetresOfMercury.toTorrs(25.0)).toBeCloseTo(25.00000356166, 1);
+});
+
+it('From Millimetres Of Mercury to Psi and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = Pressure.MillimetresOfMercury.toPsi(value)
+            const convertBack = Pressure.Psi.toMillimetresOfMercury(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Millimetres Of Mercury to Psi', () => {
+    expect(Pressure.MillimetresOfMercury.toPsi(123.4)).toBeCloseTo(2.386158338498, 1);
+    expect(Pressure.MillimetresOfMercury.toPsi(250.0)).toBeCloseTo(4.834194364866, 1);
+    expect(Pressure.MillimetresOfMercury.toPsi(70.0)).toBeCloseTo(1.353574422162, 1);
+});
+
+it('From Millimetres Of Mercury to Kilopascals and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = Pressure.MillimetresOfMercury.toKilopascals(value)
+            const convertBack = Pressure.Kilopascals.toMillimetresOfMercury(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Millimetres Of Mercury to Kilopascals', () => {
+    expect(Pressure.MillimetresOfMercury.toKilopascals(150.0)).toBeCloseTo(19.99835811225, 1);
+    expect(Pressure.MillimetresOfMercury.toKilopascals(8.1)).toBeCloseTo(1.079911338062, 1);
+    expect(Pressure.MillimetresOfMercury.toKilopascals(812.5)).toBeCloseTo(108.3244397747, 1);
+});
+
+it('From Millimetres Of Mercury to Hectopascals and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = Pressure.MillimetresOfMercury.toHectopascals(value)
+            const convertBack = Pressure.Hectopascals.toMillimetresOfMercury(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Millimetres Of Mercury to Hectopascals', () => {
+    expect(Pressure.MillimetresOfMercury.toHectopascals(19.99)).toBeCloseTo(26.65114524426, 1);
+    expect(Pressure.MillimetresOfMercury.toHectopascals(55.55)).toBeCloseTo(74.06058620903, 1);
+    expect(Pressure.MillimetresOfMercury.toHectopascals(3.3)).toBeCloseTo(4.399638784695, 1);
+});
+
+it('From Millimetres Of Mercury to Megapascals and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = Pressure.MillimetresOfMercury.toMegapascals(value)
+            const convertBack = Pressure.Megapascals.toMillimetresOfMercury(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Millimetres Of Mercury to Megapascals', () => {
+    expect(Pressure.MillimetresOfMercury.toMegapascals(33000.0)).toBeCloseTo(4.399638784695, 1);
+    expect(Pressure.MillimetresOfMercury.toMegapascals(25000.0)).toBeCloseTo(3.333059685375, 1);
+    expect(Pressure.MillimetresOfMercury.toMegapascals(19990.0)).toBeCloseTo(2.665114524426, 1);
+});
+
+it('From Millimetres Of Mercury to Inches Of Mercury and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = Pressure.MillimetresOfMercury.toInchesOfMercury(value)
+            const convertBack = Pressure.InchesOfMercury.toMillimetresOfMercury(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Millimetres Of Mercury to Inches Of Mercury', () => {
+    expect(Pressure.MillimetresOfMercury.toInchesOfMercury(250.0)).toBeCloseTo(9.842519685039, 1);
+    expect(Pressure.MillimetresOfMercury.toInchesOfMercury(81.0)).toBeCloseTo(3.188976377953, 1);
+    expect(Pressure.MillimetresOfMercury.toInchesOfMercury(78.9)).toBeCloseTo(3.106299212598, 1);
 });
 
 it('From Pascals to Atmospheres and back', () => {
@@ -211,6 +1146,91 @@ it('Convert known Pascals to Psi', () => {
     expect(Pressure.Pascals.toPsi(1000.0)).toBeCloseTo(0.145038, 1);
 });
 
+it('From Pascals to Kilopascals and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = Pressure.Pascals.toKilopascals(value)
+            const convertBack = Pressure.Kilopascals.toPascals(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Pascals to Kilopascals', () => {
+    expect(Pressure.Pascals.toKilopascals(7130.0)).toBeCloseTo(7.13, 1);
+    expect(Pressure.Pascals.toKilopascals(1100.0)).toBeCloseTo(1.1, 1);
+    expect(Pressure.Pascals.toKilopascals(1999.0)).toBeCloseTo(1.999, 1);
+});
+
+it('From Pascals to Hectopascals and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = Pressure.Pascals.toHectopascals(value)
+            const convertBack = Pressure.Hectopascals.toPascals(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Pascals to Hectopascals', () => {
+    expect(Pressure.Pascals.toHectopascals(250.0)).toBeCloseTo(2.5, 1);
+    expect(Pressure.Pascals.toHectopascals(508.0)).toBeCloseTo(5.08, 1);
+    expect(Pressure.Pascals.toHectopascals(812.5)).toBeCloseTo(8.125, 1);
+});
+
+it('From Pascals to Megapascals and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = Pressure.Pascals.toMegapascals(value)
+            const convertBack = Pressure.Megapascals.toPascals(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Pascals to Megapascals', () => {
+    expect(Pressure.Pascals.toMegapascals(2.5e+6)).toBeCloseTo(2.5, 1);
+    expect(Pressure.Pascals.toMegapascals(5.08e+6)).toBeCloseTo(5.08, 1);
+    expect(Pressure.Pascals.toMegapascals(3.66e+6)).toBeCloseTo(3.66, 1);
+});
+
+it('From Pascals to Millimetres Of Mercury and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = Pressure.Pascals.toMillimetresOfMercury(value)
+            const convertBack = Pressure.MillimetresOfMercury.toPascals(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Pascals to Millimetres Of Mercury', () => {
+    expect(Pressure.Pascals.toMillimetresOfMercury(909.0)).toBeCloseTo(6.818059724437, 1);
+    expect(Pressure.Pascals.toMillimetresOfMercury(366.0)).toBeCloseTo(2.745225367595, 1);
+    expect(Pressure.Pascals.toMillimetresOfMercury(333.0)).toBeCloseTo(2.497705047566, 1);
+});
+
+it('From Pascals to Inches Of Mercury and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = Pressure.Pascals.toInchesOfMercury(value)
+            const convertBack = Pressure.InchesOfMercury.toPascals(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Pascals to Inches Of Mercury', () => {
+    expect(Pressure.Pascals.toInchesOfMercury(3660.0)).toBeCloseTo(1.080797388817, 1);
+    expect(Pressure.Pascals.toInchesOfMercury(5555.0)).toBeCloseTo(1.640390572371, 1);
+    expect(Pressure.Pascals.toInchesOfMercury(15000.0)).toBeCloseTo(4.429497495152, 1);
+});
+
 it('From Psi to Bars and back', () => {
     fc.assert(
         fc.property(fc.float(), value => {
@@ -279,6 +1299,91 @@ it('Convert known Psi to Torrs', () => {
     expect(Pressure.Psi.toTorrs(0.5)).toBeCloseTo(25.8575, 1);
 });
 
+it('From Psi to Kilopascals and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = Pressure.Psi.toKilopascals(value)
+            const convertBack = Pressure.Kilopascals.toPsi(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Psi to Kilopascals', () => {
+    expect(Pressure.Psi.toKilopascals(3.3)).toBeCloseTo(22.75269906746, 1);
+    expect(Pressure.Psi.toKilopascals(17.0)).toBeCloseTo(117.2108739839, 1);
+    expect(Pressure.Psi.toKilopascals(25.0)).toBeCloseTo(172.3689323292, 1);
+});
+
+it('From Psi to Hectopascals and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = Pressure.Psi.toHectopascals(value)
+            const convertBack = Pressure.Hectopascals.toPsi(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Psi to Hectopascals', () => {
+    expect(Pressure.Psi.toHectopascals(2.5)).toBeCloseTo(172.3689323292, 1);
+    expect(Pressure.Psi.toHectopascals(19.99)).toBeCloseTo(1378.261982904, 1);
+    expect(Pressure.Psi.toHectopascals(17.0)).toBeCloseTo(1172.108739839, 1);
+});
+
+it('From Psi to Megapascals and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = Pressure.Psi.toMegapascals(value)
+            const convertBack = Pressure.Megapascals.toPsi(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Psi to Megapascals', () => {
+    expect(Pressure.Psi.toMegapascals(1234.0)).toBeCloseTo(8.50813049977, 1);
+    expect(Pressure.Psi.toMegapascals(670.0)).toBeCloseTo(4.619487386423, 1);
+    expect(Pressure.Psi.toMegapascals(555.5)).toBeCloseTo(3.830037676355, 1);
+});
+
+it('From Psi to Millimetres Of Mercury and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = Pressure.Psi.toMillimetresOfMercury(value)
+            const convertBack = Pressure.MillimetresOfMercury.toPsi(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Psi to Millimetres Of Mercury', () => {
+    expect(Pressure.Psi.toMillimetresOfMercury(812.5)).toBeCloseTo(42018.37672815, 1);
+    expect(Pressure.Psi.toMillimetresOfMercury(36.6)).toBeCloseTo(1892.766262462, 1);
+    expect(Pressure.Psi.toMillimetresOfMercury(17.0)).toBeCloseTo(879.1537284658, 1);
+});
+
+it('From Psi to Inches Of Mercury and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = Pressure.Psi.toInchesOfMercury(value)
+            const convertBack = Pressure.InchesOfMercury.toPsi(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Psi to Inches Of Mercury', () => {
+    expect(Pressure.Psi.toInchesOfMercury(55.55)).toBeCloseTo(113.100948625, 1);
+    expect(Pressure.Psi.toInchesOfMercury(98.76)).toBeCloseTo(201.0774020919, 1);
+    expect(Pressure.Psi.toInchesOfMercury(17.0)).toBeCloseTo(34.6123515144, 1);
+});
+
 it('From Torrs to Bars and back', () => {
     fc.assert(
         fc.property(fc.float(), value => {
@@ -345,5 +1450,90 @@ it('Convert known Torrs to Psi', () => {
     expect(Pressure.Torrs.toPsi(4500.0)).toBeCloseTo(87.01549, 1);
     expect(Pressure.Torrs.toPsi(1234.0)).toBeCloseTo(23.86158, 1);
     expect(Pressure.Torrs.toPsi(900.0)).toBeCloseTo(17.4031, 1);
+});
+
+it('From Torrs to Kilopascals and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = Pressure.Torrs.toKilopascals(value)
+            const convertBack = Pressure.Kilopascals.toTorrs(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Torrs to Kilopascals', () => {
+    expect(Pressure.Torrs.toKilopascals(71.3)).toBeCloseTo(9.505884868421, 1);
+    expect(Pressure.Torrs.toKilopascals(98.76)).toBeCloseTo(13.16691710526, 1);
+    expect(Pressure.Torrs.toKilopascals(50.8)).toBeCloseTo(6.772776315789, 1);
+});
+
+it('From Torrs to Hectopascals and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = Pressure.Torrs.toHectopascals(value)
+            const convertBack = Pressure.Hectopascals.toTorrs(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Torrs to Hectopascals', () => {
+    expect(Pressure.Torrs.toHectopascals(98.76)).toBeCloseTo(131.6691710526, 1);
+    expect(Pressure.Torrs.toHectopascals(3.3)).toBeCloseTo(4.399638157895, 1);
+    expect(Pressure.Torrs.toHectopascals(7.89)).toBeCloseTo(10.51913486842, 1);
+});
+
+it('From Torrs to Megapascals and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = Pressure.Torrs.toMegapascals(value)
+            const convertBack = Pressure.Megapascals.toTorrs(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Torrs to Megapascals', () => {
+    expect(Pressure.Torrs.toMegapascals(70000.0)).toBeCloseTo(9.332565789474, 1);
+    expect(Pressure.Torrs.toMegapascals(12340.0)).toBeCloseTo(1.645198026316, 1);
+    expect(Pressure.Torrs.toMegapascals(11000.0)).toBeCloseTo(1.466546052632, 1);
+});
+
+it('From Torrs to Millimetres Of Mercury and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = Pressure.Torrs.toMillimetresOfMercury(value)
+            const convertBack = Pressure.MillimetresOfMercury.toTorrs(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Torrs to Millimetres Of Mercury', () => {
+    expect(Pressure.Torrs.toMillimetresOfMercury(8.1)).toBeCloseTo(8.099998846023, 1);
+    expect(Pressure.Torrs.toMillimetresOfMercury(7.0)).toBeCloseTo(6.999999002736, 1);
+    expect(Pressure.Torrs.toMillimetresOfMercury(4.5)).toBeCloseTo(4.499999358902, 1);
+});
+
+it('From Torrs to Inches Of Mercury and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = Pressure.Torrs.toInchesOfMercury(value)
+            const convertBack = Pressure.InchesOfMercury.toTorrs(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Torrs to Inches Of Mercury', () => {
+    expect(Pressure.Torrs.toInchesOfMercury(250.0)).toBeCloseTo(9.842518282812, 1);
+    expect(Pressure.Torrs.toInchesOfMercury(812.5)).toBeCloseTo(31.98818441914, 1);
+    expect(Pressure.Torrs.toInchesOfMercury(45.0)).toBeCloseTo(1.771653290906, 1);
 });
 

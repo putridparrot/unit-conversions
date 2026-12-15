@@ -5,6 +5,39 @@
 // </auto-generated>
 
 export namespace Mass {
+	export class AtomicMassUnits {
+		static toMilligrams(value: number): number {
+			return value * 1.66053906892e-21;
+		}
+		static toGrams(value: number): number {
+			return value * 1.66053906892e-24;
+		}
+		static toKilograms(value: number): number {
+			return value * 1.66053906892e-27;
+		}
+		static toTonnes(value: number): number {
+			return value * 1.66053906892e-30;
+		}
+		static toOunces(value: number): number {
+			return value / 1.7072481855809801e+25;
+		}
+		static toPounds(value: number): number {
+			return value / 2.7315970969295681e+26;
+		}
+		static toStones(value: number): number {
+			return value * 2.614901425574811e-28;
+		}
+		static toCarats(value: number): number {
+			return value * 8.3026953446e-24;
+		}
+		static toUSTons(value: number): number {
+			return value / 5.4631941938591362e+29;
+		}
+		static toImperialTons(value: number): number {
+			return value / 6.1187774971222325e+29;
+		}
+	}
+
 	export class Carats {
 		static toMilligrams(value: number): number {
 			return value * 200.0;
@@ -16,7 +49,7 @@ export namespace Mass {
 			return value / 5000.0;
 		}
 		static toTonnes(value: number): number {
-			return value / 5e+6;
+			return value / 5.0e+6;
 		}
 		static toOunces(value: number): number {
 			return value * 0.00705479;
@@ -26,6 +59,15 @@ export namespace Mass {
 		}
 		static toStones(value: number): number {
 			return value * 3.1495e-5;
+		}
+		static toUSTons(value: number): number {
+			return value / 4535923.7;
+		}
+		static toImperialTons(value: number): number {
+			return value / 5080234.544;
+		}
+		static toAtomicMassUnits(value: number): number {
+			return value / 8.3026953446e-24;
 		}
 	}
 
@@ -37,7 +79,7 @@ export namespace Mass {
 			return value / 1000.0;
 		}
 		static toTonnes(value: number): number {
-			return value * 1e-6;
+			return value * 1.0e-6;
 		}
 		static toOunces(value: number): number {
 			return value / 28.3495231;
@@ -51,11 +93,53 @@ export namespace Mass {
 		static toCarats(value: number): number {
 			return value * 5.0;
 		}
+		static toUSTons(value: number): number {
+			return value / 907184.74;
+		}
+		static toImperialTons(value: number): number {
+			return value / 1016046.9088;
+		}
+		static toAtomicMassUnits(value: number): number {
+			return value / 1.66053906892e-24;
+		}
+	}
+
+	export class ImperialTons {
+		static toMilligrams(value: number): number {
+			return value * 1016046908.8;
+		}
+		static toGrams(value: number): number {
+			return value * 1016046.9088;
+		}
+		static toKilograms(value: number): number {
+			return value * 1016.0469088;
+		}
+		static toTonnes(value: number): number {
+			return value * 1.0160469088;
+		}
+		static toOunces(value: number): number {
+			return value * 35840.0;
+		}
+		static toPounds(value: number): number {
+			return value * 2240.0;
+		}
+		static toStones(value: number): number {
+			return value * 160.0;
+		}
+		static toCarats(value: number): number {
+			return value * 5080234.544;
+		}
+		static toUSTons(value: number): number {
+			return value * 1.12;
+		}
+		static toAtomicMassUnits(value: number): number {
+			return value * 6.1187774971222325e+29;
+		}
 	}
 
 	export class Kilograms {
 		static toMilligrams(value: number): number {
-			return value * 1e+6;
+			return value * 1.0e+6;
 		}
 		static toGrams(value: number): number {
 			return value * 1000.0;
@@ -75,6 +159,15 @@ export namespace Mass {
 		static toCarats(value: number): number {
 			return value * 5000.0;
 		}
+		static toUSTons(value: number): number {
+			return value / 907.18474;
+		}
+		static toImperialTons(value: number): number {
+			return value / 1016.0469088;
+		}
+		static toAtomicMassUnits(value: number): number {
+			return value / 1.66053906892e-27;
+		}
 	}
 
 	export class Milligrams {
@@ -82,10 +175,10 @@ export namespace Mass {
 			return value / 1000.0;
 		}
 		static toKilograms(value: number): number {
-			return value / 1e+6;
+			return value / 1.0e+6;
 		}
 		static toTonnes(value: number): number {
-			return value / 1e+9;
+			return value / 1.0e+9;
 		}
 		static toOunces(value: number): number {
 			return value / 28349.5231;
@@ -98,6 +191,15 @@ export namespace Mass {
 		}
 		static toCarats(value: number): number {
 			return value / 200.0;
+		}
+		static toUSTons(value: number): number {
+			return value / 907184740.0;
+		}
+		static toImperialTons(value: number): number {
+			return value / 1016046908.8;
+		}
+		static toAtomicMassUnits(value: number): number {
+			return value / 1.66053906892e-21;
 		}
 	}
 
@@ -123,6 +225,15 @@ export namespace Mass {
 		static toCarats(value: number): number {
 			return value / 0.00705479;
 		}
+		static toUSTons(value: number): number {
+			return value / 32000.0;
+		}
+		static toImperialTons(value: number): number {
+			return value / 35840.0;
+		}
+		static toAtomicMassUnits(value: number): number {
+			return value * 1.7072481855809801e+25;
+		}
 	}
 
 	export class Pounds {
@@ -146,6 +257,15 @@ export namespace Mass {
 		}
 		static toCarats(value: number): number {
 			return value / 0.000440925;
+		}
+		static toUSTons(value: number): number {
+			return value / 2000.0;
+		}
+		static toImperialTons(value: number): number {
+			return value / 2240.0;
+		}
+		static toAtomicMassUnits(value: number): number {
+			return value * 2.7315970969295681e+26;
 		}
 	}
 
@@ -171,14 +291,23 @@ export namespace Mass {
 		static toCarats(value: number): number {
 			return value / 3.1495e-5;
 		}
+		static toUSTons(value: number): number {
+			return value * 0.007;
+		}
+		static toImperialTons(value: number): number {
+			return value / 160.0;
+		}
+		static toAtomicMassUnits(value: number): number {
+			return value / 2.614901425574811e-28;
+		}
 	}
 
 	export class Tonnes {
 		static toMilligrams(value: number): number {
-			return value * 1e+9;
+			return value * 1.0e+9;
 		}
 		static toGrams(value: number): number {
-			return value * 1e+6;
+			return value * 1.0e+6;
 		}
 		static toKilograms(value: number): number {
 			return value * 1000.0;
@@ -193,7 +322,49 @@ export namespace Mass {
 			return value * 157.473;
 		}
 		static toCarats(value: number): number {
-			return value * 5e+6;
+			return value * 5.0e+6;
+		}
+		static toUSTons(value: number): number {
+			return value / 0.90718474;
+		}
+		static toImperialTons(value: number): number {
+			return value / 1.0160469088;
+		}
+		static toAtomicMassUnits(value: number): number {
+			return value / 1.66053906892e-30;
+		}
+	}
+
+	export class USTons {
+		static toMilligrams(value: number): number {
+			return value * 907184740.0;
+		}
+		static toGrams(value: number): number {
+			return value * 907184.74;
+		}
+		static toKilograms(value: number): number {
+			return value * 907.18474;
+		}
+		static toTonnes(value: number): number {
+			return value * 0.90718474;
+		}
+		static toOunces(value: number): number {
+			return value * 32000.0;
+		}
+		static toPounds(value: number): number {
+			return value * 2000.0;
+		}
+		static toStones(value: number): number {
+			return value / 0.007;
+		}
+		static toCarats(value: number): number {
+			return value * 4535923.7;
+		}
+		static toImperialTons(value: number): number {
+			return value / 1.12;
+		}
+		static toAtomicMassUnits(value: number): number {
+			return value * 5.4631941938591362e+29;
 		}
 	}
 }

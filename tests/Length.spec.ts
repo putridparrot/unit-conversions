@@ -143,6 +143,40 @@ it('Convert known Centimetres to Nautical Miles', () => {
     expect(Length.Centimetres.toNauticalMiles(100200.0)).toBeCloseTo(0.541036717, 1);
 });
 
+it('From Centimetres to Micrometres and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = Length.Centimetres.toMicrometres(value)
+            const convertBack = Length.Micrometres.toCentimetres(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Centimetres to Micrometres', () => {
+    expect(Length.Centimetres.toMicrometres(64.0)).toBeCloseTo(640000.0, 1);
+    expect(Length.Centimetres.toMicrometres(12.0)).toBeCloseTo(120000.0, 1);
+    expect(Length.Centimetres.toMicrometres(55.55)).toBeCloseTo(555500.0, 1);
+});
+
+it('From Centimetres to Nanometres and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = Length.Centimetres.toNanometres(value)
+            const convertBack = Length.Nanometres.toCentimetres(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Centimetres to Nanometres', () => {
+    expect(Length.Centimetres.toNanometres(0.011)).toBeCloseTo(110000.0, 1);
+    expect(Length.Centimetres.toNanometres(0.0789)).toBeCloseTo(789000.0, 1);
+    expect(Length.Centimetres.toNanometres(0.042195)).toBeCloseTo(421950.0, 1);
+});
+
 it('From Feet to Millimetres and back', () => {
     fc.assert(
         fc.property(fc.float(), value => {
@@ -277,6 +311,40 @@ it('Convert known Feet to Nautical Miles', () => {
     expect(Length.Feet.toNauticalMiles(8765.0)).toBeCloseTo(1.442533, 1);
     expect(Length.Feet.toNauticalMiles(19000.0)).toBeCloseTo(3.1269978, 1);
     expect(Length.Feet.toNauticalMiles(1000.0)).toBeCloseTo(0.164579, 1);
+});
+
+it('From Feet to Micrometres and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = Length.Feet.toMicrometres(value)
+            const convertBack = Length.Micrometres.toFeet(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Feet to Micrometres', () => {
+    expect(Length.Feet.toMicrometres(0.713)).toBeCloseTo(217322.4, 1);
+    expect(Length.Feet.toMicrometres(2.5)).toBeCloseTo(762000.0, 1);
+    expect(Length.Feet.toMicrometres(0.42195)).toBeCloseTo(128610.36, 1);
+});
+
+it('From Feet to Nanometres and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = Length.Feet.toNanometres(value)
+            const convertBack = Length.Nanometres.toFeet(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Feet to Nanometres', () => {
+    expect(Length.Feet.toNanometres(0.0009876)).toBeCloseTo(301020.48, 1);
+    expect(Length.Feet.toNanometres(0.00067)).toBeCloseTo(204216.0, 1);
+    expect(Length.Feet.toNanometres(0.0005555)).toBeCloseTo(169316.4, 1);
 });
 
 it('From Inches to Millimetres and back', () => {
@@ -415,6 +483,40 @@ it('Convert known Inches to Nautical Miles', () => {
     expect(Length.Inches.toNauticalMiles(100200.0)).toBeCloseTo(1.37423326, 1);
 });
 
+it('From Inches to Micrometres and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = Length.Inches.toMicrometres(value)
+            const convertBack = Length.Micrometres.toInches(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Inches to Micrometres', () => {
+    expect(Length.Inches.toMicrometres(9.09)).toBeCloseTo(230886.0, 1);
+    expect(Length.Inches.toMicrometres(4.2195)).toBeCloseTo(107175.3, 1);
+    expect(Length.Inches.toMicrometres(17.0)).toBeCloseTo(431800.0, 1);
+});
+
+it('From Inches to Nanometres and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = Length.Inches.toNanometres(value)
+            const convertBack = Length.Nanometres.toInches(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Inches to Nanometres', () => {
+    expect(Length.Inches.toNanometres(0.00909)).toBeCloseTo(230886.0, 1);
+    expect(Length.Inches.toNanometres(0.0081)).toBeCloseTo(205740.0, 1);
+    expect(Length.Inches.toNanometres(0.0042195)).toBeCloseTo(107175.3, 1);
+});
+
 it('From Kilometres to Millimetres and back', () => {
     fc.assert(
         fc.property(fc.float(), value => {
@@ -549,6 +651,40 @@ it('Convert known Kilometres to Nautical Miles', () => {
     expect(Length.Kilometres.toNauticalMiles(1.2)).toBeCloseTo(0.647948, 1);
     expect(Length.Kilometres.toNauticalMiles(0.2)).toBeCloseTo(0.107991, 1);
     expect(Length.Kilometres.toNauticalMiles(99.9)).toBeCloseTo(53.94168, 1);
+});
+
+it('From Kilometres to Micrometres and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = Length.Kilometres.toMicrometres(value)
+            const convertBack = Length.Micrometres.toKilometres(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Kilometres to Micrometres', () => {
+    expect(Length.Kilometres.toMicrometres(0.00045)).toBeCloseTo(450000.0, 1);
+    expect(Length.Kilometres.toMicrometres(0.000909)).toBeCloseTo(909000.0, 1);
+    expect(Length.Kilometres.toMicrometres(0.0008125)).toBeCloseTo(812500.0, 1);
+});
+
+it('From Kilometres to Nanometres and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = Length.Kilometres.toNanometres(value)
+            const convertBack = Length.Nanometres.toKilometres(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Kilometres to Nanometres', () => {
+    expect(Length.Kilometres.toNanometres(1.1e-7)).toBeCloseTo(110000.0, 1);
+    expect(Length.Kilometres.toNanometres(3.3e-7)).toBeCloseTo(330000.0, 1);
+    expect(Length.Kilometres.toNanometres(3.66e-7)).toBeCloseTo(366000.0, 1);
 });
 
 it('From Metres to Millimetres and back', () => {
@@ -687,6 +823,210 @@ it('Convert known Metres to Nautical Miles', () => {
     expect(Length.Metres.toNauticalMiles(123456.0)).toBeCloseTo(66.6609071, 1);
 });
 
+it('From Metres to Micrometres and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = Length.Metres.toMicrometres(value)
+            const convertBack = Length.Micrometres.toMetres(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Metres to Micrometres', () => {
+    expect(Length.Metres.toMicrometres(0.64)).toBeCloseTo(640000.0, 1);
+    expect(Length.Metres.toMicrometres(0.5555)).toBeCloseTo(555500.0, 1);
+    expect(Length.Metres.toMicrometres(0.909)).toBeCloseTo(909000.0, 1);
+});
+
+it('From Metres to Nanometres and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = Length.Metres.toNanometres(value)
+            const convertBack = Length.Nanometres.toMetres(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Metres to Nanometres', () => {
+    expect(Length.Metres.toNanometres(0.00017)).toBeCloseTo(170000.0, 1);
+    expect(Length.Metres.toNanometres(0.00033)).toBeCloseTo(330000.0, 1);
+    expect(Length.Metres.toNanometres(0.00015)).toBeCloseTo(150000.0, 1);
+});
+
+it('From Micrometres to Millimetres and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = Length.Micrometres.toMillimetres(value)
+            const convertBack = Length.Millimetres.toMicrometres(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Micrometres to Millimetres', () => {
+    expect(Length.Micrometres.toMillimetres(1200.0)).toBeCloseTo(1.2, 1);
+    expect(Length.Micrometres.toMillimetres(1100.0)).toBeCloseTo(1.1, 1);
+    expect(Length.Micrometres.toMillimetres(4500.0)).toBeCloseTo(4.5, 1);
+});
+
+it('From Micrometres to Centimetres and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = Length.Micrometres.toCentimetres(value)
+            const convertBack = Length.Centimetres.toMicrometres(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Micrometres to Centimetres', () => {
+    expect(Length.Micrometres.toCentimetres(70000.0)).toBeCloseTo(7.0, 1);
+    expect(Length.Micrometres.toCentimetres(12000.0)).toBeCloseTo(1.2, 1);
+    expect(Length.Micrometres.toCentimetres(98760.0)).toBeCloseTo(9.876, 1);
+});
+
+it('From Micrometres to Metres and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = Length.Micrometres.toMetres(value)
+            const convertBack = Length.Metres.toMicrometres(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Micrometres to Metres', () => {
+    expect(Length.Micrometres.toMetres(7.0e+6)).toBeCloseTo(7.0, 1);
+    expect(Length.Micrometres.toMetres(1.234e+6)).toBeCloseTo(1.234, 1);
+    expect(Length.Micrometres.toMetres(6.7e+6)).toBeCloseTo(6.7, 1);
+});
+
+it('From Micrometres to Kilometres and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = Length.Micrometres.toKilometres(value)
+            const convertBack = Length.Kilometres.toMicrometres(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Micrometres to Kilometres', () => {
+    expect(Length.Micrometres.toKilometres(9.09e+9)).toBeCloseTo(9.09, 1);
+    expect(Length.Micrometres.toKilometres(7.89e+9)).toBeCloseTo(7.89, 1);
+    expect(Length.Micrometres.toKilometres(7.13e+9)).toBeCloseTo(7.13, 1);
+});
+
+it('From Micrometres to Inches and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = Length.Micrometres.toInches(value)
+            const convertBack = Length.Inches.toMicrometres(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Micrometres to Inches', () => {
+    expect(Length.Micrometres.toInches(55550.0)).toBeCloseTo(2.187007874016, 1);
+    expect(Length.Micrometres.toInches(170000.0)).toBeCloseTo(6.692913385827, 1);
+    expect(Length.Micrometres.toInches(36600.0)).toBeCloseTo(1.44094488189, 1);
+});
+
+it('From Micrometres to Feet and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = Length.Micrometres.toFeet(value)
+            const convertBack = Length.Feet.toMicrometres(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Micrometres to Feet', () => {
+    expect(Length.Micrometres.toFeet(421950.0)).toBeCloseTo(1.384350393701, 1);
+    expect(Length.Micrometres.toFeet(713000.0)).toBeCloseTo(2.339238845144, 1);
+    expect(Length.Micrometres.toFeet(987600.0)).toBeCloseTo(3.240157480315, 1);
+});
+
+it('From Micrometres to Yards and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = Length.Micrometres.toYards(value)
+            const convertBack = Length.Yards.toMicrometres(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Micrometres to Yards', () => {
+    expect(Length.Micrometres.toYards(7.13e+6)).toBeCloseTo(7.797462817148, 1);
+    expect(Length.Micrometres.toYards(8.125e+6)).toBeCloseTo(8.885608048994, 1);
+    expect(Length.Micrometres.toYards(6.4e+6)).toBeCloseTo(6.999125109361, 1);
+});
+
+it('From Micrometres to Miles and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = Length.Micrometres.toMiles(value)
+            const convertBack = Length.Miles.toMicrometres(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Micrometres to Miles', () => {
+    expect(Length.Micrometres.toMiles(3.3e+9)).toBeCloseTo(2.050524934383, 1);
+    expect(Length.Micrometres.toMiles(1.7e+9)).toBeCloseTo(1.056331026803, 1);
+    expect(Length.Micrometres.toMiles(4219500000.0)).toBeCloseTo(2.621875745645, 1);
+});
+
+it('From Micrometres to Nautical Miles and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = Length.Micrometres.toNauticalMiles(value)
+            const convertBack = Length.NauticalMiles.toMicrometres(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Micrometres to Nautical Miles', () => {
+    expect(Length.Micrometres.toNauticalMiles(2.5e+9)).toBeCloseTo(1.349892008639, 1);
+    expect(Length.Micrometres.toNauticalMiles(6.4e+9)).toBeCloseTo(3.455723542117, 1);
+    expect(Length.Micrometres.toNauticalMiles(8.125e+9)).toBeCloseTo(4.387149028078, 1);
+});
+
+it('From Micrometres to Nanometres and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = Length.Micrometres.toNanometres(value)
+            const convertBack = Length.Nanometres.toMicrometres(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Micrometres to Nanometres', () => {
+    expect(Length.Micrometres.toNanometres(8.1)).toBeCloseTo(8100.0, 1);
+    expect(Length.Micrometres.toNanometres(7.89)).toBeCloseTo(7890.0, 1);
+    expect(Length.Micrometres.toNanometres(6.7)).toBeCloseTo(6700.0, 1);
+});
+
 it('From Miles to Millimetres and back', () => {
     fc.assert(
         fc.property(fc.float(), value => {
@@ -821,6 +1161,40 @@ it('Convert known Miles to Nautical Miles', () => {
     expect(Length.Miles.toNauticalMiles(8.1)).toBeCloseTo(7.03871, 1);
     expect(Length.Miles.toNauticalMiles(0.8)).toBeCloseTo(0.695181, 1);
     expect(Length.Miles.toNauticalMiles(1.2)).toBeCloseTo(1.04277, 1);
+});
+
+it('From Miles to Micrometres and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = Length.Miles.toMicrometres(value)
+            const convertBack = Length.Micrometres.toMiles(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Miles to Micrometres', () => {
+    expect(Length.Miles.toMicrometres(0.00008125)).toBeCloseTo(130759.2, 1);
+    expect(Length.Miles.toMicrometres(0.0000713)).toBeCloseTo(114746.2272, 1);
+    expect(Length.Miles.toMicrometres(0.00012)).toBeCloseTo(193121.28, 1);
+});
+
+it('From Miles to Nanometres and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = Length.Miles.toNanometres(value)
+            const convertBack = Length.Nanometres.toMiles(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Miles to Nanometres', () => {
+    expect(Length.Miles.toNanometres(1.234e-7)).toBeCloseTo(198593.0496, 1);
+    expect(Length.Miles.toNanometres(7.0e-8)).toBeCloseTo(112654.08, 1);
+    expect(Length.Miles.toNanometres(5.08e-7)).toBeCloseTo(817546.752, 1);
 });
 
 it('From Millimetres to Centimetres and back', () => {
@@ -959,6 +1333,210 @@ it('Convert known Millimetres to Nautical Miles', () => {
     expect(Length.Millimetres.toNauticalMiles(926000.0)).toBeCloseTo(0.5, 1);
 });
 
+it('From Millimetres to Micrometres and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = Length.Millimetres.toMicrometres(value)
+            const convertBack = Length.Micrometres.toMillimetres(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Millimetres to Micrometres', () => {
+    expect(Length.Millimetres.toMicrometres(6.7)).toBeCloseTo(6700.0, 1);
+    expect(Length.Millimetres.toMicrometres(90.9)).toBeCloseTo(90900.0, 1);
+    expect(Length.Millimetres.toMicrometres(12.0)).toBeCloseTo(12000.0, 1);
+});
+
+it('From Millimetres to Nanometres and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = Length.Millimetres.toNanometres(value)
+            const convertBack = Length.Nanometres.toMillimetres(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Millimetres to Nanometres', () => {
+    expect(Length.Millimetres.toNanometres(0.713)).toBeCloseTo(713000.0, 1);
+    expect(Length.Millimetres.toNanometres(0.33)).toBeCloseTo(330000.0, 1);
+    expect(Length.Millimetres.toNanometres(0.64)).toBeCloseTo(640000.0, 1);
+});
+
+it('From Nanometres to Millimetres and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = Length.Nanometres.toMillimetres(value)
+            const convertBack = Length.Millimetres.toNanometres(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Nanometres to Millimetres', () => {
+    expect(Length.Nanometres.toMillimetres(6.4e+6)).toBeCloseTo(6.4, 1);
+    expect(Length.Nanometres.toMillimetres(9.09e+6)).toBeCloseTo(9.09, 1);
+    expect(Length.Nanometres.toMillimetres(3.66e+6)).toBeCloseTo(3.66, 1);
+});
+
+it('From Nanometres to Centimetres and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = Length.Nanometres.toCentimetres(value)
+            const convertBack = Length.Centimetres.toNanometres(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Nanometres to Centimetres', () => {
+    expect(Length.Nanometres.toCentimetres(8.1e+7)).toBeCloseTo(8.1, 1);
+    expect(Length.Nanometres.toCentimetres(1.7e+7)).toBeCloseTo(1.7, 1);
+    expect(Length.Nanometres.toCentimetres(9.876e+7)).toBeCloseTo(9.876, 1);
+});
+
+it('From Nanometres to Metres and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = Length.Nanometres.toMetres(value)
+            const convertBack = Length.Metres.toNanometres(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Nanometres to Metres', () => {
+    expect(Length.Nanometres.toMetres(7.89e+9)).toBeCloseTo(7.89, 1);
+    expect(Length.Nanometres.toMetres(5.08e+9)).toBeCloseTo(5.08, 1);
+    expect(Length.Nanometres.toMetres(8.1e+9)).toBeCloseTo(8.1, 1);
+});
+
+it('From Nanometres to Kilometres and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = Length.Nanometres.toKilometres(value)
+            const convertBack = Length.Kilometres.toNanometres(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Nanometres to Kilometres', () => {
+    expect(Length.Nanometres.toKilometres(5.555e+12)).toBeCloseTo(5.555, 1);
+    expect(Length.Nanometres.toKilometres(1.2e+12)).toBeCloseTo(1.2, 1);
+    expect(Length.Nanometres.toKilometres(4219500000000.0)).toBeCloseTo(4.2195, 1);
+});
+
+it('From Nanometres to Inches and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = Length.Nanometres.toInches(value)
+            const convertBack = Length.Inches.toNanometres(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Nanometres to Inches', () => {
+    expect(Length.Nanometres.toInches(1.234e+8)).toBeCloseTo(4.858267716535, 1);
+    expect(Length.Nanometres.toInches(1.7e+8)).toBeCloseTo(6.692913385827, 1);
+    expect(Length.Nanometres.toInches(6.7e+7)).toBeCloseTo(2.637795275591, 1);
+});
+
+it('From Nanometres to Feet and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = Length.Nanometres.toFeet(value)
+            const convertBack = Length.Feet.toNanometres(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Nanometres to Feet', () => {
+    expect(Length.Nanometres.toFeet(1.2e+9)).toBeCloseTo(3.937007874016, 1);
+    expect(Length.Nanometres.toFeet(5.555e+8)).toBeCloseTo(1.82250656168, 1);
+    expect(Length.Nanometres.toFeet(2.5e+9)).toBeCloseTo(8.202099737533, 1);
+});
+
+it('From Nanometres to Yards and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = Length.Nanometres.toYards(value)
+            const convertBack = Length.Yards.toNanometres(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Nanometres to Yards', () => {
+    expect(Length.Nanometres.toYards(1.1e+9)).toBeCloseTo(1.202974628171, 1);
+    expect(Length.Nanometres.toYards(4219500000.0)).toBeCloseTo(4.614501312336, 1);
+    expect(Length.Nanometres.toYards(3.3e+9)).toBeCloseTo(3.608923884514, 1);
+});
+
+it('From Nanometres to Miles and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = Length.Nanometres.toMiles(value)
+            const convertBack = Length.Miles.toNanometres(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Nanometres to Miles', () => {
+    expect(Length.Nanometres.toMiles(9.09e+12)).toBeCloseTo(5.648264137437, 1);
+    expect(Length.Nanometres.toMiles(9.876e+12)).toBeCloseTo(6.136661894536, 1);
+    expect(Length.Nanometres.toMiles(8.1e+12)).toBeCloseTo(5.033106657122, 1);
+});
+
+it('From Nanometres to Nautical Miles and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = Length.Nanometres.toNauticalMiles(value)
+            const convertBack = Length.NauticalMiles.toNanometres(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Nanometres to Nautical Miles', () => {
+    expect(Length.Nanometres.toNauticalMiles(5.08e+12)).toBeCloseTo(2.742980561555, 1);
+    expect(Length.Nanometres.toNauticalMiles(7.0e+12)).toBeCloseTo(3.77969762419, 1);
+    expect(Length.Nanometres.toNauticalMiles(9.876e+12)).toBeCloseTo(5.332613390929, 1);
+});
+
+it('From Nanometres to Micrometres and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = Length.Nanometres.toMicrometres(value)
+            const convertBack = Length.Micrometres.toNanometres(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Nanometres to Micrometres', () => {
+    expect(Length.Nanometres.toMicrometres(8100.0)).toBeCloseTo(8.1, 1);
+    expect(Length.Nanometres.toMicrometres(7890.0)).toBeCloseTo(7.89, 1);
+    expect(Length.Nanometres.toMicrometres(5555.0)).toBeCloseTo(5.555, 1);
+});
+
 it('From Nautical Miles to Millimetres and back', () => {
     fc.assert(
         fc.property(fc.float(), value => {
@@ -1095,6 +1673,40 @@ it('Convert known Nautical Miles to Miles', () => {
     expect(Length.NauticalMiles.toMiles(8.2)).toBeCloseTo(9.43639, 1);
 });
 
+it('From Nautical Miles to Micrometres and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = Length.NauticalMiles.toMicrometres(value)
+            const convertBack = Length.Micrometres.toNauticalMiles(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Nautical Miles to Micrometres', () => {
+    expect(Length.NauticalMiles.toMicrometres(0.00025)).toBeCloseTo(463000.0, 1);
+    expect(Length.NauticalMiles.toMicrometres(0.0001234)).toBeCloseTo(228536.8, 1);
+    expect(Length.NauticalMiles.toMicrometres(0.00012)).toBeCloseTo(222240.0, 1);
+});
+
+it('From Nautical Miles to Nanometres and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = Length.NauticalMiles.toNanometres(value)
+            const convertBack = Length.Nanometres.toNauticalMiles(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Nautical Miles to Nanometres', () => {
+    expect(Length.NauticalMiles.toNanometres(1.5e-7)).toBeCloseTo(277800.0, 1);
+    expect(Length.NauticalMiles.toNanometres(3.3e-7)).toBeCloseTo(611160.0, 1);
+    expect(Length.NauticalMiles.toNanometres(8.125e-8)).toBeCloseTo(150475.0, 1);
+});
+
 it('From Yards to Millimetres and back', () => {
     fc.assert(
         fc.property(fc.float(), value => {
@@ -1229,5 +1841,39 @@ it('Convert known Yards to Nautical Miles', () => {
     expect(Length.Yards.toNauticalMiles(1000.0)).toBeCloseTo(0.493737, 1);
     expect(Length.Yards.toNauticalMiles(202020.0)).toBeCloseTo(99.7446479, 1);
     expect(Length.Yards.toNauticalMiles(71928.0)).toBeCloseTo(35.513479, 1);
+});
+
+it('From Yards to Micrometres and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = Length.Yards.toMicrometres(value)
+            const convertBack = Length.Micrometres.toYards(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Yards to Micrometres', () => {
+    expect(Length.Yards.toMicrometres(0.7)).toBeCloseTo(640080.0, 1);
+    expect(Length.Yards.toMicrometres(0.713)).toBeCloseTo(651967.2, 1);
+    expect(Length.Yards.toMicrometres(0.789)).toBeCloseTo(721461.6, 1);
+});
+
+it('From Yards to Nanometres and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = Length.Yards.toNanometres(value)
+            const convertBack = Length.Nanometres.toYards(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Yards to Nanometres', () => {
+    expect(Length.Yards.toNanometres(0.00017)).toBeCloseTo(155448.0, 1);
+    expect(Length.Yards.toNanometres(0.00025)).toBeCloseTo(228600.0, 1);
+    expect(Length.Yards.toNanometres(0.000909)).toBeCloseTo(831189.6, 1);
 });
 

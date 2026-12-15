@@ -37,7 +37,7 @@ it('From Gigahertz to Kilohertz and back', () => {
 
 it('Convert known Gigahertz to Kilohertz', () => {
     expect(Frequency.Gigahertz.toKilohertz(0.009)).toBeCloseTo(9000.0, 1);
-    expect(Frequency.Gigahertz.toKilohertz(1e-5)).toBeCloseTo(10.0, 1);
+    expect(Frequency.Gigahertz.toKilohertz(1.0e-5)).toBeCloseTo(10.0, 1);
     expect(Frequency.Gigahertz.toKilohertz(0.000065)).toBeCloseTo(65.0, 1);
 });
 
@@ -105,7 +105,7 @@ it('From Hertz to Gigahertz and back', () => {
 
 it('Convert known Hertz to Gigahertz', () => {
     expect(Frequency.Hertz.toGigahertz(100900900.0)).toBeCloseTo(0.1009009, 1);
-    expect(Frequency.Hertz.toGigahertz(9.0)).toBeCloseTo(9e-9, 1);
+    expect(Frequency.Hertz.toGigahertz(9.0)).toBeCloseTo(9.0e-9, 1);
     expect(Frequency.Hertz.toGigahertz(90909090.0)).toBeCloseTo(0.09090909, 1);
 });
 

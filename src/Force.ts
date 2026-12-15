@@ -15,6 +15,12 @@ export namespace Force {
 		static toKilogramforce(value: number): number {
 			return value / 980665.0;
 		}
+		static toPoundsForce(value: number): number {
+			return value / 444822.16152605;
+		}
+		static toKilonewtons(value: number): number {
+			return value / 1.0e+8;
+		}
 	}
 
 	export class Kilogramforce {
@@ -26,6 +32,30 @@ export namespace Force {
 		}
 		static toPoundals(value: number): number {
 			return value * 70.93163528397;
+		}
+		static toPoundsForce(value: number): number {
+			return value / 0.45359237;
+		}
+		static toKilonewtons(value: number): number {
+			return value * 0.00980665;
+		}
+	}
+
+	export class Kilonewtons {
+		static toNewtons(value: number): number {
+			return value * 1000.0;
+		}
+		static toDynes(value: number): number {
+			return value * 1.0e+8;
+		}
+		static toPoundals(value: number): number {
+			return value / 0.000138254954376;
+		}
+		static toKilogramforce(value: number): number {
+			return value / 0.00980665;
+		}
+		static toPoundsForce(value: number): number {
+			return value / 0.0044482216152605;
 		}
 	}
 
@@ -39,6 +69,12 @@ export namespace Force {
 		static toKilogramforce(value: number): number {
 			return value / 9.80665;
 		}
+		static toPoundsForce(value: number): number {
+			return value / 4.4482216152605;
+		}
+		static toKilonewtons(value: number): number {
+			return value / 1000.0;
+		}
 	}
 
 	export class Poundals {
@@ -50,6 +86,30 @@ export namespace Force {
 		}
 		static toKilogramforce(value: number): number {
 			return value / 70.93163528397;
+		}
+		static toPoundsForce(value: number): number {
+			return value / 32.174048556430446;
+		}
+		static toKilonewtons(value: number): number {
+			return value * 0.000138254954376;
+		}
+	}
+
+	export class PoundsForce {
+		static toNewtons(value: number): number {
+			return value * 4.4482216152605;
+		}
+		static toDynes(value: number): number {
+			return value * 444822.16152605;
+		}
+		static toPoundals(value: number): number {
+			return value * 32.174048556430446;
+		}
+		static toKilogramforce(value: number): number {
+			return value * 0.45359237;
+		}
+		static toKilonewtons(value: number): number {
+			return value * 0.0044482216152605;
 		}
 	}
 }

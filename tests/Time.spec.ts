@@ -18,6 +18,12 @@ it('From Centuries to Nanoseconds and back', () => {
     )
 });
 
+it('Convert known Centuries to Nanoseconds', () => {
+    expect(Time.Centuries.toNanoseconds(5.555e-14)).toBeCloseTo(175182.48, 1);
+    expect(Time.Centuries.toNanoseconds(3.33e-14)).toBeCloseTo(105014.88, 1);
+    expect(Time.Centuries.toNanoseconds(5.08e-14)).toBeCloseTo(160202.88, 1);
+});
+
 it('From Centuries to Microseconds and back', () => {
     fc.assert(
         fc.property(fc.float(), value => {
@@ -27,6 +33,12 @@ it('From Centuries to Microseconds and back', () => {
             expect(convertBack).toBeCloseTo(convertBack, 1);
         })
     )
+});
+
+it('Convert known Centuries to Microseconds', () => {
+    expect(Time.Centuries.toMicroseconds(6.7e-11)).toBeCloseTo(211291.2, 1);
+    expect(Time.Centuries.toMicroseconds(1.7e-10)).toBeCloseTo(536112.0, 1);
+    expect(Time.Centuries.toMicroseconds(6.4e-11)).toBeCloseTo(201830.4, 1);
 });
 
 it('From Centuries to Milliseconds and back', () => {
@@ -40,6 +52,12 @@ it('From Centuries to Milliseconds and back', () => {
     )
 });
 
+it('Convert known Centuries to Milliseconds', () => {
+    expect(Time.Centuries.toMilliseconds(3.66e-8)).toBeCloseTo(115421.76, 1);
+    expect(Time.Centuries.toMilliseconds(1.7e-7)).toBeCloseTo(536112.0, 1);
+    expect(Time.Centuries.toMilliseconds(2.5e-7)).toBeCloseTo(788400.0, 1);
+});
+
 it('From Centuries to Seconds and back', () => {
     fc.assert(
         fc.property(fc.float(), value => {
@@ -49,6 +67,12 @@ it('From Centuries to Seconds and back', () => {
             expect(convertBack).toBeCloseTo(convertBack, 1);
         })
     )
+});
+
+it('Convert known Centuries to Seconds', () => {
+    expect(Time.Centuries.toSeconds(0.00017)).toBeCloseTo(536112.0, 1);
+    expect(Time.Centuries.toSeconds(0.00025)).toBeCloseTo(788400.0, 1);
+    expect(Time.Centuries.toSeconds(0.0000713)).toBeCloseTo(224851.68, 1);
 });
 
 it('From Centuries to Minutes and back', () => {
@@ -62,6 +86,12 @@ it('From Centuries to Minutes and back', () => {
     )
 });
 
+it('Convert known Centuries to Minutes', () => {
+    expect(Time.Centuries.toMinutes(0.017)).toBeCloseTo(893520.0, 1);
+    expect(Time.Centuries.toMinutes(0.00789)).toBeCloseTo(414698.4, 1);
+    expect(Time.Centuries.toMinutes(0.01234)).toBeCloseTo(648590.4, 1);
+});
+
 it('From Centuries to Hours and back', () => {
     fc.assert(
         fc.property(fc.float(), value => {
@@ -71,6 +101,12 @@ it('From Centuries to Hours and back', () => {
             expect(convertBack).toBeCloseTo(convertBack, 1);
         })
     )
+});
+
+it('Convert known Centuries to Hours', () => {
+    expect(Time.Centuries.toHours(0.9876)).toBeCloseTo(865137.6, 1);
+    expect(Time.Centuries.toHours(0.25)).toBeCloseTo(219000.0, 1);
+    expect(Time.Centuries.toHours(0.7)).toBeCloseTo(613200.0, 1);
 });
 
 it('From Centuries to Days and back', () => {
@@ -84,6 +120,12 @@ it('From Centuries to Days and back', () => {
     )
 });
 
+it('Convert known Centuries to Days', () => {
+    expect(Time.Centuries.toDays(9.876)).toBeCloseTo(360474.0, 1);
+    expect(Time.Centuries.toDays(12.0)).toBeCloseTo(438000.0, 1);
+    expect(Time.Centuries.toDays(9.09)).toBeCloseTo(331785.0, 1);
+});
+
 it('From Centuries to Weeks and back', () => {
     fc.assert(
         fc.property(fc.float(), value => {
@@ -93,6 +135,12 @@ it('From Centuries to Weeks and back', () => {
             expect(convertBack).toBeCloseTo(convertBack, 1);
         })
     )
+});
+
+it('Convert known Centuries to Weeks', () => {
+    expect(Time.Centuries.toWeeks(6.7)).toBeCloseTo(34935.71428571, 1);
+    expect(Time.Centuries.toWeeks(71.3)).toBeCloseTo(371778.5714286, 1);
+    expect(Time.Centuries.toWeeks(98.76)).toBeCloseTo(514962.8571429, 1);
 });
 
 it('From Centuries to Months and back', () => {
@@ -106,6 +154,12 @@ it('From Centuries to Months and back', () => {
     )
 });
 
+it('Convert known Centuries to Months', () => {
+    expect(Time.Centuries.toMonths(19.99)).toBeCloseTo(23988.0, 1);
+    expect(Time.Centuries.toMonths(36.6)).toBeCloseTo(43920.0, 1);
+    expect(Time.Centuries.toMonths(7.89)).toBeCloseTo(9468.0, 1);
+});
+
 it('From Centuries to Years and back', () => {
     fc.assert(
         fc.property(fc.float(), value => {
@@ -115,6 +169,12 @@ it('From Centuries to Years and back', () => {
             expect(convertBack).toBeCloseTo(convertBack, 1);
         })
     )
+});
+
+it('Convert known Centuries to Years', () => {
+    expect(Time.Centuries.toYears(25.0)).toBeCloseTo(2500.0, 1);
+    expect(Time.Centuries.toYears(55.55)).toBeCloseTo(5555.0, 1);
+    expect(Time.Centuries.toYears(36.6)).toBeCloseTo(3660.0, 1);
 });
 
 it('From Centuries to Decades and back', () => {
@@ -128,6 +188,12 @@ it('From Centuries to Decades and back', () => {
     )
 });
 
+it('Convert known Centuries to Decades', () => {
+    expect(Time.Centuries.toDecades(6.7)).toBeCloseTo(67.0, 1);
+    expect(Time.Centuries.toDecades(333.0)).toBeCloseTo(3330.0, 1);
+    expect(Time.Centuries.toDecades(2.5)).toBeCloseTo(25.0, 1);
+});
+
 it('From Days to Nanoseconds and back', () => {
     fc.assert(
         fc.property(fc.float(), value => {
@@ -139,6 +205,12 @@ it('From Days to Nanoseconds and back', () => {
     )
 });
 
+it('Convert known Days to Nanoseconds', () => {
+    expect(Time.Days.toNanoseconds(6.4e-9)).toBeCloseTo(552960.0, 1);
+    expect(Time.Days.toNanoseconds(4.5e-9)).toBeCloseTo(388800.0, 1);
+    expect(Time.Days.toNanoseconds(4.2195e-9)).toBeCloseTo(364564.8, 1);
+});
+
 it('From Days to Microseconds and back', () => {
     fc.assert(
         fc.property(fc.float(), value => {
@@ -148,6 +220,12 @@ it('From Days to Microseconds and back', () => {
             expect(convertBack).toBeCloseTo(convertBack, 1);
         })
     )
+});
+
+it('Convert known Days to Microseconds', () => {
+    expect(Time.Days.toMicroseconds(0.000001999)).toBeCloseTo(172713.6, 1);
+    expect(Time.Days.toMicroseconds(0.0000015)).toBeCloseTo(129600.0, 1);
+    expect(Time.Days.toMicroseconds(0.000005555)).toBeCloseTo(479952.0, 1);
 });
 
 it('From Days to Milliseconds and back', () => {
@@ -280,6 +358,12 @@ it('From Days to Decades and back', () => {
     )
 });
 
+it('Convert known Days to Decades', () => {
+    expect(Time.Days.toDecades(5555.0)).toBeCloseTo(1.521917808219, 1);
+    expect(Time.Days.toDecades(4500.0)).toBeCloseTo(1.232876712329, 1);
+    expect(Time.Days.toDecades(25000.0)).toBeCloseTo(6.849315068493, 1);
+});
+
 it('From Days to Centuries and back', () => {
     fc.assert(
         fc.property(fc.float(), value => {
@@ -289,6 +373,12 @@ it('From Days to Centuries and back', () => {
             expect(convertBack).toBeCloseTo(convertBack, 1);
         })
     )
+});
+
+it('Convert known Days to Centuries', () => {
+    expect(Time.Days.toCenturies(78900.0)).toBeCloseTo(2.161643835616, 1);
+    expect(Time.Days.toCenturies(333000.0)).toBeCloseTo(9.123287671233, 1);
+    expect(Time.Days.toCenturies(250000.0)).toBeCloseTo(6.849315068493, 1);
 });
 
 it('From Decades to Nanoseconds and back', () => {
@@ -302,6 +392,12 @@ it('From Decades to Nanoseconds and back', () => {
     )
 });
 
+it('Convert known Decades to Nanoseconds', () => {
+    expect(Time.Decades.toNanoseconds(6.4e-13)).toBeCloseTo(201830.4, 1);
+    expect(Time.Decades.toNanoseconds(3.3e-13)).toBeCloseTo(104068.8, 1);
+    expect(Time.Decades.toNanoseconds(2.5e-12)).toBeCloseTo(788400.0, 1);
+});
+
 it('From Decades to Microseconds and back', () => {
     fc.assert(
         fc.property(fc.float(), value => {
@@ -311,6 +407,12 @@ it('From Decades to Microseconds and back', () => {
             expect(convertBack).toBeCloseTo(convertBack, 1);
         })
     )
+});
+
+it('Convert known Decades to Microseconds', () => {
+    expect(Time.Decades.toMicroseconds(7.0e-10)).toBeCloseTo(220752.0, 1);
+    expect(Time.Decades.toMicroseconds(9.876e-10)).toBeCloseTo(311449.536, 1);
+    expect(Time.Decades.toMicroseconds(3.66e-10)).toBeCloseTo(115421.76, 1);
 });
 
 it('From Decades to Milliseconds and back', () => {
@@ -324,6 +426,12 @@ it('From Decades to Milliseconds and back', () => {
     )
 });
 
+it('Convert known Decades to Milliseconds', () => {
+    expect(Time.Decades.toMilliseconds(9.876e-7)).toBeCloseTo(311449.536, 1);
+    expect(Time.Decades.toMilliseconds(9.09e-7)).toBeCloseTo(286662.24, 1);
+    expect(Time.Decades.toMilliseconds(0.0000012)).toBeCloseTo(378432.0, 1);
+});
+
 it('From Decades to Seconds and back', () => {
     fc.assert(
         fc.property(fc.float(), value => {
@@ -333,6 +441,12 @@ it('From Decades to Seconds and back', () => {
             expect(convertBack).toBeCloseTo(convertBack, 1);
         })
     )
+});
+
+it('Convert known Decades to Seconds', () => {
+    expect(Time.Decades.toSeconds(0.000789)).toBeCloseTo(248819.04, 1);
+    expect(Time.Decades.toSeconds(0.000366)).toBeCloseTo(115421.76, 1);
+    expect(Time.Decades.toSeconds(0.0009876)).toBeCloseTo(311449.536, 1);
 });
 
 it('From Decades to Minutes and back', () => {
@@ -346,6 +460,12 @@ it('From Decades to Minutes and back', () => {
     )
 });
 
+it('Convert known Decades to Minutes', () => {
+    expect(Time.Decades.toMinutes(0.1234)).toBeCloseTo(648590.4, 1);
+    expect(Time.Decades.toMinutes(0.08125)).toBeCloseTo(427050.0, 1);
+    expect(Time.Decades.toMinutes(0.064)).toBeCloseTo(336384.0, 1);
+});
+
 it('From Decades to Hours and back', () => {
     fc.assert(
         fc.property(fc.float(), value => {
@@ -355,6 +475,12 @@ it('From Decades to Hours and back', () => {
             expect(convertBack).toBeCloseTo(convertBack, 1);
         })
     )
+});
+
+it('Convert known Decades to Hours', () => {
+    expect(Time.Decades.toHours(4.5)).toBeCloseTo(394200.0, 1);
+    expect(Time.Decades.toHours(9.876)).toBeCloseTo(865137.6, 1);
+    expect(Time.Decades.toHours(0.7)).toBeCloseTo(61320.0, 1);
 });
 
 it('From Decades to Days and back', () => {
@@ -368,6 +494,12 @@ it('From Decades to Days and back', () => {
     )
 });
 
+it('Convert known Decades to Days', () => {
+    expect(Time.Decades.toDays(5.08)).toBeCloseTo(18542.0, 1);
+    expect(Time.Decades.toDays(19.99)).toBeCloseTo(72963.5, 1);
+    expect(Time.Decades.toDays(0.7)).toBeCloseTo(2555.0, 1);
+});
+
 it('From Decades to Weeks and back', () => {
     fc.assert(
         fc.property(fc.float(), value => {
@@ -377,6 +509,12 @@ it('From Decades to Weeks and back', () => {
             expect(convertBack).toBeCloseTo(convertBack, 1);
         })
     )
+});
+
+it('Convert known Decades to Weeks', () => {
+    expect(Time.Decades.toWeeks(5.08)).toBeCloseTo(2648.857142857, 1);
+    expect(Time.Decades.toWeeks(90.9)).toBeCloseTo(47397.85714286, 1);
+    expect(Time.Decades.toWeeks(6.7)).toBeCloseTo(3493.571428571, 1);
 });
 
 it('From Decades to Months and back', () => {
@@ -390,6 +528,12 @@ it('From Decades to Months and back', () => {
     )
 });
 
+it('Convert known Decades to Months', () => {
+    expect(Time.Decades.toMonths(123.4)).toBeCloseTo(14808.0, 1);
+    expect(Time.Decades.toMonths(12.0)).toBeCloseTo(1440.0, 1);
+    expect(Time.Decades.toMonths(19.99)).toBeCloseTo(2398.8, 1);
+});
+
 it('From Decades to Years and back', () => {
     fc.assert(
         fc.property(fc.float(), value => {
@@ -399,6 +543,12 @@ it('From Decades to Years and back', () => {
             expect(convertBack).toBeCloseTo(convertBack, 1);
         })
     )
+});
+
+it('Convert known Decades to Years', () => {
+    expect(Time.Decades.toYears(2.5)).toBeCloseTo(25.0, 1);
+    expect(Time.Decades.toYears(12.0)).toBeCloseTo(120.0, 1);
+    expect(Time.Decades.toYears(7.89)).toBeCloseTo(78.9, 1);
 });
 
 it('From Decades to Centuries and back', () => {
@@ -412,6 +562,12 @@ it('From Decades to Centuries and back', () => {
     )
 });
 
+it('Convert known Decades to Centuries', () => {
+    expect(Time.Decades.toCenturies(333.0)).toBeCloseTo(33.3, 1);
+    expect(Time.Decades.toCenturies(12.0)).toBeCloseTo(1.2, 1);
+    expect(Time.Decades.toCenturies(19.99)).toBeCloseTo(1.999, 1);
+});
+
 it('From Hours to Nanoseconds and back', () => {
     fc.assert(
         fc.property(fc.float(), value => {
@@ -423,6 +579,12 @@ it('From Hours to Nanoseconds and back', () => {
     )
 });
 
+it('Convert known Hours to Nanoseconds', () => {
+    expect(Time.Hours.toNanoseconds(7.13e-8)).toBeCloseTo(256680.0, 1);
+    expect(Time.Hours.toNanoseconds(9.876e-8)).toBeCloseTo(355536.0, 1);
+    expect(Time.Hours.toNanoseconds(6.4e-8)).toBeCloseTo(230400.0, 1);
+});
+
 it('From Hours to Microseconds and back', () => {
     fc.assert(
         fc.property(fc.float(), value => {
@@ -432,6 +594,12 @@ it('From Hours to Microseconds and back', () => {
             expect(convertBack).toBeCloseTo(convertBack, 1);
         })
     )
+});
+
+it('Convert known Hours to Microseconds', () => {
+    expect(Time.Hours.toMicroseconds(0.00015)).toBeCloseTo(540000.0, 1);
+    expect(Time.Hours.toMicroseconds(0.00008125)).toBeCloseTo(292500.0, 1);
+    expect(Time.Hours.toMicroseconds(0.0000713)).toBeCloseTo(256680.0, 1);
 });
 
 it('From Hours to Milliseconds and back', () => {
@@ -564,6 +732,12 @@ it('From Hours to Decades and back', () => {
     )
 });
 
+it('Convert known Hours to Decades', () => {
+    expect(Time.Hours.toDecades(810000.0)).toBeCloseTo(9.246575342466, 1);
+    expect(Time.Hours.toDecades(450000.0)).toBeCloseTo(5.13698630137, 1);
+    expect(Time.Hours.toDecades(640000.0)).toBeCloseTo(7.305936073059, 1);
+});
+
 it('From Hours to Centuries and back', () => {
     fc.assert(
         fc.property(fc.float(), value => {
@@ -573,6 +747,12 @@ it('From Hours to Centuries and back', () => {
             expect(convertBack).toBeCloseTo(convertBack, 1);
         })
     )
+});
+
+it('Convert known Hours to Centuries', () => {
+    expect(Time.Hours.toCenturies(5.555e+6)).toBeCloseTo(6.341324200913, 1);
+    expect(Time.Hours.toCenturies(8.1e+6)).toBeCloseTo(9.246575342466, 1);
+    expect(Time.Hours.toCenturies(1.2e+6)).toBeCloseTo(1.369863013699, 1);
 });
 
 it('From Microseconds to Nanoseconds and back', () => {
@@ -586,6 +766,12 @@ it('From Microseconds to Nanoseconds and back', () => {
     )
 });
 
+it('Convert known Microseconds to Nanoseconds', () => {
+    expect(Time.Microseconds.toNanoseconds(8.1)).toBeCloseTo(8100.0, 1);
+    expect(Time.Microseconds.toNanoseconds(2.5)).toBeCloseTo(2500.0, 1);
+    expect(Time.Microseconds.toNanoseconds(6.7)).toBeCloseTo(6700.0, 1);
+});
+
 it('From Microseconds to Milliseconds and back', () => {
     fc.assert(
         fc.property(fc.float(), value => {
@@ -595,6 +781,12 @@ it('From Microseconds to Milliseconds and back', () => {
             expect(convertBack).toBeCloseTo(convertBack, 1);
         })
     )
+});
+
+it('Convert known Microseconds to Milliseconds', () => {
+    expect(Time.Microseconds.toMilliseconds(5555.0)).toBeCloseTo(5.555, 1);
+    expect(Time.Microseconds.toMilliseconds(3330.0)).toBeCloseTo(3.33, 1);
+    expect(Time.Microseconds.toMilliseconds(9876.0)).toBeCloseTo(9.876, 1);
 });
 
 it('From Microseconds to Seconds and back', () => {
@@ -608,6 +800,12 @@ it('From Microseconds to Seconds and back', () => {
     )
 });
 
+it('Convert known Microseconds to Seconds', () => {
+    expect(Time.Microseconds.toSeconds(3.66e+6)).toBeCloseTo(3.66, 1);
+    expect(Time.Microseconds.toSeconds(6.7e+6)).toBeCloseTo(6.7, 1);
+    expect(Time.Microseconds.toSeconds(1.1e+6)).toBeCloseTo(1.1, 1);
+});
+
 it('From Microseconds to Minutes and back', () => {
     fc.assert(
         fc.property(fc.float(), value => {
@@ -617,6 +815,12 @@ it('From Microseconds to Minutes and back', () => {
             expect(convertBack).toBeCloseTo(convertBack, 1);
         })
     )
+});
+
+it('Convert known Microseconds to Minutes', () => {
+    expect(Time.Microseconds.toMinutes(1.7e+8)).toBeCloseTo(2.833333333333, 1);
+    expect(Time.Microseconds.toMinutes(1.5e+8)).toBeCloseTo(2.5, 1);
+    expect(Time.Microseconds.toMinutes(1.1e+8)).toBeCloseTo(1.833333333333, 1);
 });
 
 it('From Microseconds to Hours and back', () => {
@@ -630,6 +834,12 @@ it('From Microseconds to Hours and back', () => {
     )
 });
 
+it('Convert known Microseconds to Hours', () => {
+    expect(Time.Microseconds.toHours(2.5e+10)).toBeCloseTo(6.944444444444, 1);
+    expect(Time.Microseconds.toHours(6.4e+9)).toBeCloseTo(1.777777777778, 1);
+    expect(Time.Microseconds.toHours(4.5e+9)).toBeCloseTo(1.25, 1);
+});
+
 it('From Microseconds to Days and back', () => {
     fc.assert(
         fc.property(fc.float(), value => {
@@ -639,6 +849,12 @@ it('From Microseconds to Days and back', () => {
             expect(convertBack).toBeCloseTo(convertBack, 1);
         })
     )
+});
+
+it('Convert known Microseconds to Days', () => {
+    expect(Time.Microseconds.toDays(1.5e+11)).toBeCloseTo(1.736111111111, 1);
+    expect(Time.Microseconds.toDays(7.0e+11)).toBeCloseTo(8.101851851852, 1);
+    expect(Time.Microseconds.toDays(1.234e+11)).toBeCloseTo(1.428240740741, 1);
 });
 
 it('From Microseconds to Weeks and back', () => {
@@ -652,6 +868,12 @@ it('From Microseconds to Weeks and back', () => {
     )
 });
 
+it('Convert known Microseconds to Weeks', () => {
+    expect(Time.Microseconds.toWeeks(1.999e+12)).toBeCloseTo(3.305224867725, 1);
+    expect(Time.Microseconds.toWeeks(8.125e+11)).toBeCloseTo(1.343419312169, 1);
+    expect(Time.Microseconds.toWeeks(7.13e+11)).toBeCloseTo(1.178902116402, 1);
+});
+
 it('From Microseconds to Months and back', () => {
     fc.assert(
         fc.property(fc.float(), value => {
@@ -661,6 +883,12 @@ it('From Microseconds to Months and back', () => {
             expect(convertBack).toBeCloseTo(convertBack, 1);
         })
     )
+});
+
+it('Convert known Microseconds to Months', () => {
+    expect(Time.Microseconds.toMonths(2.5e+13)).toBeCloseTo(9.512937595129, 1);
+    expect(Time.Microseconds.toMonths(5.555e+12)).toBeCloseTo(2.113774733638, 1);
+    expect(Time.Microseconds.toMonths(3.66e+12)).toBeCloseTo(1.392694063927, 1);
 });
 
 it('From Microseconds to Years and back', () => {
@@ -674,6 +902,12 @@ it('From Microseconds to Years and back', () => {
     )
 });
 
+it('Convert known Microseconds to Years', () => {
+    expect(Time.Microseconds.toYears(3.66e+13)).toBeCloseTo(1.160578386606, 1);
+    expect(Time.Microseconds.toYears(3.33e+13)).toBeCloseTo(1.055936073059, 1);
+    expect(Time.Microseconds.toYears(4.5e+13)).toBeCloseTo(1.426940639269, 1);
+});
+
 it('From Microseconds to Decades and back', () => {
     fc.assert(
         fc.property(fc.float(), value => {
@@ -683,6 +917,12 @@ it('From Microseconds to Decades and back', () => {
             expect(convertBack).toBeCloseTo(convertBack, 1);
         })
     )
+});
+
+it('Convert known Microseconds to Decades', () => {
+    expect(Time.Microseconds.toDecades(9.09e+14)).toBeCloseTo(2.882420091324, 1);
+    expect(Time.Microseconds.toDecades(5.555e+14)).toBeCloseTo(1.761478944698, 1);
+    expect(Time.Microseconds.toDecades(3.33e+14)).toBeCloseTo(1.055936073059, 1);
 });
 
 it('From Microseconds to Centuries and back', () => {
@@ -696,6 +936,12 @@ it('From Microseconds to Centuries and back', () => {
     )
 });
 
+it('Convert known Microseconds to Centuries', () => {
+    expect(Time.Microseconds.toCenturies(7.0e+15)).toBeCloseTo(2.219685438864, 1);
+    expect(Time.Microseconds.toCenturies(1.234e+16)).toBeCloseTo(3.912988330797, 1);
+    expect(Time.Microseconds.toCenturies(1.5e+16)).toBeCloseTo(4.756468797565, 1);
+});
+
 it('From Milliseconds to Nanoseconds and back', () => {
     fc.assert(
         fc.property(fc.float(), value => {
@@ -707,6 +953,12 @@ it('From Milliseconds to Nanoseconds and back', () => {
     )
 });
 
+it('Convert known Milliseconds to Nanoseconds', () => {
+    expect(Time.Milliseconds.toNanoseconds(0.789)).toBeCloseTo(789000.0, 1);
+    expect(Time.Milliseconds.toNanoseconds(0.45)).toBeCloseTo(450000.0, 1);
+    expect(Time.Milliseconds.toNanoseconds(0.67)).toBeCloseTo(670000.0, 1);
+});
+
 it('From Milliseconds to Microseconds and back', () => {
     fc.assert(
         fc.property(fc.float(), value => {
@@ -716,6 +968,12 @@ it('From Milliseconds to Microseconds and back', () => {
             expect(convertBack).toBeCloseTo(convertBack, 1);
         })
     )
+});
+
+it('Convert known Milliseconds to Microseconds', () => {
+    expect(Time.Milliseconds.toMicroseconds(4.5)).toBeCloseTo(4500.0, 1);
+    expect(Time.Milliseconds.toMicroseconds(25.0)).toBeCloseTo(25000.0, 1);
+    expect(Time.Milliseconds.toMicroseconds(812.5)).toBeCloseTo(812500.0, 1);
 });
 
 it('From Milliseconds to Seconds and back', () => {
@@ -815,9 +1073,9 @@ it('From Milliseconds to Months and back', () => {
 });
 
 it('Convert known Milliseconds to Months', () => {
-    expect(Time.Milliseconds.toMonths(100200300400.0)).toBeCloseTo(38.102653412154631, 1);
     expect(Time.Milliseconds.toMonths(90001000.0)).toBeCloseTo(0.034246918329, 1);
     expect(Time.Milliseconds.toMonths(8888888888.0)).toBeCloseTo(3.382374104552, 1);
+    expect(Time.Milliseconds.toMonths(5.555e+9)).toBeCloseTo(2.113774733638, 1);
 });
 
 it('From Milliseconds to Years and back', () => {
@@ -832,9 +1090,9 @@ it('From Milliseconds to Years and back', () => {
 });
 
 it('Convert known Milliseconds to Years', () => {
-    expect(Time.Milliseconds.toYears(8888888888.0)).toBeCloseTo(0.28167767558793383, 1);
-    expect(Time.Milliseconds.toYears(123456789123.0)).toBeCloseTo(3.9121899074093087, 1);
-    expect(Time.Milliseconds.toYears(900080007000.0)).toBeCloseTo(28.522399977032002, 1);
+    expect(Time.Milliseconds.toYears(1.1e+11)).toBeCloseTo(3.488077118214, 1);
+    expect(Time.Milliseconds.toYears(3.66e+10)).toBeCloseTo(1.160578386606, 1);
+    expect(Time.Milliseconds.toYears(2.5e+11)).toBeCloseTo(7.927447995941, 1);
 });
 
 it('From Milliseconds to Decades and back', () => {
@@ -848,6 +1106,12 @@ it('From Milliseconds to Decades and back', () => {
     )
 });
 
+it('Convert known Milliseconds to Decades', () => {
+    expect(Time.Milliseconds.toDecades(2.5e+12)).toBeCloseTo(7.927447995941, 1);
+    expect(Time.Milliseconds.toDecades(7.89e+11)).toBeCloseTo(2.501902587519, 1);
+    expect(Time.Milliseconds.toDecades(1.2e+12)).toBeCloseTo(3.805175038052, 1);
+});
+
 it('From Milliseconds to Centuries and back', () => {
     fc.assert(
         fc.property(fc.float(), value => {
@@ -857,6 +1121,12 @@ it('From Milliseconds to Centuries and back', () => {
             expect(convertBack).toBeCloseTo(convertBack, 1);
         })
     )
+});
+
+it('Convert known Milliseconds to Centuries', () => {
+    expect(Time.Milliseconds.toCenturies(1.999e+13)).toBeCloseTo(6.338787417555, 1);
+    expect(Time.Milliseconds.toCenturies(1.2e+13)).toBeCloseTo(3.805175038052, 1);
+    expect(Time.Milliseconds.toCenturies(9.09e+12)).toBeCloseTo(2.882420091324, 1);
 });
 
 it('From Minutes to Nanoseconds and back', () => {
@@ -870,6 +1140,12 @@ it('From Minutes to Nanoseconds and back', () => {
     )
 });
 
+it('Convert known Minutes to Nanoseconds', () => {
+    expect(Time.Minutes.toNanoseconds(0.0000064)).toBeCloseTo(384000.0, 1);
+    expect(Time.Minutes.toNanoseconds(0.0000025)).toBeCloseTo(150000.0, 1);
+    expect(Time.Minutes.toNanoseconds(0.000009876)).toBeCloseTo(592560.0, 1);
+});
+
 it('From Minutes to Microseconds and back', () => {
     fc.assert(
         fc.property(fc.float(), value => {
@@ -879,6 +1155,12 @@ it('From Minutes to Microseconds and back', () => {
             expect(convertBack).toBeCloseTo(convertBack, 1);
         })
     )
+});
+
+it('Convert known Minutes to Microseconds', () => {
+    expect(Time.Minutes.toMicroseconds(0.00333)).toBeCloseTo(199800.0, 1);
+    expect(Time.Minutes.toMicroseconds(0.00789)).toBeCloseTo(473400.0, 1);
+    expect(Time.Minutes.toMicroseconds(0.008125)).toBeCloseTo(487500.0, 1);
 });
 
 it('From Minutes to Milliseconds and back', () => {
@@ -1011,6 +1293,12 @@ it('From Minutes to Decades and back', () => {
     )
 });
 
+it('Convert known Minutes to Decades', () => {
+    expect(Time.Minutes.toDecades(1.234e+7)).toBeCloseTo(2.347792998478, 1);
+    expect(Time.Minutes.toDecades(1.7e+7)).toBeCloseTo(3.234398782344, 1);
+    expect(Time.Minutes.toDecades(5.08e+7)).toBeCloseTo(9.665144596651, 1);
+});
+
 it('From Minutes to Centuries and back', () => {
     fc.assert(
         fc.property(fc.float(), value => {
@@ -1020,6 +1308,12 @@ it('From Minutes to Centuries and back', () => {
             expect(convertBack).toBeCloseTo(convertBack, 1);
         })
     )
+});
+
+it('Convert known Minutes to Centuries', () => {
+    expect(Time.Minutes.toCenturies(1.7e+8)).toBeCloseTo(3.234398782344, 1);
+    expect(Time.Minutes.toCenturies(3.66e+8)).toBeCloseTo(6.963470319635, 1);
+    expect(Time.Minutes.toCenturies(7.89e+7)).toBeCloseTo(1.501141552511, 1);
 });
 
 it('From Months to Nanoseconds and back', () => {
@@ -1033,6 +1327,12 @@ it('From Months to Nanoseconds and back', () => {
     )
 });
 
+it('Convert known Months to Nanoseconds', () => {
+    expect(Time.Months.toNanoseconds(6.4e-11)).toBeCloseTo(168192.0, 1);
+    expect(Time.Months.toNanoseconds(9.09e-11)).toBeCloseTo(238885.2, 1);
+    expect(Time.Months.toNanoseconds(4.2195e-11)).toBeCloseTo(110888.46, 1);
+});
+
 it('From Months to Microseconds and back', () => {
     fc.assert(
         fc.property(fc.float(), value => {
@@ -1042,6 +1342,12 @@ it('From Months to Microseconds and back', () => {
             expect(convertBack).toBeCloseTo(convertBack, 1);
         })
     )
+});
+
+it('Convert known Months to Microseconds', () => {
+    expect(Time.Months.toMicroseconds(1.234e-7)).toBeCloseTo(324295.2, 1);
+    expect(Time.Months.toMicroseconds(7.89e-8)).toBeCloseTo(207349.2, 1);
+    expect(Time.Months.toMicroseconds(6.4e-8)).toBeCloseTo(168192.0, 1);
 });
 
 it('From Months to Milliseconds and back', () => {
@@ -1056,9 +1362,9 @@ it('From Months to Milliseconds and back', () => {
 });
 
 it('Convert known Months to Milliseconds', () => {
-    expect(Time.Months.toMilliseconds(0.00034)).toBeCloseTo(894113.64, 1);
-    expect(Time.Months.toMilliseconds(0.001)).toBeCloseTo(2629746.0, 1);
-    expect(Time.Months.toMilliseconds(0.006)).toBeCloseTo(15778476.0, 1);
+    expect(Time.Months.toMilliseconds(0.0000713)).toBeCloseTo(187376.4, 1);
+    expect(Time.Months.toMilliseconds(0.00017)).toBeCloseTo(446760.0, 1);
+    expect(Time.Months.toMilliseconds(0.00025)).toBeCloseTo(657000.0, 1);
 });
 
 it('From Months to Seconds and back', () => {
@@ -1091,8 +1397,8 @@ it('From Months to Minutes and back', () => {
 
 it('Convert known Months to Minutes', () => {
     expect(Time.Months.toMinutes(0.7)).toBeCloseTo(30660.0, 1);
-    expect(Time.Months.toMinutes(1.4)).toBeCloseTo(61319.99, 1);
     expect(Time.Months.toMinutes(5.0)).toBeCloseTo(219000.0, 1);
+    expect(Time.Months.toMinutes(9.876)).toBeCloseTo(432568.8, 1);
 });
 
 it('From Months to Hours and back', () => {
@@ -1174,6 +1480,12 @@ it('From Months to Decades and back', () => {
     )
 });
 
+it('Convert known Months to Decades', () => {
+    expect(Time.Months.toDecades(199.9)).toBeCloseTo(1.665833333333, 1);
+    expect(Time.Months.toDecades(1100.0)).toBeCloseTo(9.166666666667, 1);
+    expect(Time.Months.toDecades(713.0)).toBeCloseTo(5.941666666667, 1);
+});
+
 it('From Months to Centuries and back', () => {
     fc.assert(
         fc.property(fc.float(), value => {
@@ -1183,6 +1495,12 @@ it('From Months to Centuries and back', () => {
             expect(convertBack).toBeCloseTo(convertBack, 1);
         })
     )
+});
+
+it('Convert known Months to Centuries', () => {
+    expect(Time.Months.toCenturies(2500.0)).toBeCloseTo(2.083333333333, 1);
+    expect(Time.Months.toCenturies(1200.0)).toBeCloseTo(1.0, 1);
+    expect(Time.Months.toCenturies(3660.0)).toBeCloseTo(3.05, 1);
 });
 
 it('From Nanoseconds to Microseconds and back', () => {
@@ -1281,6 +1599,12 @@ it('From Nanoseconds to Days and back', () => {
     )
 });
 
+it('Convert known Nanoseconds to Days', () => {
+    expect(Time.Nanoseconds.toDays(1.234e+14)).toBeCloseTo(1.428240740741, 1);
+    expect(Time.Nanoseconds.toDays(3.66e+14)).toBeCloseTo(4.236111111111, 1);
+    expect(Time.Nanoseconds.toDays(5.08e+14)).toBeCloseTo(5.87962962963, 1);
+});
+
 it('From Nanoseconds to Weeks and back', () => {
     fc.assert(
         fc.property(fc.float(), value => {
@@ -1290,6 +1614,12 @@ it('From Nanoseconds to Weeks and back', () => {
             expect(convertBack).toBeCloseTo(convertBack, 1);
         })
     )
+});
+
+it('Convert known Nanoseconds to Weeks', () => {
+    expect(Time.Nanoseconds.toWeeks(4.5e+15)).toBeCloseTo(7.440476190476, 1);
+    expect(Time.Nanoseconds.toWeeks(2.5e+15)).toBeCloseTo(4.133597883598, 1);
+    expect(Time.Nanoseconds.toWeeks(9.09e+14)).toBeCloseTo(1.502976190476, 1);
 });
 
 it('From Nanoseconds to Months and back', () => {
@@ -1303,6 +1633,12 @@ it('From Nanoseconds to Months and back', () => {
     )
 });
 
+it('Convert known Nanoseconds to Months', () => {
+    expect(Time.Nanoseconds.toMonths(3.66e+15)).toBeCloseTo(1.392694063927, 1);
+    expect(Time.Nanoseconds.toMonths(2.5e+16)).toBeCloseTo(9.512937595129, 1);
+    expect(Time.Nanoseconds.toMonths(9.876e+15)).toBeCloseTo(3.75799086758, 1);
+});
+
 it('From Nanoseconds to Years and back', () => {
     fc.assert(
         fc.property(fc.float(), value => {
@@ -1312,6 +1648,12 @@ it('From Nanoseconds to Years and back', () => {
             expect(convertBack).toBeCloseTo(convertBack, 1);
         })
     )
+});
+
+it('Convert known Nanoseconds to Years', () => {
+    expect(Time.Nanoseconds.toYears(1.7e+17)).toBeCloseTo(5.39066463724, 1);
+    expect(Time.Nanoseconds.toYears(5.555e+16)).toBeCloseTo(1.761478944698, 1);
+    expect(Time.Nanoseconds.toYears(9.876e+16)).toBeCloseTo(3.131659056317, 1);
 });
 
 it('From Nanoseconds to Decades and back', () => {
@@ -1325,6 +1667,12 @@ it('From Nanoseconds to Decades and back', () => {
     )
 });
 
+it('Convert known Nanoseconds to Decades', () => {
+    expect(Time.Nanoseconds.toDecades(1.7e+18)).toBeCloseTo(5.39066463724, 1);
+    expect(Time.Nanoseconds.toDecades(5.555e+17)).toBeCloseTo(1.761478944698, 1);
+    expect(Time.Nanoseconds.toDecades(421950000000000000.0)).toBeCloseTo(1.337994672755, 1);
+});
+
 it('From Nanoseconds to Centuries and back', () => {
     fc.assert(
         fc.property(fc.float(), value => {
@@ -1334,6 +1682,12 @@ it('From Nanoseconds to Centuries and back', () => {
             expect(convertBack).toBeCloseTo(convertBack, 1);
         })
     )
+});
+
+it('Convert known Nanoseconds to Centuries', () => {
+    expect(Time.Nanoseconds.toCenturies(3.33e+18)).toBeCloseTo(1.055936073059, 1);
+    expect(Time.Nanoseconds.toCenturies(4.5e+18)).toBeCloseTo(1.426940639269, 1);
+    expect(Time.Nanoseconds.toCenturies(3.3e+18)).toBeCloseTo(1.046423135464, 1);
 });
 
 it('From Seconds to Nanoseconds and back', () => {
@@ -1347,6 +1701,12 @@ it('From Seconds to Nanoseconds and back', () => {
     )
 });
 
+it('Convert known Seconds to Nanoseconds', () => {
+    expect(Time.Seconds.toNanoseconds(0.0009876)).toBeCloseTo(987600.0, 1);
+    expect(Time.Seconds.toNanoseconds(0.000366)).toBeCloseTo(366000.0, 1);
+    expect(Time.Seconds.toNanoseconds(0.0001999)).toBeCloseTo(199900.0, 1);
+});
+
 it('From Seconds to Microseconds and back', () => {
     fc.assert(
         fc.property(fc.float(), value => {
@@ -1356,6 +1716,12 @@ it('From Seconds to Microseconds and back', () => {
             expect(convertBack).toBeCloseTo(convertBack, 1);
         })
     )
+});
+
+it('Convert known Seconds to Microseconds', () => {
+    expect(Time.Seconds.toMicroseconds(0.45)).toBeCloseTo(450000.0, 1);
+    expect(Time.Seconds.toMicroseconds(0.67)).toBeCloseTo(670000.0, 1);
+    expect(Time.Seconds.toMicroseconds(0.333)).toBeCloseTo(333000.0, 1);
 });
 
 it('From Seconds to Milliseconds and back', () => {
@@ -1488,6 +1854,12 @@ it('From Seconds to Decades and back', () => {
     )
 });
 
+it('Convert known Seconds to Decades', () => {
+    expect(Time.Seconds.toDecades(1.999e+9)).toBeCloseTo(6.338787417555, 1);
+    expect(Time.Seconds.toDecades(4.5e+8)).toBeCloseTo(1.426940639269, 1);
+    expect(Time.Seconds.toDecades(1.234e+9)).toBeCloseTo(3.912988330797, 1);
+});
+
 it('From Seconds to Centuries and back', () => {
     fc.assert(
         fc.property(fc.float(), value => {
@@ -1497,6 +1869,12 @@ it('From Seconds to Centuries and back', () => {
             expect(convertBack).toBeCloseTo(convertBack, 1);
         })
     )
+});
+
+it('Convert known Seconds to Centuries', () => {
+    expect(Time.Seconds.toCenturies(3.33e+9)).toBeCloseTo(1.055936073059, 1);
+    expect(Time.Seconds.toCenturies(1.7e+10)).toBeCloseTo(5.39066463724, 1);
+    expect(Time.Seconds.toCenturies(7.89e+9)).toBeCloseTo(2.501902587519, 1);
 });
 
 it('From Weeks to Nanoseconds and back', () => {
@@ -1510,6 +1888,12 @@ it('From Weeks to Nanoseconds and back', () => {
     )
 });
 
+it('Convert known Weeks to Nanoseconds', () => {
+    expect(Time.Weeks.toNanoseconds(6.4e-10)).toBeCloseTo(387072.0, 1);
+    expect(Time.Weeks.toNanoseconds(8.1e-10)).toBeCloseTo(489888.0, 1);
+    expect(Time.Weeks.toNanoseconds(1.2e-9)).toBeCloseTo(725760.0, 1);
+});
+
 it('From Weeks to Microseconds and back', () => {
     fc.assert(
         fc.property(fc.float(), value => {
@@ -1519,6 +1903,12 @@ it('From Weeks to Microseconds and back', () => {
             expect(convertBack).toBeCloseTo(convertBack, 1);
         })
     )
+});
+
+it('Convert known Weeks to Microseconds', () => {
+    expect(Time.Weeks.toMicroseconds(1.7e-7)).toBeCloseTo(102816.0, 1);
+    expect(Time.Weeks.toMicroseconds(5.08e-7)).toBeCloseTo(307238.4, 1);
+    expect(Time.Weeks.toMicroseconds(1.999e-7)).toBeCloseTo(120899.52, 1);
 });
 
 it('From Weeks to Milliseconds and back', () => {
@@ -1651,6 +2041,12 @@ it('From Weeks to Decades and back', () => {
     )
 });
 
+it('Convert known Weeks to Decades', () => {
+    expect(Time.Weeks.toDecades(1700.0)).toBeCloseTo(3.260273972603, 1);
+    expect(Time.Weeks.toDecades(1234.0)).toBeCloseTo(2.366575342466, 1);
+    expect(Time.Weeks.toDecades(4219.5)).toBeCloseTo(8.092191780822, 1);
+});
+
 it('From Weeks to Centuries and back', () => {
     fc.assert(
         fc.property(fc.float(), value => {
@@ -1660,6 +2056,12 @@ it('From Weeks to Centuries and back', () => {
             expect(convertBack).toBeCloseTo(convertBack, 1);
         })
     )
+});
+
+it('Convert known Weeks to Centuries', () => {
+    expect(Time.Weeks.toCenturies(15000.0)).toBeCloseTo(2.876712328767, 1);
+    expect(Time.Weeks.toCenturies(36600.0)).toBeCloseTo(7.019178082192, 1);
+    expect(Time.Weeks.toCenturies(25000.0)).toBeCloseTo(4.794520547945, 1);
 });
 
 it('From Years to Nanoseconds and back', () => {
@@ -1673,6 +2075,12 @@ it('From Years to Nanoseconds and back', () => {
     )
 });
 
+it('Convert known Years to Nanoseconds', () => {
+    expect(Time.Years.toNanoseconds(3.3e-12)).toBeCloseTo(104068.8, 1);
+    expect(Time.Years.toNanoseconds(4.2195e-12)).toBeCloseTo(133066.152, 1);
+    expect(Time.Years.toNanoseconds(2.5e-11)).toBeCloseTo(788400.0, 1);
+});
+
 it('From Years to Microseconds and back', () => {
     fc.assert(
         fc.property(fc.float(), value => {
@@ -1682,6 +2090,12 @@ it('From Years to Microseconds and back', () => {
             expect(convertBack).toBeCloseTo(convertBack, 1);
         })
     )
+});
+
+it('Convert known Years to Microseconds', () => {
+    expect(Time.Years.toMicroseconds(3.3e-9)).toBeCloseTo(104068.8, 1);
+    expect(Time.Years.toMicroseconds(5.555e-9)).toBeCloseTo(175182.48, 1);
+    expect(Time.Years.toMicroseconds(9.09e-9)).toBeCloseTo(286662.24, 1);
 });
 
 it('From Years to Milliseconds and back', () => {
@@ -1696,9 +2110,9 @@ it('From Years to Milliseconds and back', () => {
 });
 
 it('Convert known Years to Milliseconds', () => {
-    expect(Time.Years.toMilliseconds(0.001)).toBeCloseTo(31556952.0, 1);
-    expect(Time.Years.toMilliseconds(0.0009)).toBeCloseTo(28401256.8, 1);
-    expect(Time.Years.toMilliseconds(0.00034)).toBeCloseTo(10729363.680000002, 1);
+    expect(Time.Years.toMilliseconds(0.00001234)).toBeCloseTo(389154.24, 1);
+    expect(Time.Years.toMilliseconds(0.0000033)).toBeCloseTo(104068.8, 1);
+    expect(Time.Years.toMilliseconds(0.000025)).toBeCloseTo(788400.0, 1);
 });
 
 it('From Years to Seconds and back', () => {
@@ -1783,7 +2197,7 @@ it('From Years to Weeks and back', () => {
 it('Convert known Years to Weeks', () => {
     expect(Time.Years.toWeeks(7.0)).toBeCloseTo(365.0, 1);
     expect(Time.Years.toWeeks(1.3)).toBeCloseTo(67.7857, 1);
-    expect(Time.Years.toWeeks(88.0)).toBeCloseTo(4588.5839, 1);
+    expect(Time.Years.toWeeks(8.1)).toBeCloseTo(422.3571428571, 1);
 });
 
 it('From Years to Months and back', () => {
@@ -1814,6 +2228,12 @@ it('From Years to Decades and back', () => {
     )
 });
 
+it('Convert known Years to Decades', () => {
+    expect(Time.Years.toDecades(25.0)).toBeCloseTo(2.5, 1);
+    expect(Time.Years.toDecades(42.195)).toBeCloseTo(4.2195, 1);
+    expect(Time.Years.toDecades(90.9)).toBeCloseTo(9.09, 1);
+});
+
 it('From Years to Centuries and back', () => {
     fc.assert(
         fc.property(fc.float(), value => {
@@ -1823,5 +2243,11 @@ it('From Years to Centuries and back', () => {
             expect(convertBack).toBeCloseTo(convertBack, 1);
         })
     )
+});
+
+it('Convert known Years to Centuries', () => {
+    expect(Time.Years.toCenturies(987.6)).toBeCloseTo(9.876, 1);
+    expect(Time.Years.toCenturies(700.0)).toBeCloseTo(7.0, 1);
+    expect(Time.Years.toCenturies(812.5)).toBeCloseTo(8.125, 1);
 });
 

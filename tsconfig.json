@@ -10,5 +10,5 @@
     "forceConsistentCasingInFileNames": true,  /* Disallow inconsistently-cased references to the same file. */
     "rootDir": ".",
   },
-  "exclude": ["node_modules", "dist", "tests"]
+  "include": ["index.ts", "src"]
 }

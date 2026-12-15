@@ -103,7 +103,7 @@ export namespace Area {
 
 	export class SquareKilometres {
 		static toSquareMetres(value: number): number {
-			return value * 1e+6;
+			return value * 1.0e+6;
 		}
 		static toSquareMiles(value: number): number {
 			return value / 2.58999;
@@ -127,7 +127,7 @@ export namespace Area {
 
 	export class SquareMetres {
 		static toSquareKilometres(value: number): number {
-			return value / 1e+6;
+			return value / 1.0e+6;
 		}
 		static toSquareMiles(value: number): number {
 			return value / 2589988.10;

@@ -7,6 +7,176 @@
 import * as fc from 'fast-check';
 import { Mass } from '../src/Mass';
 
+it('From Atomic Mass Units to Milligrams and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = Mass.AtomicMassUnits.toMilligrams(value)
+            const convertBack = Mass.Milligrams.toAtomicMassUnits(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Atomic Mass Units to Milligrams', () => {
+    expect(Mass.AtomicMassUnits.toMilligrams(8.125e+20)).toBeCloseTo(1.349187993498, 1);
+    expect(Mass.AtomicMassUnits.toMilligrams(7.13e+20)).toBeCloseTo(1.18396435614, 1);
+    expect(Mass.AtomicMassUnits.toMilligrams(2.5e+21)).toBeCloseTo(4.1513476723, 1);
+});
+
+it('From Atomic Mass Units to Grams and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = Mass.AtomicMassUnits.toGrams(value)
+            const convertBack = Mass.Grams.toAtomicMassUnits(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Atomic Mass Units to Grams', () => {
+    expect(Mass.AtomicMassUnits.toGrams(9.09e+23)).toBeCloseTo(1.509430013648, 1);
+    expect(Mass.AtomicMassUnits.toGrams(2.5e+24)).toBeCloseTo(4.1513476723, 1);
+    expect(Mass.AtomicMassUnits.toGrams(4.5e+24)).toBeCloseTo(7.47242581014, 1);
+});
+
+it('From Atomic Mass Units to Kilograms and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = Mass.AtomicMassUnits.toKilograms(value)
+            const convertBack = Mass.Kilograms.toAtomicMassUnits(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Atomic Mass Units to Kilograms', () => {
+    expect(Mass.AtomicMassUnits.toKilograms(7.0e+26)).toBeCloseTo(1.162377348244, 1);
+    expect(Mass.AtomicMassUnits.toKilograms(5.08e+27)).toBeCloseTo(8.435538470114, 1);
+    expect(Mass.AtomicMassUnits.toKilograms(1.1e+27)).toBeCloseTo(1.826592975812, 1);
+});
+
+it('From Atomic Mass Units to Tonnes and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = Mass.AtomicMassUnits.toTonnes(value)
+            const convertBack = Mass.Tonnes.toAtomicMassUnits(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Atomic Mass Units to Tonnes', () => {
+    expect(Mass.AtomicMassUnits.toTonnes(3.3e+30)).toBeCloseTo(5.479778927436, 1);
+    expect(Mass.AtomicMassUnits.toTonnes(7.0e+29)).toBeCloseTo(1.162377348244, 1);
+    expect(Mass.AtomicMassUnits.toTonnes(3.66e+30)).toBeCloseTo(6.077572992247, 1);
+});
+
+it('From Atomic Mass Units to Ounces and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = Mass.AtomicMassUnits.toOunces(value)
+            const convertBack = Mass.Ounces.toAtomicMassUnits(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Atomic Mass Units to Ounces', () => {
+    expect(Mass.AtomicMassUnits.toOunces(4.2195e+25)).toBeCloseTo(2.471521150608, 1);
+    expect(Mass.AtomicMassUnits.toOunces(5.555e+25)).toBeCloseTo(3.253774141871, 1);
+    expect(Mass.AtomicMassUnits.toOunces(5.08e+25)).toBeCloseTo(2.97554863019, 1);
+});
+
+it('From Atomic Mass Units to Pounds and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = Mass.AtomicMassUnits.toPounds(value)
+            const convertBack = Mass.Pounds.toAtomicMassUnits(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Atomic Mass Units to Pounds', () => {
+    expect(Mass.AtomicMassUnits.toPounds(8.1e+26)).toBeCloseTo(2.965298216602, 1);
+    expect(Mass.AtomicMassUnits.toPounds(3.66e+26)).toBeCloseTo(1.339875490465, 1);
+    expect(Mass.AtomicMassUnits.toPounds(4.5e+26)).toBeCloseTo(1.647387898112, 1);
+});
+
+it('From Atomic Mass Units to Stones and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = Mass.AtomicMassUnits.toStones(value)
+            const convertBack = Mass.Stones.toAtomicMassUnits(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Atomic Mass Units to Stones', () => {
+    expect(Mass.AtomicMassUnits.toStones(1.999e+28)).toBeCloseTo(5.227187949724, 1);
+    expect(Mass.AtomicMassUnits.toStones(5.08e+27)).toBeCloseTo(1.328369924192, 1);
+    expect(Mass.AtomicMassUnits.toStones(2.5e+28)).toBeCloseTo(6.537253563937, 1);
+});
+
+it('From Atomic Mass Units to Carats and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = Mass.AtomicMassUnits.toCarats(value)
+            const convertBack = Mass.Carats.toAtomicMassUnits(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Atomic Mass Units to Carats', () => {
+    expect(Mass.AtomicMassUnits.toCarats(2.5e+23)).toBeCloseTo(2.07567383615, 1);
+    expect(Mass.AtomicMassUnits.toCarats(9.876e+23)).toBeCloseTo(8.199741922327, 1);
+    expect(Mass.AtomicMassUnits.toCarats(1.2e+24)).toBeCloseTo(9.96323441352, 1);
+});
+
+it('From Atomic Mass Units to US Tons and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = Mass.AtomicMassUnits.toUSTons(value)
+            const convertBack = Mass.USTons.toAtomicMassUnits(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Atomic Mass Units to US Tons', () => {
+    expect(Mass.AtomicMassUnits.toUSTons(7.13e+29)).toBeCloseTo(1.305097301504, 1);
+    expect(Mass.AtomicMassUnits.toUSTons(2.5e+30)).toBeCloseTo(4.576077494756, 1);
+    expect(Mass.AtomicMassUnits.toUSTons(3.33e+30)).toBeCloseTo(6.095335223015, 1);
+});
+
+it('From Atomic Mass Units to Imperial Tons and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = Mass.AtomicMassUnits.toImperialTons(value)
+            const convertBack = Mass.ImperialTons.toAtomicMassUnits(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Atomic Mass Units to Imperial Tons', () => {
+    expect(Mass.AtomicMassUnits.toImperialTons(9.876e+29)).toBeCloseTo(1.614047904936, 1);
+    expect(Mass.AtomicMassUnits.toImperialTons(9.09e+29)).toBeCloseTo(1.485590872405, 1);
+    expect(Mass.AtomicMassUnits.toImperialTons(5.555e+30)).toBeCloseTo(9.078610886918, 1);
+});
+
 it('From Carats to Milligrams and back', () => {
     fc.assert(
         fc.property(fc.float(), value => {
@@ -124,6 +294,57 @@ it('Convert known Carats to Stones', () => {
     expect(Mass.Carats.toStones(9000.0)).toBeCloseTo(0.2834515, 1);
     expect(Mass.Carats.toStones(123456.0)).toBeCloseTo(3.88819843, 1);
     expect(Mass.Carats.toStones(80000.8)).toBeCloseTo(2.519593906, 1);
+});
+
+it('From Carats to US Tons and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = Mass.Carats.toUSTons(value)
+            const convertBack = Mass.USTons.toCarats(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Carats to US Tons', () => {
+    expect(Mass.Carats.toUSTons(9.876e+6)).toBeCloseTo(2.177285301338, 1);
+    expect(Mass.Carats.toUSTons(3.3e+7)).toBeCloseTo(7.275254652101, 1);
+    expect(Mass.Carats.toUSTons(5.08e+6)).toBeCloseTo(1.119948291899, 1);
+});
+
+it('From Carats to Imperial Tons and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = Mass.Carats.toImperialTons(value)
+            const convertBack = Mass.ImperialTons.toCarats(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Carats to Imperial Tons', () => {
+    expect(Mass.Carats.toImperialTons(1.2e+7)).toBeCloseTo(2.362095666267, 1);
+    expect(Mass.Carats.toImperialTons(5.08e+7)).toBeCloseTo(9.999538320528, 1);
+    expect(Mass.Carats.toImperialTons(8.1e+6)).toBeCloseTo(1.59441457473, 1);
+});
+
+it('From Carats to Atomic Mass Units and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = Mass.Carats.toAtomicMassUnits(value)
+            const convertBack = Mass.AtomicMassUnits.toCarats(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Carats to Atomic Mass Units', () => {
+    expect(Mass.Carats.toAtomicMassUnits(4.2195e-18)).toBeCloseTo(508208.458202, 1);
+    expect(Mass.Carats.toAtomicMassUnits(1.5e-18)).toBeCloseTo(180664.22261, 1);
+    expect(Mass.Carats.toAtomicMassUnits(8.1e-18)).toBeCloseTo(975586.8020941, 1);
 });
 
 it('From Grams to Milligrams and back', () => {
@@ -245,6 +466,227 @@ it('Convert known Grams to Carats', () => {
     expect(Mass.Grams.toCarats(5000.0)).toBeCloseTo(25000.0, 1);
 });
 
+it('From Grams to US Tons and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = Mass.Grams.toUSTons(value)
+            const convertBack = Mass.USTons.toGrams(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Grams to US Tons', () => {
+    expect(Mass.Grams.toUSTons(7.89e+6)).toBeCloseTo(8.697236243193, 1);
+    expect(Mass.Grams.toUSTons(1.5e+6)).toBeCloseTo(1.653466966387, 1);
+    expect(Mass.Grams.toUSTons(4219500.0)).toBeCloseTo(4.651202576445, 1);
+});
+
+it('From Grams to Imperial Tons and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = Mass.Grams.toImperialTons(value)
+            const convertBack = Mass.ImperialTons.toGrams(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Grams to Imperial Tons', () => {
+    expect(Mass.Grams.toImperialTons(7.13e+6)).toBeCloseTo(7.017392541867, 1);
+    expect(Mass.Grams.toImperialTons(1.234e+6)).toBeCloseTo(1.214510855072, 1);
+    expect(Mass.Grams.toImperialTons(1.999e+6)).toBeCloseTo(1.967428848695, 1);
+});
+
+it('From Grams to Atomic Mass Units and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = Mass.Grams.toAtomicMassUnits(value)
+            const convertBack = Mass.AtomicMassUnits.toGrams(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Grams to Atomic Mass Units', () => {
+    expect(Mass.Grams.toAtomicMassUnits(6.4e-19)).toBeCloseTo(385417.0082347, 1);
+    expect(Mass.Grams.toAtomicMassUnits(3.33e-19)).toBeCloseTo(200537.2870971, 1);
+    expect(Mass.Grams.toAtomicMassUnits(5.555e-19)).toBeCloseTo(334529.9188662, 1);
+});
+
+it('From Imperial Tons to Milligrams and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = Mass.ImperialTons.toMilligrams(value)
+            const convertBack = Mass.Milligrams.toImperialTons(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Imperial Tons to Milligrams', () => {
+    expect(Mass.ImperialTons.toMilligrams(0.00017)).toBeCloseTo(172727.974496, 1);
+    expect(Mass.ImperialTons.toMilligrams(0.00025)).toBeCloseTo(254011.7272, 1);
+    expect(Mass.ImperialTons.toMilligrams(0.000333)).toBeCloseTo(338343.6206304, 1);
+});
+
+it('From Imperial Tons to Grams and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = Mass.ImperialTons.toGrams(value)
+            const convertBack = Mass.Grams.toImperialTons(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Imperial Tons to Grams', () => {
+    expect(Mass.ImperialTons.toGrams(0.64)).toBeCloseTo(650270.021632, 1);
+    expect(Mass.ImperialTons.toGrams(0.713)).toBeCloseTo(724441.4459744, 1);
+    expect(Mass.ImperialTons.toGrams(0.333)).toBeCloseTo(338343.6206304, 1);
+});
+
+it('From Imperial Tons to Kilograms and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = Mass.ImperialTons.toKilograms(value)
+            const convertBack = Mass.Kilograms.toImperialTons(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Imperial Tons to Kilograms', () => {
+    expect(Mass.ImperialTons.toKilograms(42.195)).toBeCloseTo(42872.09931682, 1);
+    expect(Mass.ImperialTons.toKilograms(12.0)).toBeCloseTo(12192.5629056, 1);
+    expect(Mass.ImperialTons.toKilograms(25.0)).toBeCloseTo(25401.17272, 1);
+});
+
+it('From Imperial Tons to Tonnes and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = Mass.ImperialTons.toTonnes(value)
+            const convertBack = Mass.Tonnes.toImperialTons(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Imperial Tons to Tonnes', () => {
+    expect(Mass.ImperialTons.toTonnes(90.9)).toBeCloseTo(92.35866400992, 1);
+    expect(Mass.ImperialTons.toTonnes(36.6)).toBeCloseTo(37.18731686208, 1);
+    expect(Mass.ImperialTons.toTonnes(2.5)).toBeCloseTo(2.540117272, 1);
+});
+
+it('From Imperial Tons to Ounces and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = Mass.ImperialTons.toOunces(value)
+            const convertBack = Mass.Ounces.toImperialTons(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Imperial Tons to Ounces', () => {
+    expect(Mass.ImperialTons.toOunces(5.555)).toBeCloseTo(199091.2, 1);
+    expect(Mass.ImperialTons.toOunces(9.09)).toBeCloseTo(325785.6, 1);
+    expect(Mass.ImperialTons.toOunces(2.5)).toBeCloseTo(89600.0, 1);
+});
+
+it('From Imperial Tons to Pounds and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = Mass.ImperialTons.toPounds(value)
+            const convertBack = Mass.Pounds.toImperialTons(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Imperial Tons to Pounds', () => {
+    expect(Mass.ImperialTons.toPounds(6.7)).toBeCloseTo(15008.0, 1);
+    expect(Mass.ImperialTons.toPounds(36.6)).toBeCloseTo(81984.0, 1);
+    expect(Mass.ImperialTons.toPounds(123.4)).toBeCloseTo(276416.0, 1);
+});
+
+it('From Imperial Tons to Stones and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = Mass.ImperialTons.toStones(value)
+            const convertBack = Mass.Stones.toImperialTons(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Imperial Tons to Stones', () => {
+    expect(Mass.ImperialTons.toStones(333.0)).toBeCloseTo(53280.0, 1);
+    expect(Mass.ImperialTons.toStones(98.76)).toBeCloseTo(15801.6, 1);
+    expect(Mass.ImperialTons.toStones(2.5)).toBeCloseTo(400.0, 1);
+});
+
+it('From Imperial Tons to Carats and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = Mass.ImperialTons.toCarats(value)
+            const convertBack = Mass.Carats.toImperialTons(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Imperial Tons to Carats', () => {
+    expect(Mass.ImperialTons.toCarats(0.045)).toBeCloseTo(228610.55448, 1);
+    expect(Mass.ImperialTons.toCarats(0.033)).toBeCloseTo(167647.739952, 1);
+    expect(Mass.ImperialTons.toCarats(0.0713)).toBeCloseTo(362220.7229872, 1);
+});
+
+it('From Imperial Tons to US Tons and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = Mass.ImperialTons.toUSTons(value)
+            const convertBack = Mass.USTons.toImperialTons(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Imperial Tons to US Tons', () => {
+    expect(Mass.ImperialTons.toUSTons(123.4)).toBeCloseTo(138.208, 1);
+    expect(Mass.ImperialTons.toUSTons(2.5)).toBeCloseTo(2.8, 1);
+    expect(Mass.ImperialTons.toUSTons(1.1)).toBeCloseTo(1.232, 1);
+});
+
+it('From Imperial Tons to Atomic Mass Units and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = Mass.ImperialTons.toAtomicMassUnits(value)
+            const convertBack = Mass.AtomicMassUnits.toImperialTons(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Imperial Tons to Atomic Mass Units', () => {
+    expect(Mass.ImperialTons.toAtomicMassUnits(8.1e-25)).toBeCloseTo(495620.9772669, 1);
+    expect(Mass.ImperialTons.toAtomicMassUnits(6.7e-25)).toBeCloseTo(409958.0923072, 1);
+    expect(Mass.ImperialTons.toAtomicMassUnits(3.33e-25)).toBeCloseTo(203755.2906542, 1);
+});
+
 it('From Kilograms to Milligrams and back', () => {
     fc.assert(
         fc.property(fc.float(), value => {
@@ -362,6 +804,57 @@ it('Convert known Kilograms to Carats', () => {
     expect(Mass.Kilograms.toCarats(0.1)).toBeCloseTo(500.0, 1);
     expect(Mass.Kilograms.toCarats(0.08)).toBeCloseTo(400.0, 1);
     expect(Mass.Kilograms.toCarats(2.0)).toBeCloseTo(10000.0, 1);
+});
+
+it('From Kilograms to US Tons and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = Mass.Kilograms.toUSTons(value)
+            const convertBack = Mass.USTons.toKilograms(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Kilograms to US Tons', () => {
+    expect(Mass.Kilograms.toUSTons(1700.0)).toBeCloseTo(1.873929228571, 1);
+    expect(Mass.Kilograms.toUSTons(6700.0)).toBeCloseTo(7.385485783193, 1);
+    expect(Mass.Kilograms.toUSTons(8125.0)).toBeCloseTo(8.956279401261, 1);
+});
+
+it('From Kilograms to Imperial Tons and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = Mass.Kilograms.toImperialTons(value)
+            const convertBack = Mass.ImperialTons.toKilograms(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Kilograms to Imperial Tons', () => {
+    expect(Mass.Kilograms.toImperialTons(4219.5)).toBeCloseTo(4.152859443255, 1);
+    expect(Mass.Kilograms.toImperialTons(1700.0)).toBeCloseTo(1.673151096939, 1);
+    expect(Mass.Kilograms.toImperialTons(1999.0)).toBeCloseTo(1.967428848695, 1);
+});
+
+it('From Kilograms to Atomic Mass Units and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = Mass.Kilograms.toAtomicMassUnits(value)
+            const convertBack = Mass.AtomicMassUnits.toKilograms(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Kilograms to Atomic Mass Units', () => {
+    expect(Mass.Kilograms.toAtomicMassUnits(6.7e-22)).toBeCloseTo(403483.4304957, 1);
+    expect(Mass.Kilograms.toAtomicMassUnits(1.5e-21)).toBeCloseTo(903321.1130501, 1);
+    expect(Mass.Kilograms.toAtomicMassUnits(9.876e-22)).toBeCloseTo(594746.6208322, 1);
 });
 
 it('From Milligrams to Grams and back', () => {
@@ -483,6 +976,57 @@ it('Convert known Milligrams to Carats', () => {
     expect(Mass.Milligrams.toCarats(9090.0)).toBeCloseTo(45.45, 1);
 });
 
+it('From Milligrams to US Tons and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = Mass.Milligrams.toUSTons(value)
+            const convertBack = Mass.USTons.toMilligrams(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Milligrams to US Tons', () => {
+    expect(Mass.Milligrams.toUSTons(1.2e+9)).toBeCloseTo(1.322773573109, 1);
+    expect(Mass.Milligrams.toUSTons(7.0e+9)).toBeCloseTo(7.716179176471, 1);
+    expect(Mass.Milligrams.toUSTons(5.555e+9)).toBeCloseTo(6.123339332185, 1);
+});
+
+it('From Milligrams to Imperial Tons and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = Mass.Milligrams.toImperialTons(value)
+            const convertBack = Mass.ImperialTons.toMilligrams(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Milligrams to Imperial Tons', () => {
+    expect(Mass.Milligrams.toImperialTons(6.7e+9)).toBeCloseTo(6.594183734994, 1);
+    expect(Mass.Milligrams.toImperialTons(5.08e+9)).toBeCloseTo(4.999769160264, 1);
+    expect(Mass.Milligrams.toImperialTons(1.5e+9)).toBeCloseTo(1.476309791417, 1);
+});
+
+it('From Milligrams to Atomic Mass Units and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = Mass.Milligrams.toAtomicMassUnits(value)
+            const convertBack = Mass.AtomicMassUnits.toMilligrams(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Milligrams to Atomic Mass Units', () => {
+    expect(Mass.Milligrams.toAtomicMassUnits(1.999e-16)).toBeCloseTo(120382.5936658, 1);
+    expect(Mass.Milligrams.toAtomicMassUnits(3.33e-16)).toBeCloseTo(200537.2870971, 1);
+    expect(Mass.Milligrams.toAtomicMassUnits(9.09e-16)).toBeCloseTo(547412.5945084, 1);
+});
+
 it('From Ounces to Milligrams and back', () => {
     fc.assert(
         fc.property(fc.float(), value => {
@@ -600,6 +1144,57 @@ it('Convert known Ounces to Carats', () => {
     expect(Mass.Ounces.toCarats(0.0012)).toBeCloseTo(0.170097139, 1);
     expect(Mass.Ounces.toCarats(4.0)).toBeCloseTo(566.99, 1);
     expect(Mass.Ounces.toCarats(1.4)).toBeCloseTo(198.447, 1);
+});
+
+it('From Ounces to US Tons and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = Mass.Ounces.toUSTons(value)
+            const convertBack = Mass.USTons.toOunces(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Ounces to US Tons', () => {
+    expect(Mass.Ounces.toUSTons(67000.0)).toBeCloseTo(2.09375, 1);
+    expect(Mass.Ounces.toUSTons(78900.0)).toBeCloseTo(2.465625, 1);
+    expect(Mass.Ounces.toUSTons(123400.0)).toBeCloseTo(3.85625, 1);
+});
+
+it('From Ounces to Imperial Tons and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = Mass.Ounces.toImperialTons(value)
+            const convertBack = Mass.ImperialTons.toOunces(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Ounces to Imperial Tons', () => {
+    expect(Mass.Ounces.toImperialTons(98760.0)).toBeCloseTo(2.755580357143, 1);
+    expect(Mass.Ounces.toImperialTons(67000.0)).toBeCloseTo(1.869419642857, 1);
+    expect(Mass.Ounces.toImperialTons(81250.0)).toBeCloseTo(2.267020089286, 1);
+});
+
+it('From Ounces to Atomic Mass Units and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = Mass.Ounces.toAtomicMassUnits(value)
+            const convertBack = Mass.AtomicMassUnits.toOunces(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Ounces to Atomic Mass Units', () => {
+    expect(Mass.Ounces.toAtomicMassUnits(8.125e-21)).toBeCloseTo(138713.9150785, 1);
+    expect(Mass.Ounces.toAtomicMassUnits(7.89e-21)).toBeCloseTo(134701.8818423, 1);
+    expect(Mass.Ounces.toAtomicMassUnits(4.5e-20)).toBeCloseTo(768261.6835114, 1);
 });
 
 it('From Pounds to Milligrams and back', () => {
@@ -721,6 +1316,57 @@ it('Convert known Pounds to Carats', () => {
     expect(Mass.Pounds.toCarats(0.9)).toBeCloseTo(2041.17, 1);
 });
 
+it('From Pounds to US Tons and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = Mass.Pounds.toUSTons(value)
+            const convertBack = Mass.USTons.toPounds(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Pounds to US Tons', () => {
+    expect(Mass.Pounds.toUSTons(7130.0)).toBeCloseTo(3.565, 1);
+    expect(Mass.Pounds.toUSTons(4219.5)).toBeCloseTo(2.10975, 1);
+    expect(Mass.Pounds.toUSTons(3300.0)).toBeCloseTo(1.65, 1);
+});
+
+it('From Pounds to Imperial Tons and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = Mass.Pounds.toImperialTons(value)
+            const convertBack = Mass.ImperialTons.toPounds(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Pounds to Imperial Tons', () => {
+    expect(Mass.Pounds.toImperialTons(2500.0)).toBeCloseTo(1.116071428571, 1);
+    expect(Mass.Pounds.toImperialTons(19990.0)).toBeCloseTo(8.924107142857, 1);
+    expect(Mass.Pounds.toImperialTons(9876.0)).toBeCloseTo(4.408928571429, 1);
+});
+
+it('From Pounds to Atomic Mass Units and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = Mass.Pounds.toAtomicMassUnits(value)
+            const convertBack = Mass.AtomicMassUnits.toPounds(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Pounds to Atomic Mass Units', () => {
+    expect(Mass.Pounds.toAtomicMassUnits(2.5e-21)).toBeCloseTo(682899.2742324, 1);
+    expect(Mass.Pounds.toAtomicMassUnits(4.2195e-22)).toBeCloseTo(115259.7395049, 1);
+    expect(Mass.Pounds.toAtomicMassUnits(1.5e-21)).toBeCloseTo(409739.5645394, 1);
+});
+
 it('From Stones to Milligrams and back', () => {
     fc.assert(
         fc.property(fc.float(), value => {
@@ -840,6 +1486,57 @@ it('Convert known Stones to Carats', () => {
     expect(Mass.Stones.toCarats(2.1)).toBeCloseTo(66677.25, 1);
 });
 
+it('From Stones to US Tons and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = Mass.Stones.toUSTons(value)
+            const convertBack = Mass.USTons.toStones(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Stones to US Tons', () => {
+    expect(Mass.Stones.toUSTons(1200.0)).toBeCloseTo(8.4, 1);
+    expect(Mass.Stones.toUSTons(330.0)).toBeCloseTo(2.31, 1);
+    expect(Mass.Stones.toUSTons(150.0)).toBeCloseTo(1.05, 1);
+});
+
+it('From Stones to Imperial Tons and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = Mass.Stones.toImperialTons(value)
+            const convertBack = Mass.ImperialTons.toStones(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Stones to Imperial Tons', () => {
+    expect(Mass.Stones.toImperialTons(1500.0)).toBeCloseTo(9.375, 1);
+    expect(Mass.Stones.toImperialTons(250.0)).toBeCloseTo(1.5625, 1);
+    expect(Mass.Stones.toImperialTons(713.0)).toBeCloseTo(4.45625, 1);
+});
+
+it('From Stones to Atomic Mass Units and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = Mass.Stones.toAtomicMassUnits(value)
+            const convertBack = Mass.AtomicMassUnits.toStones(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Stones to Atomic Mass Units', () => {
+    expect(Mass.Stones.toAtomicMassUnits(1.7e-22)).toBeCloseTo(650120.1090692, 1);
+    expect(Mass.Stones.toAtomicMassUnits(6.7e-23)).toBeCloseTo(256223.807692, 1);
+    expect(Mass.Stones.toAtomicMassUnits(5.555e-23)).toBeCloseTo(212436.3062282, 1);
+});
+
 it('From Tonnes to Milligrams and back', () => {
     fc.assert(
         fc.property(fc.float(), value => {
@@ -957,5 +1654,226 @@ it('Convert known Tonnes to Carats', () => {
     expect(Mass.Tonnes.toCarats(0.003)).toBeCloseTo(15000.0, 1);
     expect(Mass.Tonnes.toCarats(0.09)).toBeCloseTo(450000.0, 1);
     expect(Mass.Tonnes.toCarats(0.0012)).toBeCloseTo(6000.0, 1);
+});
+
+it('From Tonnes to US Tons and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = Mass.Tonnes.toUSTons(value)
+            const convertBack = Mass.USTons.toTonnes(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Tonnes to US Tons', () => {
+    expect(Mass.Tonnes.toUSTons(71.3)).toBeCloseTo(78.59479646891, 1);
+    expect(Mass.Tonnes.toUSTons(19.99)).toBeCloseTo(22.03520310538, 1);
+    expect(Mass.Tonnes.toUSTons(123.4)).toBeCloseTo(136.0252157681, 1);
+});
+
+it('From Tonnes to Imperial Tons and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = Mass.Tonnes.toImperialTons(value)
+            const convertBack = Mass.ImperialTons.toTonnes(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Tonnes to Imperial Tons', () => {
+    expect(Mass.Tonnes.toImperialTons(42.195)).toBeCloseTo(41.52859443255, 1);
+    expect(Mass.Tonnes.toImperialTons(55.55)).toBeCloseTo(54.67267260879, 1);
+    expect(Mass.Tonnes.toImperialTons(12.0)).toBeCloseTo(11.81047833133, 1);
+});
+
+it('From Tonnes to Atomic Mass Units and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = Mass.Tonnes.toAtomicMassUnits(value)
+            const convertBack = Mass.AtomicMassUnits.toTonnes(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Tonnes to Atomic Mass Units', () => {
+    expect(Mass.Tonnes.toAtomicMassUnits(5.08e-25)).toBeCloseTo(305924.7502863, 1);
+    expect(Mass.Tonnes.toAtomicMassUnits(3.3e-25)).toBeCloseTo(198730.644871, 1);
+    expect(Mass.Tonnes.toAtomicMassUnits(7.0e-25)).toBeCloseTo(421549.8527567, 1);
+});
+
+it('From US Tons to Milligrams and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = Mass.USTons.toMilligrams(value)
+            const convertBack = Mass.Milligrams.toUSTons(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known US Tons to Milligrams', () => {
+    expect(Mass.USTons.toMilligrams(0.0008125)).toBeCloseTo(737087.60125, 1);
+    expect(Mass.USTons.toMilligrams(0.0007)).toBeCloseTo(635029.318, 1);
+    expect(Mass.USTons.toMilligrams(0.00012)).toBeCloseTo(108862.1688, 1);
+});
+
+it('From US Tons to Grams and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = Mass.USTons.toGrams(value)
+            const convertBack = Mass.Grams.toUSTons(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known US Tons to Grams', () => {
+    expect(Mass.USTons.toGrams(0.7)).toBeCloseTo(635029.318, 1);
+    expect(Mass.USTons.toGrams(0.42195)).toBeCloseTo(382786.601043, 1);
+    expect(Mass.USTons.toGrams(0.366)).toBeCloseTo(332029.61484, 1);
+});
+
+it('From US Tons to Kilograms and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = Mass.USTons.toKilograms(value)
+            const convertBack = Mass.Kilograms.toUSTons(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known US Tons to Kilograms', () => {
+    expect(Mass.USTons.toKilograms(2.5)).toBeCloseTo(2267.96185, 1);
+    expect(Mass.USTons.toKilograms(25.0)).toBeCloseTo(22679.6185, 1);
+    expect(Mass.USTons.toKilograms(7.89)).toBeCloseTo(7157.6875986, 1);
+});
+
+it('From US Tons to Tonnes and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = Mass.USTons.toTonnes(value)
+            const convertBack = Mass.Tonnes.toUSTons(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known US Tons to Tonnes', () => {
+    expect(Mass.USTons.toTonnes(6.7)).toBeCloseTo(6.078137758, 1);
+    expect(Mass.USTons.toTonnes(36.6)).toBeCloseTo(33.202961484, 1);
+    expect(Mass.USTons.toTonnes(19.99)).toBeCloseTo(18.1346229526, 1);
+});
+
+it('From US Tons to Ounces and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = Mass.USTons.toOunces(value)
+            const convertBack = Mass.Ounces.toUSTons(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known US Tons to Ounces', () => {
+    expect(Mass.USTons.toOunces(12.0)).toBeCloseTo(384000.0, 1);
+    expect(Mass.USTons.toOunces(15.0)).toBeCloseTo(480000.0, 1);
+    expect(Mass.USTons.toOunces(8.1)).toBeCloseTo(259200.0, 1);
+});
+
+it('From US Tons to Pounds and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = Mass.USTons.toPounds(value)
+            const convertBack = Mass.Pounds.toUSTons(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known US Tons to Pounds', () => {
+    expect(Mass.USTons.toPounds(6.7)).toBeCloseTo(13400.0, 1);
+    expect(Mass.USTons.toPounds(36.6)).toBeCloseTo(73200.0, 1);
+    expect(Mass.USTons.toPounds(71.3)).toBeCloseTo(142600.0, 1);
+});
+
+it('From US Tons to Stones and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = Mass.USTons.toStones(value)
+            const convertBack = Mass.Stones.toUSTons(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known US Tons to Stones', () => {
+    expect(Mass.USTons.toStones(8.1)).toBeCloseTo(1157.142857143, 1);
+    expect(Mass.USTons.toStones(0.7)).toBeCloseTo(100.0, 1);
+    expect(Mass.USTons.toStones(19.99)).toBeCloseTo(2855.714285714, 1);
+});
+
+it('From US Tons to Carats and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = Mass.USTons.toCarats(value)
+            const convertBack = Mass.Carats.toUSTons(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known US Tons to Carats', () => {
+    expect(Mass.USTons.toCarats(0.15)).toBeCloseTo(680388.555, 1);
+    expect(Mass.USTons.toCarats(0.1999)).toBeCloseTo(906731.14763, 1);
+    expect(Mass.USTons.toCarats(0.0508)).toBeCloseTo(230424.92396, 1);
+});
+
+it('From US Tons to Imperial Tons and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = Mass.USTons.toImperialTons(value)
+            const convertBack = Mass.ImperialTons.toUSTons(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known US Tons to Imperial Tons', () => {
+    expect(Mass.USTons.toImperialTons(6.7)).toBeCloseTo(5.982142857143, 1);
+    expect(Mass.USTons.toImperialTons(812.5)).toBeCloseTo(725.4464285714, 1);
+    expect(Mass.USTons.toImperialTons(55.55)).toBeCloseTo(49.59821428571, 1);
+});
+
+it('From US Tons to Atomic Mass Units and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = Mass.USTons.toAtomicMassUnits(value)
+            const convertBack = Mass.AtomicMassUnits.toUSTons(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known US Tons to Atomic Mass Units', () => {
+    expect(Mass.USTons.toAtomicMassUnits(1.1e-24)).toBeCloseTo(600951.3613245, 1);
+    expect(Mass.USTons.toAtomicMassUnits(4.5e-25)).toBeCloseTo(245843.7387237, 1);
+    expect(Mass.USTons.toAtomicMassUnits(2.5e-25)).toBeCloseTo(136579.8548465, 1);
 });
 
