@@ -24,6 +24,23 @@ it('Convert known Bits to Kilobits', () => {
     expect(DataStorage.Bits.toKilobits(9100.0)).toBeCloseTo(9.1, 1);
 });
 
+it('From Bits to Kibibits and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Bits.toKibibits(value)
+            const convertBack = DataStorage.Kibibits.toBits(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Bits to Kibibits', () => {
+    expect(DataStorage.Bits.toKibibits(67.0)).toBeCloseTo(0.0654297, 1);
+    expect(DataStorage.Bits.toKibibits(90112.0)).toBeCloseTo(88.0, 1);
+    expect(DataStorage.Bits.toKibibits(900.0)).toBeCloseTo(0.878906, 1);
+});
+
 it('From Bits to Megabits and back', () => {
     fc.assert(
         fc.property(fc.float(), value => {
@@ -39,6 +56,23 @@ it('Convert known Bits to Megabits', () => {
     expect(DataStorage.Bits.toMegabits(9000000.0)).toBeCloseTo(9.0, 1);
     expect(DataStorage.Bits.toMegabits(123456.0)).toBeCloseTo(0.123456, 1);
     expect(DataStorage.Bits.toMegabits(1900000.0)).toBeCloseTo(1.9, 1);
+});
+
+it('From Bits to Mebibits and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Bits.toMebibits(value)
+            const convertBack = DataStorage.Mebibits.toBits(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Bits to Mebibits', () => {
+    expect(DataStorage.Bits.toMebibits(83886.08)).toBeCloseTo(0.08, 1);
+    expect(DataStorage.Bits.toMebibits(100900.0)).toBeCloseTo(0.0962257385, 1);
+    expect(DataStorage.Bits.toMebibits(9437.184)).toBeCloseTo(0.009, 1);
 });
 
 it('From Bits to Gigabits and back', () => {
@@ -58,6 +92,23 @@ it('Convert known Bits to Gigabits', () => {
     expect(DataStorage.Bits.toGigabits(987654321.0)).toBeCloseTo(0.987654321, 1);
 });
 
+it('From Bits to Gibibits and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Bits.toGibibits(value)
+            const convertBack = DataStorage.Gibibits.toBits(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Bits to Gibibits', () => {
+    expect(DataStorage.Bits.toGibibits(107374.182)).toBeCloseTo(0.0001, 1);
+    expect(DataStorage.Bits.toGibibits(800900700.0)).toBeCloseTo(0.745896901935, 1);
+    expect(DataStorage.Bits.toGibibits(96636.76416)).toBeCloseTo(0.00009, 1);
+});
+
 it('From Bits to Terabits and back', () => {
     fc.assert(
         fc.property(fc.float(), value => {
@@ -73,6 +124,74 @@ it('Convert known Bits to Terabits', () => {
     expect(DataStorage.Bits.toTerabits(987654321234.0)).toBeCloseTo(0.987654321234, 1);
     expect(DataStorage.Bits.toTerabits(1234567890123456.0)).toBeCloseTo(1234.567890123455982, 1);
     expect(DataStorage.Bits.toTerabits(999888777666555.0)).toBeCloseTo(999.888777666555029, 1);
+});
+
+it('From Bits to Tebibits and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Bits.toTebibits(value)
+            const convertBack = DataStorage.Tebibits.toBits(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Bits to Tebibits', () => {
+    expect(DataStorage.Bits.toTebibits(989560465.0)).toBeCloseTo(0.0009, 1);
+    expect(DataStorage.Bits.toTebibits(199000990000.0)).toBeCloseTo(0.180990346052567, 1);
+    expect(DataStorage.Bits.toTebibits(1352399302.0)).toBeCloseTo(0.00123, 1);
+});
+
+it('From Bits to Petabits and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Bits.toPetabits(value)
+            const convertBack = DataStorage.Petabits.toBits(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Bits to Petabits', () => {
+    expect(DataStorage.Bits.toPetabits(800900700600.0)).toBeCloseTo(0.0008009007006, 1);
+    expect(DataStorage.Bits.toPetabits(123456789876543.0)).toBeCloseTo(0.123456789876543002, 1);
+    expect(DataStorage.Bits.toPetabits(4219500000000000.0)).toBeCloseTo(4.2195, 1);
+});
+
+it('From Bits to Pebibits and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Bits.toPebibits(value)
+            const convertBack = DataStorage.Pebibits.toBits(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Bits to Pebibits', () => {
+    expect(DataStorage.Bits.toPebibits(123456789800000.0)).toBeCloseTo(0.109651656465814928, 1);
+    expect(DataStorage.Bits.toPebibits(900080007000600.0)).toBeCloseTo(0.799431638221473451, 1);
+    expect(DataStorage.Bits.toPebibits(908012345678890.0)).toBeCloseTo(0.806476970253283243, 1);
+});
+
+it('From Bits to Bytes and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Bits.toBytes(value)
+            const convertBack = DataStorage.Bytes.toBits(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Bits to Bytes', () => {
+    expect(DataStorage.Bits.toBytes(100.0)).toBeCloseTo(12.5, 1);
+    expect(DataStorage.Bits.toBytes(980.0)).toBeCloseTo(122.5, 1);
+    expect(DataStorage.Bits.toBytes(454.4)).toBeCloseTo(56.8, 1);
 });
 
 it('From Bits to Kilobytes and back', () => {
@@ -92,6 +211,23 @@ it('Convert known Bits to Kilobytes', () => {
     expect(DataStorage.Bits.toKilobytes(6000.9)).toBeCloseTo(0.7501125, 1);
 });
 
+it('From Bits to Kibibytes and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Bits.toKibibytes(value)
+            const convertBack = DataStorage.Kibibytes.toBits(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Bits to Kibibytes', () => {
+    expect(DataStorage.Bits.toKibibytes(100000.0)).toBeCloseTo(12.207031, 1);
+    expect(DataStorage.Bits.toKibibytes(7372.8)).toBeCloseTo(0.9, 1);
+    expect(DataStorage.Bits.toKibibytes(700.0)).toBeCloseTo(0.0854492, 1);
+});
+
 it('From Bits to Megabytes and back', () => {
     fc.assert(
         fc.property(fc.float(), value => {
@@ -107,6 +243,23 @@ it('Convert known Bits to Megabytes', () => {
     expect(DataStorage.Bits.toMegabytes(123456.0)).toBeCloseTo(0.015432, 1);
     expect(DataStorage.Bits.toMegabytes(900800.0)).toBeCloseTo(0.1126, 1);
     expect(DataStorage.Bits.toMegabytes(999888777.0)).toBeCloseTo(124.986097125, 1);
+});
+
+it('From Bits to Mebibytes and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Bits.toMebibytes(value)
+            const convertBack = DataStorage.Mebibytes.toBits(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Bits to Mebibytes', () => {
+    expect(DataStorage.Bits.toMebibytes(800000.0)).toBeCloseTo(0.0953674316, 1);
+    expect(DataStorage.Bits.toMebibytes(83886.08)).toBeCloseTo(0.01, 1);
+    expect(DataStorage.Bits.toMebibytes(123456.0)).toBeCloseTo(0.0147171021, 1);
 });
 
 it('From Bits to Gigabytes and back', () => {
@@ -126,6 +279,23 @@ it('Convert known Bits to Gigabytes', () => {
     expect(DataStorage.Bits.toGigabytes(80090077.0)).toBeCloseTo(0.010011259625, 1);
 });
 
+it('From Bits to Gibibytes and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Bits.toGibibytes(value)
+            const convertBack = DataStorage.Gibibytes.toBits(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Bits to Gibibytes', () => {
+    expect(DataStorage.Bits.toGibibytes(800900800.0)).toBeCloseTo(0.0932371243834, 1);
+    expect(DataStorage.Bits.toGibibytes(42949673.0)).toBeCloseTo(0.005, 1);
+    expect(DataStorage.Bits.toGibibytes(201433966.2)).toBeCloseTo(0.02345, 1);
+});
+
 it('From Bits to Terabytes and back', () => {
     fc.assert(
         fc.property(fc.float(), value => {
@@ -143,38 +313,1126 @@ it('Convert known Bits to Terabytes', () => {
     expect(DataStorage.Bits.toTerabytes(111999222888333.0)).toBeCloseTo(13.9999028610416243, 1);
 });
 
-it('From Bits to Kibibits and back', () => {
+it('From Bits to Tebibytes and back', () => {
     fc.assert(
         fc.property(fc.float(), value => {
-            const convertTo = DataStorage.Bits.toKibibits(value)
-            const convertBack = DataStorage.Kibibits.toBits(convertTo)
+            const convertTo = DataStorage.Bits.toTebibytes(value)
+            const convertBack = DataStorage.Tebibytes.toBits(convertTo)
 
             expect(convertBack).toBeCloseTo(convertBack, 1);
         })
     )
 });
 
-it('Convert known Bits to Kibibits', () => {
-    expect(DataStorage.Bits.toKibibits(1800.0)).toBeCloseTo(1.757813, 1);
-    expect(DataStorage.Bits.toKibibits(888.0)).toBeCloseTo(0.867188, 1);
-    expect(DataStorage.Bits.toKibibits(7687.0)).toBeCloseTo(7.506836, 1);
+it('Convert known Bits to Tebibytes', () => {
+    expect(DataStorage.Bits.toTebibytes(800999000000.0)).toBeCloseTo(0.0910630433281767, 1);
+    expect(DataStorage.Bits.toTebibytes(1234567890800.0)).toBeCloseTo(0.1403541194576974, 1);
+    expect(DataStorage.Bits.toTebibytes(791648372.0)).toBeCloseTo(0.00009, 1);
 });
 
-it('From Bits to Mebibits and back', () => {
+it('From Bits to Petabytes and back', () => {
     fc.assert(
         fc.property(fc.float(), value => {
-            const convertTo = DataStorage.Bits.toMebibits(value)
-            const convertBack = DataStorage.Mebibits.toBits(convertTo)
+            const convertTo = DataStorage.Bits.toPetabytes(value)
+            const convertBack = DataStorage.Petabytes.toBits(convertTo)
 
             expect(convertBack).toBeCloseTo(convertBack, 1);
         })
     )
 });
 
-it('Convert known Bits to Mebibits', () => {
-    expect(DataStorage.Bits.toMebibits(999888.0)).toBeCloseTo(0.953567505, 1);
-    expect(DataStorage.Bits.toMebibits(1234567.0)).toBeCloseTo(1.17737484, 1);
-    expect(DataStorage.Bits.toMebibits(900800.0)).toBeCloseTo(0.859069824, 1);
+it('Convert known Bits to Petabytes', () => {
+    expect(DataStorage.Bits.toPetabytes(112233445566.0)).toBeCloseTo(1.402918069575e-5, 1);
+    expect(DataStorage.Bits.toPetabytes(7849876480000.0)).toBeCloseTo(0.00098123456, 1);
+    expect(DataStorage.Bits.toPetabytes(123456789109876.0)).toBeCloseTo(0.0154320986387344993, 1);
+});
+
+it('From Bits to Pebibytes and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Bits.toPebibytes(value)
+            const convertBack = DataStorage.Pebibytes.toBits(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Bits to Pebibytes', () => {
+    expect(DataStorage.Bits.toPebibytes(123456789109876.0)).toBeCloseTo(0.013706456981607662, 1);
+    expect(DataStorage.Bits.toPebibytes(100000090000.0)).toBeCloseTo(1.1102240238259e-5, 1);
+    expect(DataStorage.Bits.toPebibytes(810647932.9267)).toBeCloseTo(0.00000009, 1);
+});
+
+it('From Bytes to Bits and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Bytes.toBits(value)
+            const convertBack = DataStorage.Bits.toBytes(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Bytes to Bits', () => {
+    expect(DataStorage.Bytes.toBits(812.5)).toBeCloseTo(6500.0, 1);
+    expect(DataStorage.Bytes.toBits(123.4)).toBeCloseTo(987.2, 1);
+    expect(DataStorage.Bytes.toBits(55.55)).toBeCloseTo(444.4, 1);
+});
+
+it('From Bytes to Kilobits and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Bytes.toKilobits(value)
+            const convertBack = DataStorage.Kilobits.toBytes(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Bytes to Kilobits', () => {
+    expect(DataStorage.Bytes.toKilobits(670.0)).toBeCloseTo(5.36, 1);
+    expect(DataStorage.Bytes.toKilobits(170.0)).toBeCloseTo(1.36, 1);
+    expect(DataStorage.Bytes.toKilobits(987.6)).toBeCloseTo(7.9008, 1);
+});
+
+it('From Bytes to Kibibits and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Bytes.toKibibits(value)
+            const convertBack = DataStorage.Kibibits.toBytes(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Bytes to Kibibits', () => {
+    expect(DataStorage.Bytes.toKibibits(810.0)).toBeCloseTo(6.328125, 1);
+    expect(DataStorage.Bytes.toKibibits(700.0)).toBeCloseTo(5.46875, 1);
+    expect(DataStorage.Bytes.toKibibits(789.0)).toBeCloseTo(6.1640625, 1);
+});
+
+it('From Bytes to Megabits and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Bytes.toMegabits(value)
+            const convertBack = DataStorage.Megabits.toBytes(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Bytes to Megabits', () => {
+    expect(DataStorage.Bytes.toMegabits(713000.0)).toBeCloseTo(5.704, 1);
+    expect(DataStorage.Bytes.toMegabits(421950.0)).toBeCloseTo(3.3756, 1);
+    expect(DataStorage.Bytes.toMegabits(450000.0)).toBeCloseTo(3.6, 1);
+});
+
+it('From Bytes to Mebibits and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Bytes.toMebibits(value)
+            const convertBack = DataStorage.Mebibits.toBytes(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Bytes to Mebibits', () => {
+    expect(DataStorage.Bytes.toMebibits(1.234e+6)).toBeCloseTo(9.414672851563, 1);
+    expect(DataStorage.Bytes.toMebibits(555500.0)).toBeCloseTo(4.238128662109, 1);
+    expect(DataStorage.Bytes.toMebibits(1.1e+6)).toBeCloseTo(8.392333984375, 1);
+});
+
+it('From Bytes to Gigabits and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Bytes.toGigabits(value)
+            const convertBack = DataStorage.Gigabits.toBytes(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Bytes to Gigabits', () => {
+    expect(DataStorage.Bytes.toGigabits(1.999e+8)).toBeCloseTo(1.5992, 1);
+    expect(DataStorage.Bytes.toGigabits(7.13e+8)).toBeCloseTo(5.704, 1);
+    expect(DataStorage.Bytes.toGigabits(1.234e+9)).toBeCloseTo(9.872, 1);
+});
+
+it('From Bytes to Gibibits and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Bytes.toGibibits(value)
+            const convertBack = DataStorage.Gibibits.toBytes(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Bytes to Gibibits', () => {
+    expect(DataStorage.Bytes.toGibibits(6.4e+8)).toBeCloseTo(4.768371582031, 1);
+    expect(DataStorage.Bytes.toGibibits(3.66e+8)).toBeCloseTo(2.726912498474, 1);
+    expect(DataStorage.Bytes.toGibibits(2.5e+8)).toBeCloseTo(1.862645149231, 1);
+});
+
+it('From Bytes to Terabits and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Bytes.toTerabits(value)
+            const convertBack = DataStorage.Terabits.toBytes(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Bytes to Terabits', () => {
+    expect(DataStorage.Bytes.toTerabits(5.08e+11)).toBeCloseTo(4.064, 1);
+    expect(DataStorage.Bytes.toTerabits(7.13e+11)).toBeCloseTo(5.704, 1);
+    expect(DataStorage.Bytes.toTerabits(8.1e+11)).toBeCloseTo(6.48, 1);
+});
+
+it('From Bytes to Tebibits and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Bytes.toTebibits(value)
+            const convertBack = DataStorage.Tebibits.toBytes(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Bytes to Tebibits', () => {
+    expect(DataStorage.Bytes.toTebibits(1.234e+12)).toBeCloseTo(8.978531695902, 1);
+    expect(DataStorage.Bytes.toTebibits(1.5e+11)).toBeCloseTo(1.091393642128, 1);
+    expect(DataStorage.Bytes.toTebibits(1.999e+11)).toBeCloseTo(1.454463927075, 1);
+});
+
+it('From Bytes to Petabits and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Bytes.toPetabits(value)
+            const convertBack = DataStorage.Petabits.toBytes(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Bytes to Petabits', () => {
+    expect(DataStorage.Bytes.toPetabits(5.555e+14)).toBeCloseTo(4.444, 1);
+    expect(DataStorage.Bytes.toPetabits(1.1e+15)).toBeCloseTo(8.8, 1);
+    expect(DataStorage.Bytes.toPetabits(1.234e+15)).toBeCloseTo(9.872, 1);
+});
+
+it('From Bytes to Pebibits and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Bytes.toPebibits(value)
+            const convertBack = DataStorage.Pebibits.toBytes(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Bytes to Pebibits', () => {
+    expect(DataStorage.Bytes.toPebibits(1.234e+15)).toBeCloseTo(8.76809735928, 1);
+    expect(DataStorage.Bytes.toPebibits(1.999e+14)).toBeCloseTo(1.420374928784, 1);
+    expect(DataStorage.Bytes.toPebibits(3.3e+14)).toBeCloseTo(2.344791028008, 1);
+});
+
+it('From Bytes to Kilobytes and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Bytes.toKilobytes(value)
+            const convertBack = DataStorage.Kilobytes.toBytes(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Bytes to Kilobytes', () => {
+    expect(DataStorage.Bytes.toKilobytes(1999.0)).toBeCloseTo(1.999, 1);
+    expect(DataStorage.Bytes.toKilobytes(1500.0)).toBeCloseTo(1.5, 1);
+    expect(DataStorage.Bytes.toKilobytes(6400.0)).toBeCloseTo(6.4, 1);
+});
+
+it('From Bytes to Kibibytes and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Bytes.toKibibytes(value)
+            const convertBack = DataStorage.Kibibytes.toBytes(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Bytes to Kibibytes', () => {
+    expect(DataStorage.Bytes.toKibibytes(8125.0)).toBeCloseTo(7.9345703125, 1);
+    expect(DataStorage.Bytes.toKibibytes(1700.0)).toBeCloseTo(1.66015625, 1);
+    expect(DataStorage.Bytes.toKibibytes(6400.0)).toBeCloseTo(6.25, 1);
+});
+
+it('From Bytes to Megabytes and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Bytes.toMegabytes(value)
+            const convertBack = DataStorage.Megabytes.toBytes(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Bytes to Megabytes', () => {
+    expect(DataStorage.Bytes.toMegabytes(8.125e+6)).toBeCloseTo(8.125, 1);
+    expect(DataStorage.Bytes.toMegabytes(7.0e+6)).toBeCloseTo(7.0, 1);
+    expect(DataStorage.Bytes.toMegabytes(5.555e+6)).toBeCloseTo(5.555, 1);
+});
+
+it('From Bytes to Mebibytes and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Bytes.toMebibytes(value)
+            const convertBack = DataStorage.Mebibytes.toBytes(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Bytes to Mebibytes', () => {
+    expect(DataStorage.Bytes.toMebibytes(9.876e+6)).toBeCloseTo(9.418487548828, 1);
+    expect(DataStorage.Bytes.toMebibytes(6.4e+6)).toBeCloseTo(6.103515625, 1);
+    expect(DataStorage.Bytes.toMebibytes(3.3e+6)).toBeCloseTo(3.147125244141, 1);
+});
+
+it('From Bytes to Gigabytes and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Bytes.toGigabytes(value)
+            const convertBack = DataStorage.Gigabytes.toBytes(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Bytes to Gigabytes', () => {
+    expect(DataStorage.Bytes.toGigabytes(1.999e+9)).toBeCloseTo(1.999, 1);
+    expect(DataStorage.Bytes.toGigabytes(2.5e+9)).toBeCloseTo(2.5, 1);
+    expect(DataStorage.Bytes.toGigabytes(4.5e+9)).toBeCloseTo(4.5, 1);
+});
+
+it('From Bytes to Gibibytes and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Bytes.toGibibytes(value)
+            const convertBack = DataStorage.Gibibytes.toBytes(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Bytes to Gibibytes', () => {
+    expect(DataStorage.Bytes.toGibibytes(7.89e+9)).toBeCloseTo(7.348135113716, 1);
+    expect(DataStorage.Bytes.toGibibytes(1.5e+9)).toBeCloseTo(1.396983861923, 1);
+    expect(DataStorage.Bytes.toGibibytes(1.234e+9)).toBeCloseTo(1.149252057076, 1);
+});
+
+it('From Bytes to Terabytes and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Bytes.toTerabytes(value)
+            const convertBack = DataStorage.Terabytes.toBytes(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Bytes to Terabytes', () => {
+    expect(DataStorage.Bytes.toTerabytes(3.3e+12)).toBeCloseTo(3.3, 1);
+    expect(DataStorage.Bytes.toTerabytes(5.08e+12)).toBeCloseTo(5.08, 1);
+    expect(DataStorage.Bytes.toTerabytes(1.5e+12)).toBeCloseTo(1.5, 1);
+});
+
+it('From Bytes to Tebibytes and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Bytes.toTebibytes(value)
+            const convertBack = DataStorage.Tebibytes.toBytes(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Bytes to Tebibytes', () => {
+    expect(DataStorage.Bytes.toTebibytes(6.7e+12)).toBeCloseTo(6.093614501879, 1);
+    expect(DataStorage.Bytes.toTebibytes(9.09e+12)).toBeCloseTo(8.267306839116, 1);
+    expect(DataStorage.Bytes.toTebibytes(3.3e+12)).toBeCloseTo(3.001332515851, 1);
+});
+
+it('From Bytes to Petabytes and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Bytes.toPetabytes(value)
+            const convertBack = DataStorage.Petabytes.toBytes(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Bytes to Petabytes', () => {
+    expect(DataStorage.Bytes.toPetabytes(5.555e+15)).toBeCloseTo(5.555, 1);
+    expect(DataStorage.Bytes.toPetabytes(9.876e+15)).toBeCloseTo(9.876, 1);
+    expect(DataStorage.Bytes.toPetabytes(1.7e+15)).toBeCloseTo(1.7, 1);
+});
+
+it('From Bytes to Pebibytes and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Bytes.toPebibytes(value)
+            const convertBack = DataStorage.Pebibytes.toBytes(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Bytes to Pebibytes', () => {
+    expect(DataStorage.Bytes.toPebibytes(6.4e+15)).toBeCloseTo(5.684341886081, 1);
+    expect(DataStorage.Bytes.toPebibytes(8.1e+15)).toBeCloseTo(7.194245199571, 1);
+    expect(DataStorage.Bytes.toPebibytes(1.5e+15)).toBeCloseTo(1.33226762955, 1);
+});
+
+it('From Gibibits to Bits and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Gibibits.toBits(value)
+            const convertBack = DataStorage.Bits.toGibibits(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Gibibits to Bits', () => {
+    expect(DataStorage.Gibibits.toBits(0.0001)).toBeCloseTo(107374.182, 1);
+    expect(DataStorage.Gibibits.toBits(0.838936027139)).toBeCloseTo(900800700.0, 1);
+    expect(DataStorage.Gibibits.toBits(0.00033)).toBeCloseTo(354334.80192, 1);
+});
+
+it('From Gibibits to Kilobits and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Gibibits.toKilobits(value)
+            const convertBack = DataStorage.Kilobits.toGibibits(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Gibibits to Kilobits', () => {
+    expect(DataStorage.Gibibits.toKilobits(0.08381912485)).toBeCloseTo(90000.1, 1);
+    expect(DataStorage.Gibibits.toKilobits(0.366)).toBeCloseTo(392989.507584, 1);
+    expect(DataStorage.Gibibits.toKilobits(0.12)).toBeCloseTo(128849.01888, 1);
+});
+
+it('From Gibibits to Kibibits and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Gibibits.toKibibits(value)
+            const convertBack = DataStorage.Kibibits.toGibibits(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Gibibits to Kibibits', () => {
+    expect(DataStorage.Gibibits.toKibibits(0.07)).toBeCloseTo(73400.32, 1);
+    expect(DataStorage.Gibibits.toKibibits(0.25)).toBeCloseTo(262144.0, 1);
+    expect(DataStorage.Gibibits.toKibibits(0.333)).toBeCloseTo(349175.808, 1);
+});
+
+it('From Gibibits to Megabits and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Gibibits.toMegabits(value)
+            const convertBack = DataStorage.Megabits.toGibibits(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Gibibits to Megabits', () => {
+    expect(DataStorage.Gibibits.toMegabits(0.7)).toBeCloseTo(751.619, 1);
+    expect(DataStorage.Gibibits.toMegabits(0.09)).toBeCloseTo(96.63676, 1);
+    expect(DataStorage.Gibibits.toMegabits(6.7)).toBeCloseTo(7194.0702208, 1);
+});
+
+it('From Gibibits to Mebibits and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Gibibits.toMebibits(value)
+            const convertBack = DataStorage.Mebibits.toGibibits(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Gibibits to Mebibits', () => {
+    expect(DataStorage.Gibibits.toMebibits(0.1)).toBeCloseTo(102.4, 1);
+    expect(DataStorage.Gibibits.toMebibits(2.9)).toBeCloseTo(2969.6, 1);
+    expect(DataStorage.Gibibits.toMebibits(17.1)).toBeCloseTo(17510.4, 1);
+});
+
+it('From Gibibits to Gigabits and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Gibibits.toGigabits(value)
+            const convertBack = DataStorage.Gigabits.toGibibits(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Gibibits to Gigabits', () => {
+    expect(DataStorage.Gibibits.toGigabits(17.1)).toBeCloseTo(18.36099, 1);
+    expect(DataStorage.Gibibits.toGigabits(1.2)).toBeCloseTo(1.28849, 1);
+    expect(DataStorage.Gibibits.toGigabits(10.0)).toBeCloseTo(10.7374, 1);
+});
+
+it('From Gibibits to Terabits and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Gibibits.toTerabits(value)
+            const convertBack = DataStorage.Terabits.toGibibits(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Gibibits to Terabits', () => {
+    expect(DataStorage.Gibibits.toTerabits(900.0)).toBeCloseTo(0.966368, 1);
+    expect(DataStorage.Gibibits.toTerabits(7357.45)).toBeCloseTo(7.9, 1);
+    expect(DataStorage.Gibibits.toTerabits(80.9)).toBeCloseTo(0.08686571, 1);
+});
+
+it('From Gibibits to Tebibits and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Gibibits.toTebibits(value)
+            const convertBack = DataStorage.Tebibits.toGibibits(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Gibibits to Tebibits', () => {
+    expect(DataStorage.Gibibits.toTebibits(80.0)).toBeCloseTo(0.078125, 1);
+    expect(DataStorage.Gibibits.toTebibits(100900.0)).toBeCloseTo(98.5351563, 1);
+    expect(DataStorage.Gibibits.toTebibits(34304.0)).toBeCloseTo(33.5, 1);
+});
+
+it('From Gibibits to Petabits and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Gibibits.toPetabits(value)
+            const convertBack = DataStorage.Petabits.toGibibits(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Gibibits to Petabits', () => {
+    expect(DataStorage.Gibibits.toPetabits(34304.0)).toBeCloseTo(0.03683364, 1);
+    expect(DataStorage.Gibibits.toPetabits(20000.1)).toBeCloseTo(0.02147494385, 1);
+    expect(DataStorage.Gibibits.toPetabits(745058.0)).toBeCloseTo(0.8, 1);
+});
+
+it('From Gibibits to Pebibits and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Gibibits.toPebibits(value)
+            const convertBack = DataStorage.Pebibits.toGibibits(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Gibibits to Pebibits', () => {
+    expect(DataStorage.Gibibits.toPebibits(745058.0)).toBeCloseTo(0.710542679, 1);
+    expect(DataStorage.Gibibits.toPebibits(2.202e+6)).toBeCloseTo(2.1, 1);
+    expect(DataStorage.Gibibits.toPebibits(134900.0)).toBeCloseTo(0.128650665, 1);
+});
+
+it('From Gibibits to Bytes and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Gibibits.toBytes(value)
+            const convertBack = DataStorage.Bytes.toGibibits(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Gibibits to Bytes', () => {
+    expect(DataStorage.Gibibits.toBytes(0.812790609896)).toBeCloseTo(109090909.0, 1);
+    expect(DataStorage.Gibibits.toBytes(0.06705522537)).toBeCloseTo(9000000.0, 1);
+    expect(DataStorage.Gibibits.toBytes(0.00081)).toBeCloseTo(108716.35968, 1);
+});
+
+it('From Gibibits to Kilobytes and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Gibibits.toKilobytes(value)
+            const convertBack = DataStorage.Kilobytes.toGibibits(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Gibibits to Kilobytes', () => {
+    expect(DataStorage.Gibibits.toKilobytes(0.789)).toBeCloseTo(105897.787392, 1);
+    expect(DataStorage.Gibibits.toKilobytes(4.2195)).toBeCloseTo(566331.703296, 1);
+    expect(DataStorage.Gibibits.toKilobytes(1.7)).toBeCloseTo(228170.1376, 1);
+});
+
+it('From Gibibits to Kibibytes and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Gibibits.toKibibytes(value)
+            const convertBack = DataStorage.Kibibytes.toGibibits(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Gibibits to Kibibytes', () => {
+    expect(DataStorage.Gibibits.toKibibytes(0.76981277466)).toBeCloseTo(100900.9, 1);
+    expect(DataStorage.Gibibits.toKibibytes(0.5)).toBeCloseTo(65536.0, 1);
+    expect(DataStorage.Gibibits.toKibibytes(1.5)).toBeCloseTo(196608.0, 1);
+});
+
+it('From Gibibits to Megabytes and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Gibibits.toMegabytes(value)
+            const convertBack = DataStorage.Megabytes.toGibibits(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Gibibits to Megabytes', () => {
+    expect(DataStorage.Gibibits.toMegabytes(0.5)).toBeCloseTo(67.1089, 1);
+    expect(DataStorage.Gibibits.toMegabytes(2.9)).toBeCloseTo(389.231, 1);
+    expect(DataStorage.Gibibits.toMegabytes(0.09611249)).toBeCloseTo(12.9, 1);
+});
+
+it('From Gibibits to Mebibytes and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Gibibits.toMebibytes(value)
+            const convertBack = DataStorage.Mebibytes.toGibibits(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Gibibits to Mebibytes', () => {
+    expect(DataStorage.Gibibits.toMebibytes(6.7)).toBeCloseTo(857.6, 1);
+    expect(DataStorage.Gibibits.toMebibytes(90.9)).toBeCloseTo(11635.2, 1);
+    expect(DataStorage.Gibibits.toMebibytes(98.76)).toBeCloseTo(12641.28, 1);
+});
+
+it('From Gibibits to Gigabytes and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Gibibits.toGigabytes(value)
+            const convertBack = DataStorage.Gigabytes.toGibibits(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Gibibits to Gigabytes', () => {
+    expect(DataStorage.Gibibits.toGigabytes(17.0)).toBeCloseTo(2.281701376, 1);
+    expect(DataStorage.Gibibits.toGigabytes(42.195)).toBeCloseTo(5.66331703296, 1);
+    expect(DataStorage.Gibibits.toGigabytes(25.0)).toBeCloseTo(3.3554432, 1);
+});
+
+it('From Gibibits to Gibibytes and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Gibibits.toGibibytes(value)
+            const convertBack = DataStorage.Gibibytes.toGibibits(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Gibibits to Gibibytes', () => {
+    expect(DataStorage.Gibibits.toGibibytes(90.9)).toBeCloseTo(11.3625, 1);
+    expect(DataStorage.Gibibits.toGibibytes(42.195)).toBeCloseTo(5.274375, 1);
+    expect(DataStorage.Gibibits.toGibibytes(98.76)).toBeCloseTo(12.345, 1);
+});
+
+it('From Gibibits to Terabytes and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Gibibits.toTerabytes(value)
+            const convertBack = DataStorage.Terabytes.toGibibits(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Gibibits to Terabytes', () => {
+    expect(DataStorage.Gibibits.toTerabytes(33000.0)).toBeCloseTo(4.429185024, 1);
+    expect(DataStorage.Gibibits.toTerabytes(15000.0)).toBeCloseTo(2.01326592, 1);
+    expect(DataStorage.Gibibits.toTerabytes(11000.0)).toBeCloseTo(1.476395008, 1);
+});
+
+it('From Gibibits to Tebibytes and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Gibibits.toTebibytes(value)
+            const convertBack = DataStorage.Tebibytes.toGibibits(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Gibibits to Tebibytes', () => {
+    expect(DataStorage.Gibibits.toTebibytes(71300.0)).toBeCloseTo(8.70361328125, 1);
+    expect(DataStorage.Gibibits.toTebibytes(19990.0)).toBeCloseTo(2.440185546875, 1);
+    expect(DataStorage.Gibibits.toTebibytes(81250.0)).toBeCloseTo(9.918212890625, 1);
+});
+
+it('From Gibibits to Petabytes and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Gibibits.toPetabytes(value)
+            const convertBack = DataStorage.Petabytes.toGibibits(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Gibibits to Petabytes', () => {
+    expect(DataStorage.Gibibits.toPetabytes(2.5e+7)).toBeCloseTo(3.3554432, 1);
+    expect(DataStorage.Gibibits.toPetabytes(7.0e+7)).toBeCloseTo(9.39524096, 1);
+    expect(DataStorage.Gibibits.toPetabytes(1.2e+7)).toBeCloseTo(1.610612736, 1);
+});
+
+it('From Gibibits to Pebibytes and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Gibibits.toPebibytes(value)
+            const convertBack = DataStorage.Pebibytes.toGibibits(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Gibibits to Pebibytes', () => {
+    expect(DataStorage.Gibibits.toPebibytes(6.4e+7)).toBeCloseTo(7.62939453125, 1);
+    expect(DataStorage.Gibibits.toPebibytes(7.13e+7)).toBeCloseTo(8.499622344971, 1);
+    expect(DataStorage.Gibibits.toPebibytes(42195000.0)).toBeCloseTo(5.030035972595, 1);
+});
+
+it('From Gibibytes to Bits and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Gibibytes.toBits(value)
+            const convertBack = DataStorage.Bits.toGibibytes(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Gibibytes to Bits', () => {
+    expect(DataStorage.Gibibytes.toBits(0.0000789)).toBeCloseTo(677745.8393088, 1);
+    expect(DataStorage.Gibibytes.toBits(0.000042195)).toBeCloseTo(362452.2901094, 1);
+    expect(DataStorage.Gibibytes.toBits(0.000012)).toBeCloseTo(103079.215104, 1);
+});
+
+it('From Gibibytes to Kilobits and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Gibibytes.toKilobits(value)
+            const convertBack = DataStorage.Kilobits.toGibibytes(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Gibibytes to Kilobits', () => {
+    expect(DataStorage.Gibibytes.toKilobits(0.067)).toBeCloseTo(575525.617664, 1);
+    expect(DataStorage.Gibibytes.toKilobits(0.0508)).toBeCloseTo(436368.6772736, 1);
+    expect(DataStorage.Gibibytes.toKilobits(0.017)).toBeCloseTo(146028.888064, 1);
+});
+
+it('From Gibibytes to Kibibits and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Gibibytes.toKibibits(value)
+            const convertBack = DataStorage.Kibibits.toGibibytes(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Gibibytes to Kibibits', () => {
+    expect(DataStorage.Gibibytes.toKibibits(0.01999)).toBeCloseTo(167688.27392, 1);
+    expect(DataStorage.Gibibytes.toKibibits(0.01234)).toBeCloseTo(103515.42272, 1);
+    expect(DataStorage.Gibibytes.toKibibits(0.08125)).toBeCloseTo(681574.4, 1);
+});
+
+it('From Gibibytes to Megabits and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Gibibytes.toMegabits(value)
+            const convertBack = DataStorage.Megabits.toGibibytes(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Gibibytes to Megabits', () => {
+    expect(DataStorage.Gibibytes.toMegabits(0.7)).toBeCloseTo(6012.9542144, 1);
+    expect(DataStorage.Gibibytes.toMegabits(36.6)).toBeCloseTo(314391.6060672, 1);
+    expect(DataStorage.Gibibytes.toMegabits(55.55)).toBeCloseTo(477170.8665856, 1);
+});
+
+it('From Gibibytes to Mebibits and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Gibibytes.toMebibits(value)
+            const convertBack = DataStorage.Mebibits.toGibibytes(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Gibibytes to Mebibits', () => {
+    expect(DataStorage.Gibibytes.toMebibits(7.89)).toBeCloseTo(64634.88, 1);
+    expect(DataStorage.Gibibytes.toMebibits(3.3)).toBeCloseTo(27033.6, 1);
+    expect(DataStorage.Gibibytes.toMebibits(55.55)).toBeCloseTo(455065.6, 1);
+});
+
+it('From Gibibytes to Gigabits and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Gibibytes.toGigabits(value)
+            const convertBack = DataStorage.Gigabits.toGibibytes(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Gibibytes to Gigabits', () => {
+    expect(DataStorage.Gibibytes.toGigabits(2.5)).toBeCloseTo(21.47483648, 1);
+    expect(DataStorage.Gibibytes.toGigabits(812.5)).toBeCloseTo(6979.321856, 1);
+    expect(DataStorage.Gibibytes.toGigabits(8.1)).toBeCloseTo(69.5784701952, 1);
+});
+
+it('From Gibibytes to Gibibits and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Gibibytes.toGibibits(value)
+            const convertBack = DataStorage.Gibibits.toGibibytes(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Gibibytes to Gibibits', () => {
+    expect(DataStorage.Gibibytes.toGibibits(123.4)).toBeCloseTo(987.2, 1);
+    expect(DataStorage.Gibibytes.toGibibits(4.5)).toBeCloseTo(36.0, 1);
+    expect(DataStorage.Gibibytes.toGibibits(0.7)).toBeCloseTo(5.6, 1);
+});
+
+it('From Gibibytes to Terabits and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Gibibytes.toTerabits(value)
+            const convertBack = DataStorage.Terabits.toGibibytes(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Gibibytes to Terabits', () => {
+    expect(DataStorage.Gibibytes.toTerabits(508.0)).toBeCloseTo(4.363686772736, 1);
+    expect(DataStorage.Gibibytes.toTerabits(700.0)).toBeCloseTo(6.0129542144, 1);
+    expect(DataStorage.Gibibytes.toTerabits(789.0)).toBeCloseTo(6.777458393088, 1);
+});
+
+it('From Gibibytes to Tebibits and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Gibibytes.toTebibits(value)
+            const convertBack = DataStorage.Tebibits.toGibibytes(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Gibibytes to Tebibits', () => {
+    expect(DataStorage.Gibibytes.toTebibits(1200.0)).toBeCloseTo(9.375, 1);
+    expect(DataStorage.Gibibytes.toTebibits(713.0)).toBeCloseTo(5.5703125, 1);
+    expect(DataStorage.Gibibytes.toTebibits(150.0)).toBeCloseTo(1.171875, 1);
+});
+
+it('From Gibibytes to Petabits and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Gibibytes.toPetabits(value)
+            const convertBack = DataStorage.Petabits.toGibibytes(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Gibibytes to Petabits', () => {
+    expect(DataStorage.Gibibytes.toPetabits(555500.0)).toBeCloseTo(4.771708665856, 1);
+    expect(DataStorage.Gibibytes.toPetabits(909000.0)).toBeCloseTo(7.808250544128, 1);
+    expect(DataStorage.Gibibytes.toPetabits(812500.0)).toBeCloseTo(6.979321856, 1);
+});
+
+it('From Gibibytes to Pebibits and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Gibibytes.toPebibits(value)
+            const convertBack = DataStorage.Pebibits.toGibibytes(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Gibibytes to Pebibits', () => {
+    expect(DataStorage.Gibibytes.toPebibits(508000.0)).toBeCloseTo(3.875732421875, 1);
+    expect(DataStorage.Gibibytes.toPebibits(909000.0)).toBeCloseTo(6.935119628906, 1);
+    expect(DataStorage.Gibibytes.toPebibits(1.1e+6)).toBeCloseTo(8.392333984375, 1);
+});
+
+it('From Gibibytes to Bytes and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Gibibytes.toBytes(value)
+            const convertBack = DataStorage.Bytes.toGibibytes(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Gibibytes to Bytes', () => {
+    expect(DataStorage.Gibibytes.toBytes(0.000713)).toBeCloseTo(765577.920512, 1);
+    expect(DataStorage.Gibibytes.toBytes(0.00025)).toBeCloseTo(268435.456, 1);
+    expect(DataStorage.Gibibytes.toBytes(0.00015)).toBeCloseTo(161061.2736, 1);
+});
+
+it('From Gibibytes to Kilobytes and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Gibibytes.toKilobytes(value)
+            const convertBack = DataStorage.Kilobytes.toGibibytes(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Gibibytes to Kilobytes', () => {
+    expect(DataStorage.Gibibytes.toKilobytes(0.81)).toBeCloseTo(869730.87744, 1);
+    expect(DataStorage.Gibibytes.toKilobytes(0.1999)).toBeCloseTo(214640.9906176, 1);
+    expect(DataStorage.Gibibytes.toKilobytes(0.909)).toBeCloseTo(976031.318016, 1);
+});
+
+it('From Gibibytes to Kibibytes and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Gibibytes.toKibibytes(value)
+            const convertBack = DataStorage.Kibibytes.toGibibytes(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Gibibytes to Kibibytes', () => {
+    expect(DataStorage.Gibibytes.toKibibytes(0.17)).toBeCloseTo(178257.92, 1);
+    expect(DataStorage.Gibibytes.toKibibytes(0.25)).toBeCloseTo(262144.0, 1);
+    expect(DataStorage.Gibibytes.toKibibytes(0.09876)).toBeCloseTo(103557.36576, 1);
+});
+
+it('From Gibibytes to Megabytes and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Gibibytes.toMegabytes(value)
+            const convertBack = DataStorage.Megabytes.toGibibytes(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Gibibytes to Megabytes', () => {
+    expect(DataStorage.Gibibytes.toMegabytes(19.99)).toBeCloseTo(21464.09906176, 1);
+    expect(DataStorage.Gibibytes.toMegabytes(3.3)).toBeCloseTo(3543.3480192, 1);
+    expect(DataStorage.Gibibytes.toMegabytes(42.195)).toBeCloseTo(45306.53626368, 1);
+});
+
+it('From Gibibytes to Mebibytes and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Gibibytes.toMebibytes(value)
+            const convertBack = DataStorage.Mebibytes.toGibibytes(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Gibibytes to Mebibytes', () => {
+    expect(DataStorage.Gibibytes.toMebibytes(6.7)).toBeCloseTo(6860.8, 1);
+    expect(DataStorage.Gibibytes.toMebibytes(8.1)).toBeCloseTo(8294.4, 1);
+    expect(DataStorage.Gibibytes.toMebibytes(17.0)).toBeCloseTo(17408.0, 1);
+});
+
+it('From Gibibytes to Gigabytes and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Gibibytes.toGigabytes(value)
+            const convertBack = DataStorage.Gigabytes.toGibibytes(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Gibibytes to Gigabytes', () => {
+    expect(DataStorage.Gibibytes.toGigabytes(1.1)).toBeCloseTo(1.1811160064, 1);
+    expect(DataStorage.Gibibytes.toGigabytes(17.0)).toBeCloseTo(18.253611008, 1);
+    expect(DataStorage.Gibibytes.toGigabytes(19.99)).toBeCloseTo(21.46409906176, 1);
+});
+
+it('From Gibibytes to Terabytes and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Gibibytes.toTerabytes(value)
+            const convertBack = DataStorage.Terabytes.toGibibytes(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Gibibytes to Terabytes', () => {
+    expect(DataStorage.Gibibytes.toTerabytes(3660.0)).toBeCloseTo(3.92989507584, 1);
+    expect(DataStorage.Gibibytes.toTerabytes(9090.0)).toBeCloseTo(9.76031318016, 1);
+    expect(DataStorage.Gibibytes.toTerabytes(4500.0)).toBeCloseTo(4.831838208, 1);
+});
+
+it('From Gibibytes to Tebibytes and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Gibibytes.toTebibytes(value)
+            const convertBack = DataStorage.Tebibytes.toGibibytes(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Gibibytes to Tebibytes', () => {
+    expect(DataStorage.Gibibytes.toTebibytes(9876.0)).toBeCloseTo(9.64453125, 1);
+    expect(DataStorage.Gibibytes.toTebibytes(6400.0)).toBeCloseTo(6.25, 1);
+    expect(DataStorage.Gibibytes.toTebibytes(1999.0)).toBeCloseTo(1.9521484375, 1);
+});
+
+it('From Gibibytes to Petabytes and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Gibibytes.toPetabytes(value)
+            const convertBack = DataStorage.Petabytes.toGibibytes(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Gibibytes to Petabytes', () => {
+    expect(DataStorage.Gibibytes.toPetabytes(9.09e+6)).toBeCloseTo(9.76031318016, 1);
+    expect(DataStorage.Gibibytes.toPetabytes(6.7e+6)).toBeCloseTo(7.1940702208, 1);
+    expect(DataStorage.Gibibytes.toPetabytes(2.5e+6)).toBeCloseTo(2.68435456, 1);
+});
+
+it('From Gibibytes to Pebibytes and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Gibibytes.toPebibytes(value)
+            const convertBack = DataStorage.Pebibytes.toGibibytes(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Gibibytes to Pebibytes', () => {
+    expect(DataStorage.Gibibytes.toPebibytes(6.7e+6)).toBeCloseTo(6.389617919922, 1);
+    expect(DataStorage.Gibibytes.toPebibytes(1.7e+6)).toBeCloseTo(1.621246337891, 1);
+    expect(DataStorage.Gibibytes.toPebibytes(8.1e+6)).toBeCloseTo(7.724761962891, 1);
 });
 
 it('From Gigabits to Bits and back', () => {
@@ -211,6 +1469,24 @@ it('Convert known Gigabits to Kilobits', () => {
     expect(DataStorage.Gigabits.toKilobits(6.1)).toBeCloseTo(6.1e+6, 1);
 });
 
+it('From Gigabits to Kibibits and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Gigabits.toKibibits(value)
+            const convertBack = DataStorage.Kibibits.toGigabits(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Gigabits to Kibibits', () => {
+    expect(DataStorage.Gigabits.toKibibits(0.1026048)).toBeCloseTo(100200.0, 1);
+    expect(DataStorage.Gigabits.toKibibits(0.8)).toBeCloseTo(781250.0, 1);
+    expect(DataStorage.Gigabits.toKibibits(0.012)).toBeCloseTo(11718.75, 1);
+    expect(DataStorage.Gigabits.toKibibits(0.002)).toBeCloseTo(1953.125, 1);
+});
+
 it('From Gigabits to Megabits and back', () => {
     fc.assert(
         fc.property(fc.float(), value => {
@@ -226,108 +1502,6 @@ it('Convert known Gigabits to Megabits', () => {
     expect(DataStorage.Gigabits.toMegabits(6.1)).toBeCloseTo(6100.0, 1);
     expect(DataStorage.Gigabits.toMegabits(0.961)).toBeCloseTo(961.0, 1);
     expect(DataStorage.Gigabits.toMegabits(1.2e-3)).toBeCloseTo(1.2, 1);
-});
-
-it('From Gigabits to Terabits and back', () => {
-    fc.assert(
-        fc.property(fc.float(), value => {
-            const convertTo = DataStorage.Gigabits.toTerabits(value)
-            const convertBack = DataStorage.Terabits.toGigabits(convertTo)
-
-            expect(convertBack).toBeCloseTo(convertBack, 1);
-        })
-    )
-});
-
-it('Convert known Gigabits to Terabits', () => {
-    expect(DataStorage.Gigabits.toTerabits(1200.0)).toBeCloseTo(1.2, 1);
-    expect(DataStorage.Gigabits.toTerabits(90012.0)).toBeCloseTo(90.012, 1);
-    expect(DataStorage.Gigabits.toTerabits(8000.0)).toBeCloseTo(8.0, 1);
-});
-
-it('From Gigabits to Kilobytes and back', () => {
-    fc.assert(
-        fc.property(fc.float(), value => {
-            const convertTo = DataStorage.Gigabits.toKilobytes(value)
-            const convertBack = DataStorage.Kilobytes.toGigabits(convertTo)
-
-            expect(convertBack).toBeCloseTo(convertBack, 1);
-        })
-    )
-});
-
-it('Convert known Gigabits to Kilobytes', () => {
-    expect(DataStorage.Gigabits.toKilobytes(1.2)).toBeCloseTo(150000.0, 1);
-    expect(DataStorage.Gigabits.toKilobytes(0.9)).toBeCloseTo(112500.0, 1);
-    expect(DataStorage.Gigabits.toKilobytes(0.001)).toBeCloseTo(125.0, 1);
-});
-
-it('From Gigabits to Megabytes and back', () => {
-    fc.assert(
-        fc.property(fc.float(), value => {
-            const convertTo = DataStorage.Gigabits.toMegabytes(value)
-            const convertBack = DataStorage.Megabytes.toGigabits(convertTo)
-
-            expect(convertBack).toBeCloseTo(convertBack, 1);
-        })
-    )
-});
-
-it('Convert known Gigabits to Megabytes', () => {
-    expect(DataStorage.Gigabits.toMegabytes(0.9)).toBeCloseTo(112.5, 1);
-    expect(DataStorage.Gigabits.toMegabytes(1.2)).toBeCloseTo(150.0, 1);
-    expect(DataStorage.Gigabits.toMegabytes(80.1)).toBeCloseTo(10012.5, 1);
-});
-
-it('From Gigabits to Gigabytes and back', () => {
-    fc.assert(
-        fc.property(fc.float(), value => {
-            const convertTo = DataStorage.Gigabits.toGigabytes(value)
-            const convertBack = DataStorage.Gigabytes.toGigabits(convertTo)
-
-            expect(convertBack).toBeCloseTo(convertBack, 1);
-        })
-    )
-});
-
-it('Convert known Gigabits to Gigabytes', () => {
-    expect(DataStorage.Gigabits.toGigabytes(99.0)).toBeCloseTo(12.375, 1);
-    expect(DataStorage.Gigabits.toGigabytes(123.123)).toBeCloseTo(15.390375, 1);
-    expect(DataStorage.Gigabits.toGigabytes(8000.9)).toBeCloseTo(1000.1125, 1);
-});
-
-it('From Gigabits to Terabytes and back', () => {
-    fc.assert(
-        fc.property(fc.float(), value => {
-            const convertTo = DataStorage.Gigabits.toTerabytes(value)
-            const convertBack = DataStorage.Terabytes.toGigabits(convertTo)
-
-            expect(convertBack).toBeCloseTo(convertBack, 1);
-        })
-    )
-});
-
-it('Convert known Gigabits to Terabytes', () => {
-    expect(DataStorage.Gigabits.toTerabytes(9000.0)).toBeCloseTo(1.125, 1);
-    expect(DataStorage.Gigabits.toTerabytes(1234567.0)).toBeCloseTo(154.320875, 1);
-    expect(DataStorage.Gigabits.toTerabytes(613.0)).toBeCloseTo(0.076625, 1);
-});
-
-it('From Gigabits to Kibibits and back', () => {
-    fc.assert(
-        fc.property(fc.float(), value => {
-            const convertTo = DataStorage.Gigabits.toKibibits(value)
-            const convertBack = DataStorage.Kibibits.toGigabits(convertTo)
-
-            expect(convertBack).toBeCloseTo(convertBack, 1);
-        })
-    )
-});
-
-it('Convert known Gigabits to Kibibits', () => {
-    expect(DataStorage.Gigabits.toKibibits(0.8)).toBeCloseTo(781250.0, 1);
-    expect(DataStorage.Gigabits.toKibibits(0.012)).toBeCloseTo(11718.75, 1);
-    expect(DataStorage.Gigabits.toKibibits(0.002)).toBeCloseTo(1953.125, 1);
 });
 
 it('From Gigabits to Mebibits and back', () => {
@@ -347,6 +1521,278 @@ it('Convert known Gigabits to Mebibits', () => {
     expect(DataStorage.Gigabits.toMebibits(6.1)).toBeCloseTo(5817.413330078125, 1);
 });
 
+it('From Gigabits to Gibibits and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Gigabits.toGibibits(value)
+            const convertBack = DataStorage.Gibibits.toGigabits(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Gigabits to Gibibits', () => {
+    expect(DataStorage.Gigabits.toGibibits(4.5)).toBeCloseTo(4.19095158577, 1);
+    expect(DataStorage.Gigabits.toGibibits(98.76)).toBeCloseTo(91.97741746902, 1);
+    expect(DataStorage.Gigabits.toGibibits(333.0)).toBeCloseTo(310.130417347, 1);
+});
+
+it('From Gigabits to Terabits and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Gigabits.toTerabits(value)
+            const convertBack = DataStorage.Terabits.toGigabits(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Gigabits to Terabits', () => {
+    expect(DataStorage.Gigabits.toTerabits(1200.0)).toBeCloseTo(1.2, 1);
+    expect(DataStorage.Gigabits.toTerabits(90012.0)).toBeCloseTo(90.012, 1);
+    expect(DataStorage.Gigabits.toTerabits(8000.0)).toBeCloseTo(8.0, 1);
+});
+
+it('From Gigabits to Tebibits and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Gigabits.toTebibits(value)
+            const convertBack = DataStorage.Tebibits.toGigabits(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Gigabits to Tebibits', () => {
+    expect(DataStorage.Gigabits.toTebibits(600.5)).toBeCloseTo(0.54615157, 1);
+    expect(DataStorage.Gigabits.toTebibits(1319.41)).toBeCloseTo(1.2, 1);
+    expect(DataStorage.Gigabits.toTebibits(900.0)).toBeCloseTo(0.818545, 1);
+});
+
+it('From Gigabits to Petabits and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Gigabits.toPetabits(value)
+            const convertBack = DataStorage.Petabits.toGigabits(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Gigabits to Petabits', () => {
+    expect(DataStorage.Gigabits.toPetabits(90000.0)).toBeCloseTo(0.09, 1);
+    expect(DataStorage.Gigabits.toPetabits(1234567.0)).toBeCloseTo(1.234567, 1);
+    expect(DataStorage.Gigabits.toPetabits(2.4e+6)).toBeCloseTo(2.4, 1);
+});
+
+it('From Gigabits to Pebibits and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Gigabits.toPebibits(value)
+            const convertBack = DataStorage.Pebibits.toGigabits(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Gigabits to Pebibits', () => {
+    expect(DataStorage.Gigabits.toPebibits(4000099.0)).toBeCloseTo(3.552801608, 1);
+    expect(DataStorage.Gigabits.toPebibits(123456.0)).toBeCloseTo(0.109650955, 1);
+    expect(DataStorage.Gigabits.toPebibits(1.7e+6)).toBeCloseTo(1.50990331349, 1);
+});
+
+it('From Gigabits to Bytes and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Gigabits.toBytes(value)
+            const convertBack = DataStorage.Bytes.toGigabits(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Gigabits to Bytes', () => {
+    expect(DataStorage.Gigabits.toBytes(1.44e-8)).toBeCloseTo(1.8, 1);
+    expect(DataStorage.Gigabits.toBytes(0.98765)).toBeCloseTo(123456250.0, 1);
+    expect(DataStorage.Gigabits.toBytes(11.1)).toBeCloseTo(1.3875e+9, 1);
+});
+
+it('From Gigabits to Kilobytes and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Gigabits.toKilobytes(value)
+            const convertBack = DataStorage.Kilobytes.toGigabits(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Gigabits to Kilobytes', () => {
+    expect(DataStorage.Gigabits.toKilobytes(1.2)).toBeCloseTo(150000.0, 1);
+    expect(DataStorage.Gigabits.toKilobytes(0.9)).toBeCloseTo(112500.0, 1);
+    expect(DataStorage.Gigabits.toKilobytes(0.001)).toBeCloseTo(125.0, 1);
+});
+
+it('From Gigabits to Kibibytes and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Gigabits.toKibibytes(value)
+            const convertBack = DataStorage.Kibibytes.toGigabits(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Gigabits to Kibibytes', () => {
+    expect(DataStorage.Gigabits.toKibibytes(2.5)).toBeCloseTo(305175.78125, 1);
+    expect(DataStorage.Gigabits.toKibibytes(3.66)).toBeCloseTo(446777.34375, 1);
+    expect(DataStorage.Gigabits.toKibibytes(6.4)).toBeCloseTo(781250.0, 1);
+});
+
+it('From Gigabits to Megabytes and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Gigabits.toMegabytes(value)
+            const convertBack = DataStorage.Megabytes.toGigabits(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Gigabits to Megabytes', () => {
+    expect(DataStorage.Gigabits.toMegabytes(0.9)).toBeCloseTo(112.5, 1);
+    expect(DataStorage.Gigabits.toMegabytes(1.2)).toBeCloseTo(150.0, 1);
+    expect(DataStorage.Gigabits.toMegabytes(80.1)).toBeCloseTo(10012.5, 1);
+});
+
+it('From Gigabits to Mebibytes and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Gigabits.toMebibytes(value)
+            const convertBack = DataStorage.Mebibytes.toGigabits(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Gigabits to Mebibytes', () => {
+    expect(DataStorage.Gigabits.toMebibytes(0.0562037)).toBeCloseTo(6.7, 1);
+    expect(DataStorage.Gigabits.toMebibytes(2.3)).toBeCloseTo(274.181, 1);
+    expect(DataStorage.Gigabits.toMebibytes(14.8)).toBeCloseTo(1764.297, 1);
+});
+
+it('From Gigabits to Gigabytes and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Gigabits.toGigabytes(value)
+            const convertBack = DataStorage.Gigabytes.toGigabits(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Gigabits to Gigabytes', () => {
+    expect(DataStorage.Gigabits.toGigabytes(99.0)).toBeCloseTo(12.375, 1);
+    expect(DataStorage.Gigabits.toGigabytes(123.123)).toBeCloseTo(15.390375, 1);
+    expect(DataStorage.Gigabits.toGigabytes(8000.9)).toBeCloseTo(1000.1125, 1);
+});
+
+it('From Gigabits to Gibibytes and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Gigabits.toGibibytes(value)
+            const convertBack = DataStorage.Gibibytes.toGigabits(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Gigabits to Gibibytes', () => {
+    expect(DataStorage.Gigabits.toGibibytes(56.9)).toBeCloseTo(6.624032, 1);
+    expect(DataStorage.Gigabits.toGibibytes(123.0)).toBeCloseTo(14.3191, 1);
+    expect(DataStorage.Gigabits.toGibibytes(7730.94)).toBeCloseTo(900.0, 1);
+});
+
+it('From Gigabits to Terabytes and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Gigabits.toTerabytes(value)
+            const convertBack = DataStorage.Terabytes.toGigabits(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Gigabits to Terabytes', () => {
+    expect(DataStorage.Gigabits.toTerabytes(9000.0)).toBeCloseTo(1.125, 1);
+    expect(DataStorage.Gigabits.toTerabytes(1234567.0)).toBeCloseTo(154.320875, 1);
+    expect(DataStorage.Gigabits.toTerabytes(613.0)).toBeCloseTo(0.076625, 1);
+});
+
+it('From Gigabits to Tebibytes and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Gigabits.toTebibytes(value)
+            const convertBack = DataStorage.Tebibytes.toGigabits(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Gigabits to Tebibytes', () => {
+    expect(DataStorage.Gigabits.toTebibytes(7730.0)).toBeCloseTo(0.8787993, 1);
+    expect(DataStorage.Gigabits.toTebibytes(800.0)).toBeCloseTo(0.0909495, 1);
+    expect(DataStorage.Gigabits.toTebibytes(10555.3)).toBeCloseTo(1.2, 1);
+});
+
+it('From Gigabits to Petabytes and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Gigabits.toPetabytes(value)
+            const convertBack = DataStorage.Petabytes.toGigabits(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Gigabits to Petabytes', () => {
+    expect(DataStorage.Gigabits.toPetabytes(1.6e+6)).toBeCloseTo(0.2, 1);
+    expect(DataStorage.Gigabits.toPetabytes(480909.5)).toBeCloseTo(0.0601136875, 1);
+    expect(DataStorage.Gigabits.toPetabytes(900890.0)).toBeCloseTo(0.11261125, 1);
+});
+
+it('From Gigabits to Pebibytes and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Gigabits.toPebibytes(value)
+            const convertBack = DataStorage.Pebibytes.toGigabits(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Gigabits to Pebibytes', () => {
+    expect(DataStorage.Gigabits.toPebibytes(900890.0)).toBeCloseTo(0.100018882, 1);
+    expect(DataStorage.Gigabits.toPebibytes(100200300.0)).toBeCloseTo(11.1244680134, 1);
+    expect(DataStorage.Gigabits.toPebibytes(810648.0)).toBeCloseTo(0.09, 1);
+});
+
 it('From Gigabytes to Bits and back', () => {
     fc.assert(
         fc.property(fc.float(), value => {
@@ -361,7 +1807,7 @@ it('From Gigabytes to Bits and back', () => {
 it('Convert known Gigabytes to Bits', () => {
     expect(DataStorage.Gigabytes.toBits(0.004)).toBeCloseTo(32000000.0, 1);
     expect(DataStorage.Gigabytes.toBits(0.012)).toBeCloseTo(96000000.0, 1);
-    expect(DataStorage.Gigabytes.toBits(3e-9)).toBeCloseTo(24.0, 1);
+    expect(DataStorage.Gigabytes.toBits(3.0e-9)).toBeCloseTo(24.0, 1);
 });
 
 it('From Gigabytes to Kilobits and back', () => {
@@ -381,6 +1827,23 @@ it('Convert known Gigabytes to Kilobits', () => {
     expect(DataStorage.Gigabytes.toKilobits(0.0078)).toBeCloseTo(62400.0, 1);
 });
 
+it('From Gigabytes to Kibibits and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Gigabytes.toKibibits(value)
+            const convertBack = DataStorage.Kibibits.toGigabytes(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Gigabytes to Kibibits', () => {
+    expect(DataStorage.Gigabytes.toKibibits(0.05)).toBeCloseTo(390625.0, 1);
+    expect(DataStorage.Gigabytes.toKibibits(0.008)).toBeCloseTo(62500.0, 1);
+    expect(DataStorage.Gigabytes.toKibibits(0.00123)).toBeCloseTo(9609.375, 1);
+});
+
 it('From Gigabytes to Megabits and back', () => {
     fc.assert(
         fc.property(fc.float(), value => {
@@ -396,6 +1859,23 @@ it('Convert known Gigabytes to Megabits', () => {
     expect(DataStorage.Gigabytes.toMegabits(0.0078)).toBeCloseTo(62.4, 1);
     expect(DataStorage.Gigabytes.toMegabits(0.01)).toBeCloseTo(80.0, 1);
     expect(DataStorage.Gigabytes.toMegabits(0.001234)).toBeCloseTo(9.872, 1);
+});
+
+it('From Gigabytes to Mebibits and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Gigabytes.toMebibits(value)
+            const convertBack = DataStorage.Mebibits.toGigabytes(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Gigabytes to Mebibits', () => {
+    expect(DataStorage.Gigabytes.toMebibits(0.009)).toBeCloseTo(68.66451, 1);
+    expect(DataStorage.Gigabytes.toMebibits(15.0)).toBeCloseTo(114440.9179688, 1);
+    expect(DataStorage.Gigabytes.toMebibits(5.08)).toBeCloseTo(38757.32421875, 1);
 });
 
 it('From Gigabytes to Gigabits and back', () => {
@@ -415,6 +1895,23 @@ it('Convert known Gigabytes to Gigabits', () => {
     expect(DataStorage.Gigabytes.toGigabits(0.01)).toBeCloseTo(0.08, 1);
 });
 
+it('From Gigabytes to Gibibits and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Gigabytes.toGibibits(value)
+            const convertBack = DataStorage.Gibibits.toGigabytes(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Gigabytes to Gibibits', () => {
+    expect(DataStorage.Gigabytes.toGibibits(3.3)).toBeCloseTo(24.58691596985, 1);
+    expect(DataStorage.Gigabytes.toGibibits(5.08)).toBeCloseTo(37.84894943237, 1);
+    expect(DataStorage.Gigabytes.toGibibits(7.89)).toBeCloseTo(58.78508090973, 1);
+});
+
 it('From Gigabytes to Terabits and back', () => {
     fc.assert(
         fc.property(fc.float(), value => {
@@ -430,6 +1927,74 @@ it('Convert known Gigabytes to Terabits', () => {
     expect(DataStorage.Gigabytes.toTerabits(70.0)).toBeCloseTo(0.56, 1);
     expect(DataStorage.Gigabytes.toTerabits(9001.0)).toBeCloseTo(72.008, 1);
     expect(DataStorage.Gigabytes.toTerabits(768123.9)).toBeCloseTo(6144.9912, 1);
+});
+
+it('From Gigabytes to Tebibits and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Gigabytes.toTebibits(value)
+            const convertBack = DataStorage.Tebibits.toGigabytes(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Gigabytes to Tebibits', () => {
+    expect(DataStorage.Gigabytes.toTebibits(713.0)).toBeCloseTo(5.187757778913, 1);
+    expect(DataStorage.Gigabytes.toTebibits(909.0)).toBeCloseTo(6.613845471293, 1);
+    expect(DataStorage.Gigabytes.toTebibits(1200.0)).toBeCloseTo(8.73114913702, 1);
+});
+
+it('From Gigabytes to Petabits and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Gigabytes.toPetabits(value)
+            const convertBack = DataStorage.Petabits.toGigabytes(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Gigabytes to Petabits', () => {
+    expect(DataStorage.Gigabytes.toPetabits(250000.0)).toBeCloseTo(2.0, 1);
+    expect(DataStorage.Gigabytes.toPetabits(366000.0)).toBeCloseTo(2.928, 1);
+    expect(DataStorage.Gigabytes.toPetabits(421950.0)).toBeCloseTo(3.3756, 1);
+});
+
+it('From Gigabytes to Pebibits and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Gigabytes.toPebibits(value)
+            const convertBack = DataStorage.Pebibits.toGigabytes(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Gigabytes to Pebibits', () => {
+    expect(DataStorage.Gigabytes.toPebibits(713000.0)).toBeCloseTo(5.06616970597, 1);
+    expect(DataStorage.Gigabytes.toPebibits(508000.0)).toBeCloseTo(3.609557097661, 1);
+    expect(DataStorage.Gigabytes.toPebibits(670000.0)).toBeCloseTo(4.760636329593, 1);
+});
+
+it('From Gigabytes to Bytes and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Gigabytes.toBytes(value)
+            const convertBack = DataStorage.Bytes.toGigabytes(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Gigabytes to Bytes', () => {
+    expect(DataStorage.Gigabytes.toBytes(0.00012)).toBeCloseTo(120000.0, 1);
+    expect(DataStorage.Gigabytes.toBytes(0.000333)).toBeCloseTo(333000.0, 1);
+    expect(DataStorage.Gigabytes.toBytes(0.000508)).toBeCloseTo(508000.0, 1);
 });
 
 it('From Gigabytes to Kilobytes and back', () => {
@@ -449,6 +2014,23 @@ it('Convert known Gigabytes to Kilobytes', () => {
     expect(DataStorage.Gigabytes.toKilobytes(0.00123)).toBeCloseTo(1230.0, 1);
 });
 
+it('From Gigabytes to Kibibytes and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Gigabytes.toKibibytes(value)
+            const convertBack = DataStorage.Kibibytes.toGigabytes(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Gigabytes to Kibibytes', () => {
+    expect(DataStorage.Gigabytes.toKibibytes(0.15)).toBeCloseTo(146484.375, 1);
+    expect(DataStorage.Gigabytes.toKibibytes(0.17)).toBeCloseTo(166015.625, 1);
+    expect(DataStorage.Gigabytes.toKibibytes(0.789)).toBeCloseTo(770507.8125, 1);
+});
+
 it('From Gigabytes to Megabytes and back', () => {
     fc.assert(
         fc.property(fc.float(), value => {
@@ -464,6 +2046,40 @@ it('Convert known Gigabytes to Megabytes', () => {
     expect(DataStorage.Gigabytes.toMegabytes(0.9)).toBeCloseTo(900.0, 1);
     expect(DataStorage.Gigabytes.toMegabytes(12.0)).toBeCloseTo(12000.0, 1);
     expect(DataStorage.Gigabytes.toMegabytes(35.6)).toBeCloseTo(35600.0, 1);
+});
+
+it('From Gigabytes to Mebibytes and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Gigabytes.toMebibytes(value)
+            const convertBack = DataStorage.Mebibytes.toGigabytes(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Gigabytes to Mebibytes', () => {
+    expect(DataStorage.Gigabytes.toMebibytes(2.5)).toBeCloseTo(2384.185791016, 1);
+    expect(DataStorage.Gigabytes.toMebibytes(17.0)).toBeCloseTo(16212.46337891, 1);
+    expect(DataStorage.Gigabytes.toMebibytes(8.1)).toBeCloseTo(7724.761962891, 1);
+});
+
+it('From Gigabytes to Gibibytes and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Gigabytes.toGibibytes(value)
+            const convertBack = DataStorage.Gibibytes.toGigabytes(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Gigabytes to Gibibytes', () => {
+    expect(DataStorage.Gigabytes.toGibibytes(812.5)).toBeCloseTo(756.6995918751, 1);
+    expect(DataStorage.Gigabytes.toGibibytes(55.55)).toBeCloseTo(51.73496901989, 1);
+    expect(DataStorage.Gigabytes.toGibibytes(90.9)).toBeCloseTo(84.65722203255, 1);
 });
 
 it('From Gigabytes to Terabytes and back', () => {
@@ -483,38 +2099,55 @@ it('Convert known Gigabytes to Terabytes', () => {
     expect(DataStorage.Gigabytes.toTerabytes(900100.0)).toBeCloseTo(900.1, 1);
 });
 
-it('From Gigabytes to Kibibits and back', () => {
+it('From Gigabytes to Tebibytes and back', () => {
     fc.assert(
         fc.property(fc.float(), value => {
-            const convertTo = DataStorage.Gigabytes.toKibibits(value)
-            const convertBack = DataStorage.Kibibits.toGigabytes(convertTo)
+            const convertTo = DataStorage.Gigabytes.toTebibytes(value)
+            const convertBack = DataStorage.Tebibytes.toGigabytes(convertTo)
 
             expect(convertBack).toBeCloseTo(convertBack, 1);
         })
     )
 });
 
-it('Convert known Gigabytes to Kibibits', () => {
-    expect(DataStorage.Gigabytes.toKibibits(0.05)).toBeCloseTo(390625.0, 1);
-    expect(DataStorage.Gigabytes.toKibibits(0.008)).toBeCloseTo(62500.0, 1);
-    expect(DataStorage.Gigabytes.toKibibits(0.00123)).toBeCloseTo(9609.375, 1);
+it('Convert known Gigabytes to Tebibytes', () => {
+    expect(DataStorage.Gigabytes.toTebibytes(7000.0)).toBeCloseTo(6.36646291241, 1);
+    expect(DataStorage.Gigabytes.toTebibytes(3330.0)).toBeCloseTo(3.028617356904, 1);
+    expect(DataStorage.Gigabytes.toTebibytes(4219.5)).toBeCloseTo(3.837612894131, 1);
 });
 
-it('From Gigabytes to Mebibits and back', () => {
+it('From Gigabytes to Petabytes and back', () => {
     fc.assert(
         fc.property(fc.float(), value => {
-            const convertTo = DataStorage.Gigabytes.toMebibits(value)
-            const convertBack = DataStorage.Mebibits.toGigabytes(convertTo)
+            const convertTo = DataStorage.Gigabytes.toPetabytes(value)
+            const convertBack = DataStorage.Petabytes.toGigabytes(convertTo)
 
             expect(convertBack).toBeCloseTo(convertBack, 1);
         })
     )
 });
 
-it('Convert known Gigabytes to Mebibits', () => {
-    expect(DataStorage.Gigabytes.toMebibits(0.009)).toBeCloseTo(68.66451, 1);
-    expect(DataStorage.Gigabytes.toMebibits(1.2)).toBeCloseTo(9155.268, 1);
-    expect(DataStorage.Gigabytes.toMebibits(19.2)).toBeCloseTo(146484.288, 1);
+it('Convert known Gigabytes to Petabytes', () => {
+    expect(DataStorage.Gigabytes.toPetabytes(3.3e+6)).toBeCloseTo(3.3, 1);
+    expect(DataStorage.Gigabytes.toPetabytes(1.5e+6)).toBeCloseTo(1.5, 1);
+    expect(DataStorage.Gigabytes.toPetabytes(1.7e+6)).toBeCloseTo(1.7, 1);
+});
+
+it('From Gigabytes to Pebibytes and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Gigabytes.toPebibytes(value)
+            const convertBack = DataStorage.Pebibytes.toGigabytes(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Gigabytes to Pebibytes', () => {
+    expect(DataStorage.Gigabytes.toPebibytes(5.555e+6)).toBeCloseTo(4.933831121434, 1);
+    expect(DataStorage.Gigabytes.toPebibytes(3.3e+6)).toBeCloseTo(2.93098878501, 1);
+    expect(DataStorage.Gigabytes.toPebibytes(7.0e+6)).toBeCloseTo(6.217248937901, 1);
 });
 
 it('From Kibibits to Bits and back', () => {
@@ -568,6 +2201,23 @@ it('Convert known Kibibits to Megabits', () => {
     expect(DataStorage.Kibibits.toMegabits(123456.0)).toBeCloseTo(126.418879, 1);
 });
 
+it('From Kibibits to Mebibits and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Kibibits.toMebibits(value)
+            const convertBack = DataStorage.Mebibits.toKibibits(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Kibibits to Mebibits', () => {
+    expect(DataStorage.Kibibits.toMebibits(454.4)).toBeCloseTo(0.44375, 1);
+    expect(DataStorage.Kibibits.toMebibits(90.1)).toBeCloseTo(0.08798828, 1);
+    expect(DataStorage.Kibibits.toMebibits(2969.6)).toBeCloseTo(2.9, 1);
+});
+
 it('From Kibibits to Gigabits and back', () => {
     fc.assert(
         fc.property(fc.float(), value => {
@@ -583,6 +2233,23 @@ it('Convert known Kibibits to Gigabits', () => {
     expect(DataStorage.Kibibits.toGigabits(123456.0)).toBeCloseTo(0.126418944, 1);
     expect(DataStorage.Kibibits.toGigabits(8000000.0)).toBeCloseTo(8.192, 1);
     expect(DataStorage.Kibibits.toGigabits(1276876.0)).toBeCloseTo(1.307521024, 1);
+});
+
+it('From Kibibits to Gibibits and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Kibibits.toGibibits(value)
+            const convertBack = DataStorage.Gibibits.toKibibits(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Kibibits to Gibibits', () => {
+    expect(DataStorage.Kibibits.toGibibits(900900.0)).toBeCloseTo(0.859165192, 1);
+    expect(DataStorage.Kibibits.toGibibits(838861.0)).toBeCloseTo(0.8, 1);
+    expect(DataStorage.Kibibits.toGibibits(1020304.0)).toBeCloseTo(0.9730377197, 1);
 });
 
 it('From Kibibits to Terabits and back', () => {
@@ -602,6 +2269,74 @@ it('Convert known Kibibits to Terabits', () => {
     expect(DataStorage.Kibibits.toTerabits(9999999.0)).toBeCloseTo(0.01023999898, 1);
 });
 
+it('From Kibibits to Tebibits and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Kibibits.toTebibits(value)
+            const convertBack = DataStorage.Tebibits.toKibibits(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Kibibits to Tebibits', () => {
+    expect(DataStorage.Kibibits.toTebibits(23456789.0)).toBeCloseTo(0.021845837124, 1);
+    expect(DataStorage.Kibibits.toTebibits(9.6637e+7)).toBeCloseTo(0.09, 1);
+    expect(DataStorage.Kibibits.toTebibits(123456789.0)).toBeCloseTo(0.114978094585, 1);
+});
+
+it('From Kibibits to Petabits and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Kibibits.toPetabits(value)
+            const convertBack = DataStorage.Petabits.toKibibits(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Kibibits to Petabits', () => {
+    expect(DataStorage.Kibibits.toPetabits(100200300400.0)).toBeCloseTo(0.1026051076096, 1);
+    expect(DataStorage.Kibibits.toPetabits(9988776.0)).toBeCloseTo(1.02285066e-5, 1);
+    expect(DataStorage.Kibibits.toPetabits(986190828767.0)).toBeCloseTo(1.00985940865741, 1);
+});
+
+it('From Kibibits to Pebibits and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Kibibits.toPebibits(value)
+            const convertBack = DataStorage.Pebibits.toKibibits(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Kibibits to Pebibits', () => {
+    expect(DataStorage.Kibibits.toPebibits(986190828767.0)).toBeCloseTo(0.896935333700643, 1);
+    expect(DataStorage.Kibibits.toPebibits(50090010.0)).toBeCloseTo(4.555659871e-5, 1);
+    expect(DataStorage.Kibibits.toPebibits(123490087657.0)).toBeCloseTo(0.112313580445516, 1);
+});
+
+it('From Kibibits to Bytes and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Kibibits.toBytes(value)
+            const convertBack = DataStorage.Bytes.toKibibits(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Kibibits to Bytes', () => {
+    expect(DataStorage.Kibibits.toBytes(900.0)).toBeCloseTo(115200.0, 1);
+    expect(DataStorage.Kibibits.toBytes(8.9)).toBeCloseTo(1139.2, 1);
+    expect(DataStorage.Kibibits.toBytes(1.6)).toBeCloseTo(204.8, 1);
+});
+
 it('From Kibibits to Kilobytes and back', () => {
     fc.assert(
         fc.property(fc.float(), value => {
@@ -617,6 +2352,23 @@ it('Convert known Kibibits to Kilobytes', () => {
     expect(DataStorage.Kibibits.toKilobytes(919.0)).toBeCloseTo(117.632, 1);
     expect(DataStorage.Kibibits.toKilobytes(77.4)).toBeCloseTo(9.9072, 1);
     expect(DataStorage.Kibibits.toKilobytes(109.109)).toBeCloseTo(13.965952, 1);
+});
+
+it('From Kibibits to Kibibytes and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Kibibits.toKibibytes(value)
+            const convertBack = DataStorage.Kibibytes.toKibibits(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Kibibits to Kibibytes', () => {
+    expect(DataStorage.Kibibits.toKibibytes(90.12)).toBeCloseTo(11.265, 1);
+    expect(DataStorage.Kibibits.toKibibytes(45.6)).toBeCloseTo(5.7, 1);
+    expect(DataStorage.Kibibits.toKibibytes(900.0)).toBeCloseTo(112.5, 1);
 });
 
 it('From Kibibits to Megabytes and back', () => {
@@ -636,6 +2388,23 @@ it('Convert known Kibibits to Megabytes', () => {
     expect(DataStorage.Kibibits.toMegabytes(123456.0)).toBeCloseTo(15.802368, 1);
 });
 
+it('From Kibibits to Mebibytes and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Kibibits.toMebibytes(value)
+            const convertBack = DataStorage.Mebibytes.toKibibits(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Kibibits to Mebibytes', () => {
+    expect(DataStorage.Kibibits.toMebibytes(900.0)).toBeCloseTo(0.109863, 1);
+    expect(DataStorage.Kibibits.toMebibytes(500.9)).toBeCloseTo(0.06114502, 1);
+    expect(DataStorage.Kibibits.toMebibytes(8000.8)).toBeCloseTo(0.976660156, 1);
+});
+
 it('From Kibibits to Gigabytes and back', () => {
     fc.assert(
         fc.property(fc.float(), value => {
@@ -649,8 +2418,25 @@ it('From Kibibits to Gigabytes and back', () => {
 
 it('Convert known Kibibits to Gigabytes', () => {
     expect(DataStorage.Kibibits.toGigabytes(12345678.0)).toBeCloseTo(1.580347926, 1);
-    expect(DataStorage.Kibibits.toGigabytes(8e12)).toBeCloseTo(1024000.00, 1);
+    expect(DataStorage.Kibibits.toGigabytes(8.0e12)).toBeCloseTo(1024000.00, 1);
     expect(DataStorage.Kibibits.toGigabytes(1.2e5)).toBeCloseTo(0.01536, 1);
+});
+
+it('From Kibibits to Gibibytes and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Kibibits.toGibibytes(value)
+            const convertBack = DataStorage.Gibibytes.toKibibits(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Kibibits to Gibibytes', () => {
+    expect(DataStorage.Kibibits.toGibibytes(900000.0)).toBeCloseTo(0.107288361, 1);
+    expect(DataStorage.Kibibits.toGibibytes(5.872e+6)).toBeCloseTo(0.7, 1);
+    expect(DataStorage.Kibibits.toGibibytes(1234567.0)).toBeCloseTo(0.147171855, 1);
 });
 
 it('From Kibibits to Terabytes and back', () => {
@@ -666,25 +2452,416 @@ it('From Kibibits to Terabytes and back', () => {
 
 it('Convert known Kibibits to Terabytes', () => {
     expect(DataStorage.Kibibits.toTerabytes(120000000.0)).toBeCloseTo(0.01536, 1);
-    expect(DataStorage.Kibibits.toTerabytes(88e12)).toBeCloseTo(11264.0, 1);
+    expect(DataStorage.Kibibits.toTerabytes(88.0e12)).toBeCloseTo(11264.0, 1);
     expect(DataStorage.Kibibits.toTerabytes(9000000.0)).toBeCloseTo(0.001152, 1);
 });
 
-it('From Kibibits to Mebibits and back', () => {
+it('From Kibibits to Tebibytes and back', () => {
     fc.assert(
         fc.property(fc.float(), value => {
-            const convertTo = DataStorage.Kibibits.toMebibits(value)
-            const convertBack = DataStorage.Mebibits.toKibibits(convertTo)
+            const convertTo = DataStorage.Kibibits.toTebibytes(value)
+            const convertBack = DataStorage.Tebibytes.toKibibits(convertTo)
 
             expect(convertBack).toBeCloseTo(convertBack, 1);
         })
     )
 });
 
-it('Convert known Kibibits to Mebibits', () => {
-    expect(DataStorage.Kibibits.toMebibits(600.0)).toBeCloseTo(0.5859375, 1);
-    expect(DataStorage.Kibibits.toMebibits(12345.0)).toBeCloseTo(12.055664, 1);
-    expect(DataStorage.Kibibits.toMebibits(101.0)).toBeCloseTo(0.0986328, 1);
+it('Convert known Kibibits to Tebibytes', () => {
+    expect(DataStorage.Kibibits.toTebibytes(90000000.0)).toBeCloseTo(0.010477378964, 1);
+    expect(DataStorage.Kibibits.toTebibytes(77309411.0)).toBeCloseTo(0.009, 1);
+    expect(DataStorage.Kibibits.toTebibytes(123456.0)).toBeCloseTo(1.437217e-5, 1);
+});
+
+it('From Kibibits to Petabytes and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Kibibits.toPetabytes(value)
+            const convertBack = DataStorage.Petabytes.toKibibits(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Kibibits to Petabytes', () => {
+    expect(DataStorage.Kibibits.toPetabytes(900080007000.0)).toBeCloseTo(0.115210240896, 1);
+    expect(DataStorage.Kibibits.toPetabytes(90001000888.0)).toBeCloseTo(0.011520128113664, 1);
+    expect(DataStorage.Kibibits.toPetabytes(5.08e+13)).toBeCloseTo(6.5024, 1);
+});
+
+it('From Kibibits to Pebibytes and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Kibibits.toPebibytes(value)
+            const convertBack = DataStorage.Pebibytes.toKibibits(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Kibibits to Pebibytes', () => {
+    expect(DataStorage.Kibibits.toPebibytes(90001000888.0)).toBeCloseTo(0.010231929182737, 1);
+    expect(DataStorage.Kibibits.toPebibytes(7.036874e+9)).toBeCloseTo(0.0008, 1);
+    expect(DataStorage.Kibibits.toPebibytes(5679183278655678.0)).toBeCloseTo(645.6483877918433336, 1);
+});
+
+it('From Kibibytes to Bits and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Kibibytes.toBits(value)
+            const convertBack = DataStorage.Bits.toKibibytes(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Kibibytes to Bits', () => {
+    expect(DataStorage.Kibibytes.toBits(12.0)).toBeCloseTo(98304.0, 1);
+    expect(DataStorage.Kibibytes.toBits(15.0)).toBeCloseTo(122880.0, 1);
+    expect(DataStorage.Kibibytes.toBits(1.1)).toBeCloseTo(9011.2, 1);
+});
+
+it('From Kibibytes to Kilobits and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Kibibytes.toKilobits(value)
+            const convertBack = DataStorage.Kilobits.toKibibytes(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Kibibytes to Kilobits', () => {
+    expect(DataStorage.Kibibytes.toKilobits(333.0)).toBeCloseTo(2727.936, 1);
+    expect(DataStorage.Kibibytes.toKilobits(36.6)).toBeCloseTo(299.8272, 1);
+    expect(DataStorage.Kibibytes.toKilobits(150.0)).toBeCloseTo(1228.8, 1);
+});
+
+it('From Kibibytes to Kibibits and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Kibibytes.toKibibits(value)
+            const convertBack = DataStorage.Kibibits.toKibibytes(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Kibibytes to Kibibits', () => {
+    expect(DataStorage.Kibibytes.toKibibits(12.0)).toBeCloseTo(96.0, 1);
+    expect(DataStorage.Kibibytes.toKibibits(8.1)).toBeCloseTo(64.8, 1);
+    expect(DataStorage.Kibibytes.toKibibits(150.0)).toBeCloseTo(1200.0, 1);
+});
+
+it('From Kibibytes to Megabits and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Kibibytes.toMegabits(value)
+            const convertBack = DataStorage.Megabits.toKibibytes(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Kibibytes to Megabits', () => {
+    expect(DataStorage.Kibibytes.toMegabits(1100.0)).toBeCloseTo(9.0112, 1);
+    expect(DataStorage.Kibibytes.toMegabits(450.0)).toBeCloseTo(3.6864, 1);
+    expect(DataStorage.Kibibytes.toMegabits(640.0)).toBeCloseTo(5.24288, 1);
+});
+
+it('From Kibibytes to Mebibits and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Kibibytes.toMebibits(value)
+            const convertBack = DataStorage.Mebibits.toKibibytes(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Kibibytes to Mebibits', () => {
+    expect(DataStorage.Kibibytes.toMebibits(508.0)).toBeCloseTo(3.96875, 1);
+    expect(DataStorage.Kibibytes.toMebibits(450.0)).toBeCloseTo(3.515625, 1);
+    expect(DataStorage.Kibibytes.toMebibits(199.9)).toBeCloseTo(1.56171875, 1);
+});
+
+it('From Kibibytes to Gigabits and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Kibibytes.toGigabits(value)
+            const convertBack = DataStorage.Gigabits.toKibibytes(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Kibibytes to Gigabits', () => {
+    expect(DataStorage.Kibibytes.toGigabits(150000.0)).toBeCloseTo(1.2288, 1);
+    expect(DataStorage.Kibibytes.toGigabits(250000.0)).toBeCloseTo(2.048, 1);
+    expect(DataStorage.Kibibytes.toGigabits(330000.0)).toBeCloseTo(2.70336, 1);
+});
+
+it('From Kibibytes to Gibibits and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Kibibytes.toGibibits(value)
+            const convertBack = DataStorage.Gibibits.toKibibytes(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Kibibytes to Gibibits', () => {
+    expect(DataStorage.Kibibytes.toGibibits(450000.0)).toBeCloseTo(3.433227539063, 1);
+    expect(DataStorage.Kibibytes.toGibibits(150000.0)).toBeCloseTo(1.144409179688, 1);
+    expect(DataStorage.Kibibytes.toGibibits(1.234e+6)).toBeCloseTo(9.414672851563, 1);
+});
+
+it('From Kibibytes to Terabits and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Kibibytes.toTerabits(value)
+            const convertBack = DataStorage.Terabits.toKibibytes(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Kibibytes to Terabits', () => {
+    expect(DataStorage.Kibibytes.toTerabits(9.876e+8)).toBeCloseTo(8.0904192, 1);
+    expect(DataStorage.Kibibytes.toTerabits(3.33e+8)).toBeCloseTo(2.727936, 1);
+    expect(DataStorage.Kibibytes.toTerabits(3.3e+8)).toBeCloseTo(2.70336, 1);
+});
+
+it('From Kibibytes to Tebibits and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Kibibytes.toTebibits(value)
+            const convertBack = DataStorage.Tebibits.toKibibytes(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Kibibytes to Tebibits', () => {
+    expect(DataStorage.Kibibytes.toTebibits(1.7e+8)).toBeCloseTo(1.266598701477, 1);
+    expect(DataStorage.Kibibytes.toTebibits(6.7e+8)).toBeCloseTo(4.991888999939, 1);
+    expect(DataStorage.Kibibytes.toTebibits(1.234e+9)).toBeCloseTo(9.194016456604, 1);
+});
+
+it('From Kibibytes to Petabits and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Kibibytes.toPetabits(value)
+            const convertBack = DataStorage.Petabits.toKibibytes(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Kibibytes to Petabits', () => {
+    expect(DataStorage.Kibibytes.toPetabits(421950000000.0)).toBeCloseTo(3.4566144, 1);
+    expect(DataStorage.Kibibytes.toPetabits(6.7e+11)).toBeCloseTo(5.48864, 1);
+    expect(DataStorage.Kibibytes.toPetabits(9.09e+11)).toBeCloseTo(7.446528, 1);
+});
+
+it('From Kibibytes to Pebibits and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Kibibytes.toPebibits(value)
+            const convertBack = DataStorage.Pebibits.toKibibytes(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Kibibytes to Pebibits', () => {
+    expect(DataStorage.Kibibytes.toPebibits(8.1e+11)).toBeCloseTo(5.893525667489, 1);
+    expect(DataStorage.Kibibytes.toPebibits(7.0e+11)).toBeCloseTo(5.093170329928, 1);
+    expect(DataStorage.Kibibytes.toPebibits(2.5e+11)).toBeCloseTo(1.818989403546, 1);
+});
+
+it('From Kibibytes to Bytes and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Kibibytes.toBytes(value)
+            const convertBack = DataStorage.Bytes.toKibibytes(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Kibibytes to Bytes', () => {
+    expect(DataStorage.Kibibytes.toBytes(19.99)).toBeCloseTo(20469.76, 1);
+    expect(DataStorage.Kibibytes.toBytes(12.0)).toBeCloseTo(12288.0, 1);
+    expect(DataStorage.Kibibytes.toBytes(98.76)).toBeCloseTo(101130.24, 1);
+});
+
+it('From Kibibytes to Kilobytes and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Kibibytes.toKilobytes(value)
+            const convertBack = DataStorage.Kilobytes.toKibibytes(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Kibibytes to Kilobytes', () => {
+    expect(DataStorage.Kibibytes.toKilobytes(7.0)).toBeCloseTo(7.168, 1);
+    expect(DataStorage.Kibibytes.toKilobytes(64.0)).toBeCloseTo(65.536, 1);
+    expect(DataStorage.Kibibytes.toKilobytes(333.0)).toBeCloseTo(340.992, 1);
+});
+
+it('From Kibibytes to Megabytes and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Kibibytes.toMegabytes(value)
+            const convertBack = DataStorage.Megabytes.toKibibytes(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Kibibytes to Megabytes', () => {
+    expect(DataStorage.Kibibytes.toMegabytes(5555.0)).toBeCloseTo(5.68832, 1);
+    expect(DataStorage.Kibibytes.toMegabytes(4500.0)).toBeCloseTo(4.608, 1);
+    expect(DataStorage.Kibibytes.toMegabytes(987.6)).toBeCloseTo(1.0113024, 1);
+});
+
+it('From Kibibytes to Mebibytes and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Kibibytes.toMebibytes(value)
+            const convertBack = DataStorage.Mebibytes.toKibibytes(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Kibibytes to Mebibytes', () => {
+    expect(DataStorage.Kibibytes.toMebibytes(3300.0)).toBeCloseTo(3.22265625, 1);
+    expect(DataStorage.Kibibytes.toMebibytes(7000.0)).toBeCloseTo(6.8359375, 1);
+    expect(DataStorage.Kibibytes.toMebibytes(1700.0)).toBeCloseTo(1.66015625, 1);
+});
+
+it('From Kibibytes to Gigabytes and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Kibibytes.toGigabytes(value)
+            const convertBack = DataStorage.Gigabytes.toKibibytes(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Kibibytes to Gigabytes', () => {
+    expect(DataStorage.Kibibytes.toGigabytes(3.33e+6)).toBeCloseTo(3.40992, 1);
+    expect(DataStorage.Kibibytes.toGigabytes(5.555e+6)).toBeCloseTo(5.68832, 1);
+    expect(DataStorage.Kibibytes.toGigabytes(7.89e+6)).toBeCloseTo(8.07936, 1);
+});
+
+it('From Kibibytes to Gibibytes and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Kibibytes.toGibibytes(value)
+            const convertBack = DataStorage.Gibibytes.toKibibytes(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Kibibytes to Gibibytes', () => {
+    expect(DataStorage.Kibibytes.toGibibytes(7.0e+6)).toBeCloseTo(6.675720214844, 1);
+    expect(DataStorage.Kibibytes.toGibibytes(9.09e+6)).toBeCloseTo(8.668899536133, 1);
+    expect(DataStorage.Kibibytes.toGibibytes(4219500.0)).toBeCloseTo(4.024028778076, 1);
+});
+
+it('From Kibibytes to Terabytes and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Kibibytes.toTerabytes(value)
+            const convertBack = DataStorage.Terabytes.toKibibytes(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Kibibytes to Terabytes', () => {
+    expect(DataStorage.Kibibytes.toTerabytes(1.7e+9)).toBeCloseTo(1.7408, 1);
+    expect(DataStorage.Kibibytes.toTerabytes(9.876e+8)).toBeCloseTo(1.0113024, 1);
+    expect(DataStorage.Kibibytes.toTerabytes(1.234e+9)).toBeCloseTo(1.263616, 1);
+});
+
+it('From Kibibytes to Tebibytes and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Kibibytes.toTebibytes(value)
+            const convertBack = DataStorage.Tebibytes.toKibibytes(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Kibibytes to Tebibytes', () => {
+    expect(DataStorage.Kibibytes.toTebibytes(6.4e+9)).toBeCloseTo(5.960464477539, 1);
+    expect(DataStorage.Kibibytes.toTebibytes(4219500000.0)).toBeCloseTo(3.92971560359, 1);
+    expect(DataStorage.Kibibytes.toTebibytes(3.33e+9)).toBeCloseTo(3.10130417347, 1);
+});
+
+it('From Kibibytes to Petabytes and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Kibibytes.toPetabytes(value)
+            const convertBack = DataStorage.Petabytes.toKibibytes(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Kibibytes to Petabytes', () => {
+    expect(DataStorage.Kibibytes.toPetabytes(5.08e+12)).toBeCloseTo(5.20192, 1);
+    expect(DataStorage.Kibibytes.toPetabytes(2.5e+12)).toBeCloseTo(2.56, 1);
+    expect(DataStorage.Kibibytes.toPetabytes(1.5e+12)).toBeCloseTo(1.536, 1);
+});
+
+it('From Kibibytes to Pebibytes and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Kibibytes.toPebibytes(value)
+            const convertBack = DataStorage.Pebibytes.toKibibytes(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Kibibytes to Pebibytes', () => {
+    expect(DataStorage.Kibibytes.toPebibytes(9.09e+12)).toBeCloseTo(8.267306839116, 1);
+    expect(DataStorage.Kibibytes.toPebibytes(3.3e+12)).toBeCloseTo(3.001332515851, 1);
+    expect(DataStorage.Kibibytes.toPebibytes(7.0e+12)).toBeCloseTo(6.36646291241, 1);
 });
 
 it('From Kilobits to Bits and back', () => {
@@ -704,6 +2881,23 @@ it('Convert known Kilobits to Bits', () => {
     expect(DataStorage.Kilobits.toBits(1.2345)).toBeCloseTo(1234.5, 1);
 });
 
+it('From Kilobits to Kibibits and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Kilobits.toKibibits(value)
+            const convertBack = DataStorage.Kibibits.toKilobits(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Kilobits to Kibibits', () => {
+    expect(DataStorage.Kilobits.toKibibits(6.0)).toBeCloseTo(5.85938, 1);
+    expect(DataStorage.Kilobits.toKibibits(0.9)).toBeCloseTo(0.878906, 1);
+    expect(DataStorage.Kilobits.toKibibits(1.23)).toBeCloseTo(1.201172, 1);
+});
+
 it('From Kilobits to Megabits and back', () => {
     fc.assert(
         fc.property(fc.float(), value => {
@@ -719,6 +2913,23 @@ it('Convert known Kilobits to Megabits', () => {
     expect(DataStorage.Kilobits.toMegabits(900.0)).toBeCloseTo(0.9, 1);
     expect(DataStorage.Kilobits.toMegabits(12345.0)).toBeCloseTo(12.345, 1);
     expect(DataStorage.Kilobits.toMegabits(9988.0)).toBeCloseTo(9.988, 1);
+});
+
+it('From Kilobits to Mebibits and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Kilobits.toMebibits(value)
+            const convertBack = DataStorage.Mebibits.toKilobits(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Kilobits to Mebibits', () => {
+    expect(DataStorage.Kilobits.toMebibits(1234.0)).toBeCloseTo(1.176834, 1);
+    expect(DataStorage.Kilobits.toMebibits(943.718)).toBeCloseTo(0.9, 1);
+    expect(DataStorage.Kilobits.toMebibits(80.0)).toBeCloseTo(0.0762939, 1);
 });
 
 it('From Kilobits to Gigabits and back', () => {
@@ -738,6 +2949,23 @@ it('Convert known Kilobits to Gigabits', () => {
     expect(DataStorage.Kilobits.toGigabits(191987578.0)).toBeCloseTo(191.987578, 1);
 });
 
+it('From Kilobits to Gibibits and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Kilobits.toGibibits(value)
+            const convertBack = DataStorage.Gibibits.toKilobits(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Kilobits to Gibibits', () => {
+    expect(DataStorage.Kilobits.toGibibits(128849.0)).toBeCloseTo(0.12, 1);
+    expect(DataStorage.Kilobits.toGibibits(800900.0)).toBeCloseTo(0.74589625, 1);
+    expect(DataStorage.Kilobits.toGibibits(837.5186227)).toBeCloseTo(0.00078, 1);
+});
+
 it('From Kilobits to Terabits and back', () => {
     fc.assert(
         fc.property(fc.float(), value => {
@@ -753,6 +2981,74 @@ it('Convert known Kilobits to Terabits', () => {
     expect(DataStorage.Kilobits.toTerabits(191987578.0)).toBeCloseTo(0.191987578, 1);
     expect(DataStorage.Kilobits.toTerabits(9010081903.0)).toBeCloseTo(9.010081903, 1);
     expect(DataStorage.Kilobits.toTerabits(123456789.0)).toBeCloseTo(0.123456789, 1);
+});
+
+it('From Kilobits to Tebibits and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Kilobits.toTebibits(value)
+            const convertBack = DataStorage.Tebibits.toKilobits(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Kilobits to Tebibits', () => {
+    expect(DataStorage.Kilobits.toTebibits(989560.465)).toBeCloseTo(0.0009, 1);
+    expect(DataStorage.Kilobits.toTebibits(123456789.123)).toBeCloseTo(0.1122832956052662, 1);
+    expect(DataStorage.Kilobits.toTebibits(135679735.0)).toBeCloseTo(0.1234, 1);
+});
+
+it('From Kilobits to Petabits and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Kilobits.toPetabits(value)
+            const convertBack = DataStorage.Petabits.toKilobits(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Kilobits to Petabits', () => {
+    expect(DataStorage.Kilobits.toPetabits(900800700600.0)).toBeCloseTo(0.9008007006, 1);
+    expect(DataStorage.Kilobits.toPetabits(12345678900.0)).toBeCloseTo(0.0123456789, 1);
+    expect(DataStorage.Kilobits.toPetabits(90000000.0)).toBeCloseTo(0.00009, 1);
+});
+
+it('From Kilobits to Pebibits and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Kilobits.toPebibits(value)
+            const convertBack = DataStorage.Pebibits.toKilobits(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Kilobits to Pebibits', () => {
+    expect(DataStorage.Kilobits.toPebibits(900900900900.0)).toBeCloseTo(0.800160738467784, 1);
+    expect(DataStorage.Kilobits.toPebibits(100000999001.0)).toBeCloseTo(0.0888187292611423, 1);
+    expect(DataStorage.Kilobits.toPebibits(50090060.0)).toBeCloseTo(4.448891033e-5, 1);
+});
+
+it('From Kilobits to Bytes and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Kilobits.toBytes(value)
+            const convertBack = DataStorage.Bytes.toKilobits(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Kilobits to Bytes', () => {
+    expect(DataStorage.Kilobits.toBytes(8.0)).toBeCloseTo(1000.0, 1);
+    expect(DataStorage.Kilobits.toBytes(0.9)).toBeCloseTo(112.5, 1);
+    expect(DataStorage.Kilobits.toBytes(77.9)).toBeCloseTo(9737.5, 1);
 });
 
 it('From Kilobits to Kilobytes and back', () => {
@@ -772,6 +3068,23 @@ it('Convert known Kilobits to Kilobytes', () => {
     expect(DataStorage.Kilobits.toKilobytes(8007.09)).toBeCloseTo(1000.88625, 1);
 });
 
+it('From Kilobits to Kibibytes and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Kilobits.toKibibytes(value)
+            const convertBack = DataStorage.Kibibytes.toKilobits(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Kilobits to Kibibytes', () => {
+    expect(DataStorage.Kilobits.toKibibytes(100.0)).toBeCloseTo(12.207, 1);
+    expect(DataStorage.Kilobits.toKibibytes(1.2)).toBeCloseTo(0.146484, 1);
+    expect(DataStorage.Kilobits.toKibibytes(7.3728)).toBeCloseTo(0.9, 1);
+});
+
 it('From Kilobits to Megabytes and back', () => {
     fc.assert(
         fc.property(fc.float(), value => {
@@ -787,6 +3100,23 @@ it('Convert known Kilobits to Megabytes', () => {
     expect(DataStorage.Kilobits.toMegabytes(123456.0)).toBeCloseTo(15.432, 1);
     expect(DataStorage.Kilobits.toMegabytes(998877.0)).toBeCloseTo(124.859625, 1);
     expect(DataStorage.Kilobits.toMegabytes(10090.0)).toBeCloseTo(1.26125, 1);
+});
+
+it('From Kilobits to Mebibytes and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Kilobits.toMebibytes(value)
+            const convertBack = DataStorage.Mebibytes.toKilobits(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Kilobits to Mebibytes', () => {
+    expect(DataStorage.Kilobits.toMebibytes(600.6)).toBeCloseTo(0.071597099, 1);
+    expect(DataStorage.Kilobits.toMebibytes(6710.89)).toBeCloseTo(0.8, 1);
+    expect(DataStorage.Kilobits.toMebibytes(24327.0)).toBeCloseTo(2.9, 1);
 });
 
 it('From Kilobits to Gigabytes and back', () => {
@@ -806,6 +3136,23 @@ it('Convert known Kilobits to Gigabytes', () => {
     expect(DataStorage.Kilobits.toGigabytes(78178971.0)).toBeCloseTo(9.772371375, 1);
 });
 
+it('From Kilobits to Gibibytes and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Kilobits.toGibibytes(value)
+            const convertBack = DataStorage.Gibibytes.toKilobits(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Kilobits to Gibibytes', () => {
+    expect(DataStorage.Kilobits.toGibibytes(24326.0)).toBeCloseTo(0.00283191910, 1);
+    expect(DataStorage.Kilobits.toGibibytes(687194.8)).toBeCloseTo(0.08, 1);
+    expect(DataStorage.Kilobits.toGibibytes(60009.0)).toBeCloseTo(0.006985967, 1);
+});
+
 it('From Kilobits to Terabytes and back', () => {
     fc.assert(
         fc.property(fc.float(), value => {
@@ -823,38 +3170,55 @@ it('Convert known Kilobits to Terabytes', () => {
     expect(DataStorage.Kilobits.toTerabytes(84618364142.0)).toBeCloseTo(10.57729551775, 1);
 });
 
-it('From Kilobits to Kibibits and back', () => {
+it('From Kilobits to Tebibytes and back', () => {
     fc.assert(
         fc.property(fc.float(), value => {
-            const convertTo = DataStorage.Kilobits.toKibibits(value)
-            const convertBack = DataStorage.Kibibits.toKilobits(convertTo)
+            const convertTo = DataStorage.Kilobits.toTebibytes(value)
+            const convertBack = DataStorage.Tebibytes.toKilobits(convertTo)
 
             expect(convertBack).toBeCloseTo(convertBack, 1);
         })
     )
 });
 
-it('Convert known Kilobits to Kibibits', () => {
-    expect(DataStorage.Kilobits.toKibibits(89.1)).toBeCloseTo(87.01172, 1);
-    expect(DataStorage.Kilobits.toKibibits(7.1)).toBeCloseTo(6.93359, 1);
-    expect(DataStorage.Kilobits.toKibibits(438.0)).toBeCloseTo(427.734, 1);
+it('Convert known Kilobits to Tebibytes', () => {
+    expect(DataStorage.Kilobits.toTebibytes(79164837.0)).toBeCloseTo(0.009, 1);
+    expect(DataStorage.Kilobits.toTebibytes(900000000.0)).toBeCloseTo(0.102318153949, 1);
+    expect(DataStorage.Kilobits.toTebibytes(8796093.0)).toBeCloseTo(0.001, 1);
 });
 
-it('From Kilobits to Mebibits and back', () => {
+it('From Kilobits to Petabytes and back', () => {
     fc.assert(
         fc.property(fc.float(), value => {
-            const convertTo = DataStorage.Kilobits.toMebibits(value)
-            const convertBack = DataStorage.Mebibits.toKilobits(convertTo)
+            const convertTo = DataStorage.Kilobits.toPetabytes(value)
+            const convertBack = DataStorage.Petabytes.toKilobits(convertTo)
 
             expect(convertBack).toBeCloseTo(convertBack, 1);
         })
     )
 });
 
-it('Convert known Kilobits to Mebibits', () => {
-    expect(DataStorage.Kilobits.toMebibits(77790.0)).toBeCloseTo(74.186325, 1);
-    expect(DataStorage.Kilobits.toMebibits(123456.0)).toBeCloseTo(117.736816, 1);
-    expect(DataStorage.Kilobits.toMebibits(23972.0)).toBeCloseTo(22.861481, 1);
+it('Convert known Kilobits to Petabytes', () => {
+    expect(DataStorage.Kilobits.toPetabytes(100900700800.0)).toBeCloseTo(0.0126125876, 1);
+    expect(DataStorage.Kilobits.toPetabytes(7920000000.0)).toBeCloseTo(0.00099, 1);
+    expect(DataStorage.Kilobits.toPetabytes(112233445566.0)).toBeCloseTo(0.01402918069575, 1);
+});
+
+it('From Kilobits to Pebibytes and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Kilobits.toPebibytes(value)
+            const convertBack = DataStorage.Pebibytes.toKilobits(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Kilobits to Pebibytes', () => {
+    expect(DataStorage.Kilobits.toPebibytes(7.0e+13)).toBeCloseTo(7.771561172376, 1);
+    expect(DataStorage.Kilobits.toPebibytes(1.999e+13)).toBeCloseTo(2.219335826226, 1);
+    expect(DataStorage.Kilobits.toPebibytes(2.5e+13)).toBeCloseTo(2.775557561563, 1);
 });
 
 it('From Kilobytes to Bits and back', () => {
@@ -891,6 +3255,23 @@ it('Convert known Kilobytes to Kilobits', () => {
     expect(DataStorage.Kilobytes.toKilobits(88.1)).toBeCloseTo(704.8, 1);
 });
 
+it('From Kilobytes to Kibibits and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Kilobytes.toKibibits(value)
+            const convertBack = DataStorage.Kibibits.toKilobytes(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Kilobytes to Kibibits', () => {
+    expect(DataStorage.Kilobytes.toKibibits(0.009)).toBeCloseTo(0.0703125, 1);
+    expect(DataStorage.Kilobytes.toKibibits(6.0e+3)).toBeCloseTo(46875.0, 1);
+    expect(DataStorage.Kilobytes.toKibibits(1.23)).toBeCloseTo(9.609375, 1);
+});
+
 it('From Kilobytes to Megabits and back', () => {
     fc.assert(
         fc.property(fc.float(), value => {
@@ -906,6 +3287,23 @@ it('Convert known Kilobytes to Megabits', () => {
     expect(DataStorage.Kilobytes.toMegabits(88.1)).toBeCloseTo(0.7048, 1);
     expect(DataStorage.Kilobytes.toMegabits(7.1)).toBeCloseTo(0.0568, 1);
     expect(DataStorage.Kilobytes.toMegabits(12.8)).toBeCloseTo(0.1024, 1);
+});
+
+it('From Kilobytes to Mebibits and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Kilobytes.toMebibits(value)
+            const convertBack = DataStorage.Mebibits.toKilobytes(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Kilobytes to Mebibits', () => {
+    expect(DataStorage.Kilobytes.toMebibits(70.0)).toBeCloseTo(0.534058, 1);
+    expect(DataStorage.Kilobytes.toMebibits(9.0)).toBeCloseTo(0.0686646, 1);
+    expect(DataStorage.Kilobytes.toMebibits(10022.0)).toBeCloseTo(76.461792, 1);
 });
 
 it('From Kilobytes to Gigabits and back', () => {
@@ -925,6 +3323,23 @@ it('Convert known Kilobytes to Gigabits', () => {
     expect(DataStorage.Kilobytes.toGigabits(271279.0)).toBeCloseTo(2.170232, 1);
 });
 
+it('From Kilobytes to Gibibits and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Kilobytes.toGibibits(value)
+            const convertBack = DataStorage.Gibibits.toKilobytes(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Kilobytes to Gibibits', () => {
+    expect(DataStorage.Kilobytes.toGibibits(812500.0)).toBeCloseTo(6.053596735001, 1);
+    expect(DataStorage.Kilobytes.toGibibits(987600.0)).toBeCloseTo(7.358193397522, 1);
+    expect(DataStorage.Kilobytes.toGibibits(250000.0)).toBeCloseTo(1.862645149231, 1);
+});
+
 it('From Kilobytes to Terabits and back', () => {
     fc.assert(
         fc.property(fc.float(), value => {
@@ -940,6 +3355,91 @@ it('Convert known Kilobytes to Terabits', () => {
     expect(DataStorage.Kilobytes.toTerabits(9009000.0)).toBeCloseTo(0.072072, 1);
     expect(DataStorage.Kilobytes.toTerabits(7.2e9)).toBeCloseTo(57.6, 1);
     expect(DataStorage.Kilobytes.toTerabits(100100100900.0)).toBeCloseTo(800.8008072, 1);
+});
+
+it('From Kilobytes to Tebibits and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Kilobytes.toTebibits(value)
+            const convertBack = DataStorage.Tebibits.toKilobytes(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Kilobytes to Tebibits', () => {
+    expect(DataStorage.Kilobytes.toTebibits(9.876e+8)).toBeCloseTo(7.185735739768, 1);
+    expect(DataStorage.Kilobytes.toTebibits(7.13e+8)).toBeCloseTo(5.187757778913, 1);
+    expect(DataStorage.Kilobytes.toTebibits(1.2e+9)).toBeCloseTo(8.73114913702, 1);
+});
+
+it('From Kilobytes to Petabits and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Kilobytes.toPetabits(value)
+            const convertBack = DataStorage.Petabits.toKilobytes(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Kilobytes to Petabits', () => {
+    expect(DataStorage.Kilobytes.toPetabits(2.5e+11)).toBeCloseTo(2.0, 1);
+    expect(DataStorage.Kilobytes.toPetabits(3.33e+11)).toBeCloseTo(2.664, 1);
+    expect(DataStorage.Kilobytes.toPetabits(8.1e+11)).toBeCloseTo(6.48, 1);
+});
+
+it('From Kilobytes to Pebibits and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Kilobytes.toPebibits(value)
+            const convertBack = DataStorage.Pebibits.toKilobytes(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Kilobytes to Pebibits', () => {
+    expect(DataStorage.Kilobytes.toPebibits(9.09e+11)).toBeCloseTo(6.458833468059, 1);
+    expect(DataStorage.Kilobytes.toPebibits(3.66e+11)).toBeCloseTo(2.600586412882, 1);
+    expect(DataStorage.Kilobytes.toPebibits(9.876e+11)).toBeCloseTo(7.017320058367, 1);
+});
+
+it('From Kilobytes to Bytes and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Kilobytes.toBytes(value)
+            const convertBack = DataStorage.Bytes.toKilobytes(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Kilobytes to Bytes', () => {
+    expect(DataStorage.Kilobytes.toBytes(64.0)).toBeCloseTo(64000.0, 1);
+    expect(DataStorage.Kilobytes.toBytes(812.5)).toBeCloseTo(812500.0, 1);
+    expect(DataStorage.Kilobytes.toBytes(36.6)).toBeCloseTo(36600.0, 1);
+});
+
+it('From Kilobytes to Kibibytes and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Kilobytes.toKibibytes(value)
+            const convertBack = DataStorage.Kibibytes.toKilobytes(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Kilobytes to Kibibytes', () => {
+    expect(DataStorage.Kilobytes.toKibibytes(71.3)).toBeCloseTo(69.62890625, 1);
+    expect(DataStorage.Kilobytes.toKibibytes(123.4)).toBeCloseTo(120.5078125, 1);
+    expect(DataStorage.Kilobytes.toKibibytes(8.1)).toBeCloseTo(7.91015625, 1);
 });
 
 it('From Kilobytes to Megabytes and back', () => {
@@ -959,6 +3459,23 @@ it('Convert known Kilobytes to Megabytes', () => {
     expect(DataStorage.Kilobytes.toMegabytes(619.0)).toBeCloseTo(0.619, 1);
 });
 
+it('From Kilobytes to Mebibytes and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Kilobytes.toMebibytes(value)
+            const convertBack = DataStorage.Mebibytes.toKilobytes(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Kilobytes to Mebibytes', () => {
+    expect(DataStorage.Kilobytes.toMebibytes(1100.0)).toBeCloseTo(1.049041748047, 1);
+    expect(DataStorage.Kilobytes.toMebibytes(3660.0)).toBeCloseTo(3.490447998047, 1);
+    expect(DataStorage.Kilobytes.toMebibytes(1700.0)).toBeCloseTo(1.621246337891, 1);
+});
+
 it('From Kilobytes to Gigabytes and back', () => {
     fc.assert(
         fc.property(fc.float(), value => {
@@ -976,6 +3493,23 @@ it('Convert known Kilobytes to Gigabytes', () => {
     expect(DataStorage.Kilobytes.toGigabytes(7.9e9)).toBeCloseTo(7900.0, 1);
 });
 
+it('From Kilobytes to Gibibytes and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Kilobytes.toGibibytes(value)
+            const convertBack = DataStorage.Gibibytes.toKilobytes(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Kilobytes to Gibibytes', () => {
+    expect(DataStorage.Kilobytes.toGibibytes(6.7e+6)).toBeCloseTo(6.239861249924, 1);
+    expect(DataStorage.Kilobytes.toGibibytes(3.33e+6)).toBeCloseTo(3.10130417347, 1);
+    expect(DataStorage.Kilobytes.toGibibytes(5.08e+6)).toBeCloseTo(4.731118679047, 1);
+});
+
 it('From Kilobytes to Terabytes and back', () => {
     fc.assert(
         fc.property(fc.float(), value => {
@@ -988,43 +3522,60 @@ it('From Kilobytes to Terabytes and back', () => {
 });
 
 it('Convert known Kilobytes to Terabytes', () => {
-    expect(DataStorage.Kilobytes.toTerabytes(0.9)).toBeCloseTo(9e-10, 1);
+    expect(DataStorage.Kilobytes.toTerabytes(0.9)).toBeCloseTo(9.0e-10, 1);
     expect(DataStorage.Kilobytes.toTerabytes(140000000.0)).toBeCloseTo(0.14, 1);
-    expect(DataStorage.Kilobytes.toTerabytes(7.0)).toBeCloseTo(7e-9, 1);
+    expect(DataStorage.Kilobytes.toTerabytes(7.0)).toBeCloseTo(7.0e-9, 1);
 });
 
-it('From Kilobytes to Kibibits and back', () => {
+it('From Kilobytes to Tebibytes and back', () => {
     fc.assert(
         fc.property(fc.float(), value => {
-            const convertTo = DataStorage.Kilobytes.toKibibits(value)
-            const convertBack = DataStorage.Kibibits.toKilobytes(convertTo)
+            const convertTo = DataStorage.Kilobytes.toTebibytes(value)
+            const convertBack = DataStorage.Tebibytes.toKilobytes(convertTo)
 
             expect(convertBack).toBeCloseTo(convertBack, 1);
         })
     )
 });
 
-it('Convert known Kilobytes to Kibibits', () => {
-    expect(DataStorage.Kilobytes.toKibibits(0.009)).toBeCloseTo(0.0703125, 1);
-    expect(DataStorage.Kilobytes.toKibibits(6e+3)).toBeCloseTo(46875.0, 1);
-    expect(DataStorage.Kilobytes.toKibibits(1.23)).toBeCloseTo(9.609375, 1);
+it('Convert known Kilobytes to Tebibytes', () => {
+    expect(DataStorage.Kilobytes.toTebibytes(3.33e+9)).toBeCloseTo(3.028617356904, 1);
+    expect(DataStorage.Kilobytes.toTebibytes(4.5e+9)).toBeCloseTo(4.092726157978, 1);
+    expect(DataStorage.Kilobytes.toTebibytes(1.2e+9)).toBeCloseTo(1.091393642128, 1);
 });
 
-it('From Kilobytes to Mebibits and back', () => {
+it('From Kilobytes to Petabytes and back', () => {
     fc.assert(
         fc.property(fc.float(), value => {
-            const convertTo = DataStorage.Kilobytes.toMebibits(value)
-            const convertBack = DataStorage.Mebibits.toKilobytes(convertTo)
+            const convertTo = DataStorage.Kilobytes.toPetabytes(value)
+            const convertBack = DataStorage.Petabytes.toKilobytes(convertTo)
 
             expect(convertBack).toBeCloseTo(convertBack, 1);
         })
     )
 });
 
-it('Convert known Kilobytes to Mebibits', () => {
-    expect(DataStorage.Kilobytes.toMebibits(70.0)).toBeCloseTo(0.534058, 1);
-    expect(DataStorage.Kilobytes.toMebibits(9.0)).toBeCloseTo(0.0686646, 1);
-    expect(DataStorage.Kilobytes.toMebibits(10022.0)).toBeCloseTo(76.461792, 1);
+it('Convert known Kilobytes to Petabytes', () => {
+    expect(DataStorage.Kilobytes.toPetabytes(8.1e+12)).toBeCloseTo(8.1, 1);
+    expect(DataStorage.Kilobytes.toPetabytes(2.5e+12)).toBeCloseTo(2.5, 1);
+    expect(DataStorage.Kilobytes.toPetabytes(8.125e+12)).toBeCloseTo(8.125, 1);
+});
+
+it('From Kilobytes to Pebibytes and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Kilobytes.toPebibytes(value)
+            const convertBack = DataStorage.Pebibytes.toKilobytes(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Kilobytes to Pebibytes', () => {
+    expect(DataStorage.Kilobytes.toPebibytes(1.234e+12)).toBeCloseTo(1.09601216991, 1);
+    expect(DataStorage.Kilobytes.toPebibytes(5.08e+12)).toBeCloseTo(4.511946372077, 1);
+    expect(DataStorage.Kilobytes.toPebibytes(8.1e+12)).toBeCloseTo(7.194245199571, 1);
 });
 
 it('From Mebibits to Bits and back', () => {
@@ -1061,6 +3612,23 @@ it('Convert known Mebibits to Kilobits', () => {
     expect(DataStorage.Mebibits.toKilobits(0.23)).toBeCloseTo(241.1725, 1);
 });
 
+it('From Mebibits to Kibibits and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Mebibits.toKibibits(value)
+            const convertBack = DataStorage.Kibibits.toMebibits(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Mebibits to Kibibits', () => {
+    expect(DataStorage.Mebibits.toKibibits(0.9)).toBeCloseTo(921.6, 1);
+    expect(DataStorage.Mebibits.toKibibits(67.1)).toBeCloseTo(68710.4, 1);
+    expect(DataStorage.Mebibits.toKibibits(7.625977)).toBeCloseTo(7809.0, 1);
+});
+
 it('From Mebibits to Megabits and back', () => {
     fc.assert(
         fc.property(fc.float(), value => {
@@ -1095,6 +3663,23 @@ it('Convert known Mebibits to Gigabits', () => {
     expect(DataStorage.Mebibits.toGigabits(999.9)).toBeCloseTo(1.0484711, 1);
 });
 
+it('From Mebibits to Gibibits and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Mebibits.toGibibits(value)
+            const convertBack = DataStorage.Gibibits.toMebibits(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Mebibits to Gibibits', () => {
+    expect(DataStorage.Mebibits.toGibibits(7270.4)).toBeCloseTo(7.1, 1);
+    expect(DataStorage.Mebibits.toGibibits(800.0)).toBeCloseTo(0.78125, 1);
+    expect(DataStorage.Mebibits.toGibibits(9318.4)).toBeCloseTo(9.1, 1);
+});
+
 it('From Mebibits to Terabits and back', () => {
     fc.assert(
         fc.property(fc.float(), value => {
@@ -1110,6 +3695,74 @@ it('Convert known Mebibits to Terabits', () => {
     expect(DataStorage.Mebibits.toTerabits(100009.0)).toBeCloseTo(0.104867037, 1);
     expect(DataStorage.Mebibits.toTerabits(9876543.0)).toBeCloseTo(10.35630595, 1);
     expect(DataStorage.Mebibits.toTerabits(1000900.0)).toBeCloseTo(1.049519718, 1);
+});
+
+it('From Mebibits to Tebibits and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Mebibits.toTebibits(value)
+            const convertBack = DataStorage.Tebibits.toMebibits(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Mebibits to Tebibits', () => {
+    expect(DataStorage.Mebibits.toTebibits(943718.0)).toBeCloseTo(0.9, 1);
+    expect(DataStorage.Mebibits.toTebibits(900100.0)).toBeCloseTo(0.858402252, 1);
+    expect(DataStorage.Mebibits.toTebibits(1234567.0)).toBeCloseTo(1.17737484, 1);
+});
+
+it('From Mebibits to Petabits and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Mebibits.toPetabits(value)
+            const convertBack = DataStorage.Petabits.toMebibits(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Mebibits to Petabits', () => {
+    expect(DataStorage.Mebibits.toPetabits(900100900.0)).toBeCloseTo(0.943824201318, 1);
+    expect(DataStorage.Mebibits.toPetabits(8583068.8)).toBeCloseTo(0.009, 1);
+    expect(DataStorage.Mebibits.toPetabits(5.555e+9)).toBeCloseTo(5.82483968, 1);
+});
+
+it('From Mebibits to Pebibits and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Mebibits.toPebibits(value)
+            const convertBack = DataStorage.Pebibits.toMebibits(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Mebibits to Pebibits', () => {
+    expect(DataStorage.Mebibits.toPebibits(900100900.0)).toBeCloseTo(0.838284287602, 1);
+    expect(DataStorage.Mebibits.toPebibits(8589934.6)).toBeCloseTo(0.008, 1);
+    expect(DataStorage.Mebibits.toPebibits(98765432.0)).toBeCloseTo(0.091982476413, 1);
+});
+
+it('From Mebibits to Bytes and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Mebibits.toBytes(value)
+            const convertBack = DataStorage.Bytes.toMebibits(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Mebibits to Bytes', () => {
+    expect(DataStorage.Mebibits.toBytes(6.87332153)).toBeCloseTo(900900.0, 1);
+    expect(DataStorage.Mebibits.toBytes(5.08)).toBeCloseTo(665845.76, 1);
+    expect(DataStorage.Mebibits.toBytes(0.9876)).toBeCloseTo(129446.7072, 1);
 });
 
 it('From Mebibits to Kilobytes and back', () => {
@@ -1129,6 +3782,23 @@ it('Convert known Mebibits to Kilobytes', () => {
     expect(DataStorage.Mebibits.toKilobytes(88.11)).toBeCloseTo(11548.754, 1);
 });
 
+it('From Mebibits to Kibibytes and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Mebibits.toKibibytes(value)
+            const convertBack = DataStorage.Kibibytes.toMebibits(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Mebibits to Kibibytes', () => {
+    expect(DataStorage.Mebibits.toKibibytes(1.2)).toBeCloseTo(153.6, 1);
+    expect(DataStorage.Mebibits.toKibibytes(0.8)).toBeCloseTo(102.4, 1);
+    expect(DataStorage.Mebibits.toKibibytes(109.0)).toBeCloseTo(13952.0, 1);
+});
+
 it('From Mebibits to Megabytes and back', () => {
     fc.assert(
         fc.property(fc.float(), value => {
@@ -1144,6 +3814,23 @@ it('Convert known Mebibits to Megabytes', () => {
     expect(DataStorage.Mebibits.toMegabytes(109.0)).toBeCloseTo(14.2868, 1);
     expect(DataStorage.Mebibits.toMegabytes(55.67)).toBeCloseTo(7.2967782, 1);
     expect(DataStorage.Mebibits.toMegabytes(45678.0)).toBeCloseTo(5987.1068, 1);
+});
+
+it('From Mebibits to Mebibytes and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Mebibits.toMebibytes(value)
+            const convertBack = DataStorage.Mebibytes.toMebibits(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Mebibits to Mebibytes', () => {
+    expect(DataStorage.Mebibits.toMebibytes(109.0)).toBeCloseTo(13.625, 1);
+    expect(DataStorage.Mebibits.toMebibytes(8001.0)).toBeCloseTo(1000.125, 1);
+    expect(DataStorage.Mebibits.toMebibytes(123.456)).toBeCloseTo(15.432, 1);
 });
 
 it('From Mebibits to Gigabytes and back', () => {
@@ -1163,6 +3850,23 @@ it('Convert known Mebibits to Gigabytes', () => {
     expect(DataStorage.Mebibits.toGigabytes(1009.0)).toBeCloseTo(0.132251727, 1);
 });
 
+it('From Mebibits to Gibibytes and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Mebibits.toGibibytes(value)
+            const convertBack = DataStorage.Gibibytes.toMebibits(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Mebibits to Gibibytes', () => {
+    expect(DataStorage.Mebibits.toGibibytes(9000.0)).toBeCloseTo(1.098633, 1);
+    expect(DataStorage.Mebibits.toGibibytes(49152.0)).toBeCloseTo(6.0, 1);
+    expect(DataStorage.Mebibits.toGibibytes(80123.0)).toBeCloseTo(9.7806396, 1);
+});
+
 it('From Mebibits to Terabytes and back', () => {
     fc.assert(
         fc.property(fc.float(), value => {
@@ -1180,21 +3884,412 @@ it('Convert known Mebibits to Terabytes', () => {
     expect(DataStorage.Mebibits.toTerabytes(5.2e12)).toBeCloseTo(681574.4, 1);
 });
 
-it('From Mebibits to Kibibits and back', () => {
+it('From Mebibits to Tebibytes and back', () => {
     fc.assert(
         fc.property(fc.float(), value => {
-            const convertTo = DataStorage.Mebibits.toKibibits(value)
-            const convertBack = DataStorage.Kibibits.toMebibits(convertTo)
+            const convertTo = DataStorage.Mebibits.toTebibytes(value)
+            const convertBack = DataStorage.Tebibytes.toMebibits(convertTo)
 
             expect(convertBack).toBeCloseTo(convertBack, 1);
         })
     )
 });
 
-it('Convert known Mebibits to Kibibits', () => {
-    expect(DataStorage.Mebibits.toKibibits(5.0)).toBeCloseTo(5120.0, 1);
-    expect(DataStorage.Mebibits.toKibibits(1234.56)).toBeCloseTo(1264189.44, 1);
-    expect(DataStorage.Mebibits.toKibibits(505.0)).toBeCloseTo(517120.0, 1);
+it('Convert known Mebibits to Tebibytes', () => {
+    expect(DataStorage.Mebibits.toTebibytes(754974.7)).toBeCloseTo(0.09, 1);
+    expect(DataStorage.Mebibits.toTebibytes(910839.1)).toBeCloseTo(0.10858048201, 1);
+    expect(DataStorage.Mebibits.toTebibytes(11223344.0)).toBeCloseTo(1.3379268646, 1);
+});
+
+it('From Mebibits to Petabytes and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Mebibits.toPetabytes(value)
+            const convertBack = DataStorage.Petabytes.toMebibits(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Mebibits to Petabytes', () => {
+    expect(DataStorage.Mebibits.toPetabytes(68664551.0)).toBeCloseTo(0.009, 1);
+    expect(DataStorage.Mebibits.toPetabytes(12345678.9)).toBeCloseTo(0.001618172824781, 1);
+    expect(DataStorage.Mebibits.toPetabytes(7.6294e+7)).toBeCloseTo(0.01, 1);
+});
+
+it('From Mebibits to Pebibytes and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Mebibits.toPebibytes(value)
+            const convertBack = DataStorage.Pebibytes.toMebibits(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Mebibits to Pebibytes', () => {
+    expect(DataStorage.Mebibits.toPebibytes(1009009987.0)).toBeCloseTo(0.1174642223632, 1);
+    expect(DataStorage.Mebibits.toPebibytes(999888777.0)).toBeCloseTo(0.116402373766, 1);
+    expect(DataStorage.Mebibits.toPebibytes(1.718e+9)).toBeCloseTo(0.2, 1);
+});
+
+it('From Mebibytes to Bits and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Mebibytes.toBits(value)
+            const convertBack = DataStorage.Bits.toMebibytes(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Mebibytes to Bits', () => {
+    expect(DataStorage.Mebibytes.toBits(0.033)).toBeCloseTo(276824.064, 1);
+    expect(DataStorage.Mebibytes.toBits(0.0909)).toBeCloseTo(762524.4672, 1);
+    expect(DataStorage.Mebibytes.toBits(0.09876)).toBeCloseTo(828458.92608, 1);
+});
+
+it('From Mebibytes to Kilobits and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Mebibytes.toKilobits(value)
+            const convertBack = DataStorage.Kilobits.toMebibytes(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Mebibytes to Kilobits', () => {
+    expect(DataStorage.Mebibytes.toKilobits(55.55)).toBeCloseTo(465987.1744, 1);
+    expect(DataStorage.Mebibytes.toKilobits(12.34)).toBeCloseTo(103515.42272, 1);
+    expect(DataStorage.Mebibytes.toKilobits(71.3)).toBeCloseTo(598107.7504, 1);
+});
+
+it('From Mebibytes to Kibibits and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Mebibytes.toKibibits(value)
+            const convertBack = DataStorage.Kibibits.toMebibytes(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Mebibytes to Kibibits', () => {
+    expect(DataStorage.Mebibytes.toKibibits(90.9)).toBeCloseTo(744652.8, 1);
+    expect(DataStorage.Mebibytes.toKibibits(55.55)).toBeCloseTo(455065.6, 1);
+    expect(DataStorage.Mebibytes.toKibibits(19.99)).toBeCloseTo(163758.08, 1);
+});
+
+it('From Mebibytes to Megabits and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Mebibytes.toMegabits(value)
+            const convertBack = DataStorage.Megabits.toMebibytes(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Mebibytes to Megabits', () => {
+    expect(DataStorage.Mebibytes.toMegabits(8.1)).toBeCloseTo(67.9477248, 1);
+    expect(DataStorage.Mebibytes.toMegabits(90.9)).toBeCloseTo(762.5244672, 1);
+    expect(DataStorage.Mebibytes.toMegabits(98.76)).toBeCloseTo(828.45892608, 1);
+});
+
+it('From Mebibytes to Mebibits and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Mebibytes.toMebibits(value)
+            const convertBack = DataStorage.Mebibits.toMebibytes(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Mebibytes to Mebibits', () => {
+    expect(DataStorage.Mebibytes.toMebibits(98.76)).toBeCloseTo(790.08, 1);
+    expect(DataStorage.Mebibytes.toMebibits(7.89)).toBeCloseTo(63.12, 1);
+    expect(DataStorage.Mebibytes.toMebibits(71.3)).toBeCloseTo(570.4, 1);
+});
+
+it('From Mebibytes to Gigabits and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Mebibytes.toGigabits(value)
+            const convertBack = DataStorage.Gigabits.toMebibytes(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Mebibytes to Gigabits', () => {
+    expect(DataStorage.Mebibytes.toGigabits(150.0)).toBeCloseTo(1.2582912, 1);
+    expect(DataStorage.Mebibytes.toGigabits(909.0)).toBeCloseTo(7.625244672, 1);
+    expect(DataStorage.Mebibytes.toGigabits(700.0)).toBeCloseTo(5.8720256, 1);
+});
+
+it('From Mebibytes to Gibibits and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Mebibytes.toGibibits(value)
+            const convertBack = DataStorage.Gibibits.toMebibytes(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Mebibytes to Gibibits', () => {
+    expect(DataStorage.Mebibytes.toGibibits(670.0)).toBeCloseTo(5.234375, 1);
+    expect(DataStorage.Mebibytes.toGibibits(700.0)).toBeCloseTo(5.46875, 1);
+    expect(DataStorage.Mebibytes.toGibibits(199.9)).toBeCloseTo(1.56171875, 1);
+});
+
+it('From Mebibytes to Terabits and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Mebibytes.toTerabits(value)
+            const convertBack = DataStorage.Terabits.toMebibytes(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Mebibytes to Terabits', () => {
+    expect(DataStorage.Mebibytes.toTerabits(555500.0)).toBeCloseTo(4.659871744, 1);
+    expect(DataStorage.Mebibytes.toTerabits(508000.0)).toBeCloseTo(4.261412864, 1);
+    expect(DataStorage.Mebibytes.toTerabits(812500.0)).toBeCloseTo(6.815744, 1);
+});
+
+it('From Mebibytes to Tebibits and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Mebibytes.toTebibits(value)
+            const convertBack = DataStorage.Tebibits.toMebibytes(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Mebibytes to Tebibits', () => {
+    expect(DataStorage.Mebibytes.toTebibits(909000.0)).toBeCloseTo(6.935119628906, 1);
+    expect(DataStorage.Mebibytes.toTebibits(1.2e+6)).toBeCloseTo(9.1552734375, 1);
+    expect(DataStorage.Mebibytes.toTebibits(366000.0)).toBeCloseTo(2.792358398438, 1);
+});
+
+it('From Mebibytes to Petabits and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Mebibytes.toPetabits(value)
+            const convertBack = DataStorage.Petabits.toMebibytes(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Mebibytes to Petabits', () => {
+    expect(DataStorage.Mebibytes.toPetabits(1.234e+8)).toBeCloseTo(1.0351542272, 1);
+    expect(DataStorage.Mebibytes.toPetabits(9.876e+8)).toBeCloseTo(8.2845892608, 1);
+    expect(DataStorage.Mebibytes.toPetabits(2.5e+8)).toBeCloseTo(2.097152, 1);
+});
+
+it('From Mebibytes to Pebibits and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Mebibytes.toPebibits(value)
+            const convertBack = DataStorage.Pebibits.toMebibytes(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Mebibytes to Pebibits', () => {
+    expect(DataStorage.Mebibytes.toPebibits(6.4e+8)).toBeCloseTo(4.768371582031, 1);
+    expect(DataStorage.Mebibytes.toPebibits(3.66e+8)).toBeCloseTo(2.726912498474, 1);
+    expect(DataStorage.Mebibytes.toPebibits(1.1e+9)).toBeCloseTo(8.195638656616, 1);
+});
+
+it('From Mebibytes to Bytes and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Mebibytes.toBytes(value)
+            const convertBack = DataStorage.Bytes.toMebibytes(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Mebibytes to Bytes', () => {
+    expect(DataStorage.Mebibytes.toBytes(0.67)).toBeCloseTo(702545.92, 1);
+    expect(DataStorage.Mebibytes.toBytes(0.09876)).toBeCloseTo(103557.36576, 1);
+    expect(DataStorage.Mebibytes.toBytes(0.15)).toBeCloseTo(157286.4, 1);
+});
+
+it('From Mebibytes to Kilobytes and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Mebibytes.toKilobytes(value)
+            const convertBack = DataStorage.Kilobytes.toMebibytes(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Mebibytes to Kilobytes', () => {
+    expect(DataStorage.Mebibytes.toKilobytes(1.1)).toBeCloseTo(1153.4336, 1);
+    expect(DataStorage.Mebibytes.toKilobytes(6.7)).toBeCloseTo(7025.4592, 1);
+    expect(DataStorage.Mebibytes.toKilobytes(36.6)).toBeCloseTo(38377.8816, 1);
+});
+
+it('From Mebibytes to Kibibytes and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Mebibytes.toKibibytes(value)
+            const convertBack = DataStorage.Kibibytes.toMebibytes(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Mebibytes to Kibibytes', () => {
+    expect(DataStorage.Mebibytes.toKibibytes(98.76)).toBeCloseTo(101130.24, 1);
+    expect(DataStorage.Mebibytes.toKibibytes(7.89)).toBeCloseTo(8079.36, 1);
+    expect(DataStorage.Mebibytes.toKibibytes(71.3)).toBeCloseTo(73011.2, 1);
+});
+
+it('From Mebibytes to Megabytes and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Mebibytes.toMegabytes(value)
+            const convertBack = DataStorage.Megabytes.toMebibytes(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Mebibytes to Megabytes', () => {
+    expect(DataStorage.Mebibytes.toMegabytes(3.3)).toBeCloseTo(3.4603008, 1);
+    expect(DataStorage.Mebibytes.toMegabytes(8.1)).toBeCloseTo(8.4934656, 1);
+    expect(DataStorage.Mebibytes.toMegabytes(42.195)).toBeCloseTo(44.24466432, 1);
+});
+
+it('From Mebibytes to Gigabytes and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Mebibytes.toGigabytes(value)
+            const convertBack = DataStorage.Gigabytes.toMebibytes(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Mebibytes to Gigabytes', () => {
+    expect(DataStorage.Mebibytes.toGigabytes(6700.0)).toBeCloseTo(7.0254592, 1);
+    expect(DataStorage.Mebibytes.toGigabytes(1999.0)).toBeCloseTo(2.096103424, 1);
+    expect(DataStorage.Mebibytes.toGigabytes(9090.0)).toBeCloseTo(9.53155584, 1);
+});
+
+it('From Mebibytes to Gibibytes and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Mebibytes.toGibibytes(value)
+            const convertBack = DataStorage.Gibibytes.toMebibytes(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Mebibytes to Gibibytes', () => {
+    expect(DataStorage.Mebibytes.toGibibytes(9876.0)).toBeCloseTo(9.64453125, 1);
+    expect(DataStorage.Mebibytes.toGibibytes(1500.0)).toBeCloseTo(1.46484375, 1);
+    expect(DataStorage.Mebibytes.toGibibytes(4500.0)).toBeCloseTo(4.39453125, 1);
+});
+
+it('From Mebibytes to Terabytes and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Mebibytes.toTerabytes(value)
+            const convertBack = DataStorage.Terabytes.toMebibytes(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Mebibytes to Terabytes', () => {
+    expect(DataStorage.Mebibytes.toTerabytes(2.5e+6)).toBeCloseTo(2.62144, 1);
+    expect(DataStorage.Mebibytes.toTerabytes(5.555e+6)).toBeCloseTo(5.82483968, 1);
+    expect(DataStorage.Mebibytes.toTerabytes(7.0e+6)).toBeCloseTo(7.340032, 1);
+});
+
+it('From Mebibytes to Tebibytes and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Mebibytes.toTebibytes(value)
+            const convertBack = DataStorage.Tebibytes.toMebibytes(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Mebibytes to Tebibytes', () => {
+    expect(DataStorage.Mebibytes.toTebibytes(4.5e+6)).toBeCloseTo(4.291534423828, 1);
+    expect(DataStorage.Mebibytes.toTebibytes(5.08e+6)).toBeCloseTo(4.844665527344, 1);
+    expect(DataStorage.Mebibytes.toTebibytes(1.7e+6)).toBeCloseTo(1.621246337891, 1);
+});
+
+it('From Mebibytes to Petabytes and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Mebibytes.toPetabytes(value)
+            const convertBack = DataStorage.Petabytes.toMebibytes(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Mebibytes to Petabytes', () => {
+    expect(DataStorage.Mebibytes.toPetabytes(9.09e+9)).toBeCloseTo(9.53155584, 1);
+    expect(DataStorage.Mebibytes.toPetabytes(1.999e+9)).toBeCloseTo(2.096103424, 1);
+    expect(DataStorage.Mebibytes.toPetabytes(9.876e+8)).toBeCloseTo(1.0355736576, 1);
+});
+
+it('From Mebibytes to Pebibytes and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Mebibytes.toPebibytes(value)
+            const convertBack = DataStorage.Pebibytes.toMebibytes(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Mebibytes to Pebibytes', () => {
+    expect(DataStorage.Mebibytes.toPebibytes(5.08e+9)).toBeCloseTo(4.731118679047, 1);
+    expect(DataStorage.Mebibytes.toPebibytes(4.5e+9)).toBeCloseTo(4.19095158577, 1);
+    expect(DataStorage.Mebibytes.toPebibytes(2.5e+9)).toBeCloseTo(2.328306436539, 1);
 });
 
 it('From Megabits to Bits and back', () => {
@@ -1231,6 +4326,40 @@ it('Convert known Megabits to Kilobits', () => {
     expect(DataStorage.Megabits.toKilobits(0.987)).toBeCloseTo(987.0, 1);
 });
 
+it('From Megabits to Kibibits and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Megabits.toKibibits(value)
+            const convertBack = DataStorage.Kibibits.toMegabits(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Megabits to Kibibits', () => {
+    expect(DataStorage.Megabits.toKibibits(150.0)).toBeCloseTo(146484.375, 1);
+    expect(DataStorage.Megabits.toKibibits(17.0)).toBeCloseTo(16601.5625, 1);
+    expect(DataStorage.Megabits.toKibibits(5.08)).toBeCloseTo(4960.9375, 1);
+});
+
+it('From Megabits to Mebibits and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Megabits.toMebibits(value)
+            const convertBack = DataStorage.Mebibits.toMegabits(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Megabits to Mebibits', () => {
+    expect(DataStorage.Megabits.toMebibits(80.9)).toBeCloseTo(77.15225, 1);
+    expect(DataStorage.Megabits.toMebibits(12.34)).toBeCloseTo(11.768341, 1);
+    expect(DataStorage.Megabits.toMebibits(900.0)).toBeCloseTo(858.307, 1);
+});
+
 it('From Megabits to Gigabits and back', () => {
     fc.assert(
         fc.property(fc.float(), value => {
@@ -1246,6 +4375,23 @@ it('Convert known Megabits to Gigabits', () => {
     expect(DataStorage.Megabits.toGigabits(900.0)).toBeCloseTo(0.9, 1);
     expect(DataStorage.Megabits.toGigabits(12345.0)).toBeCloseTo(12.345, 1);
     expect(DataStorage.Megabits.toGigabits(189.1)).toBeCloseTo(0.1891, 1);
+});
+
+it('From Megabits to Gibibits and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Megabits.toGibibits(value)
+            const convertBack = DataStorage.Gibibits.toMegabits(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Megabits to Gibibits', () => {
+    expect(DataStorage.Megabits.toGibibits(90.0)).toBeCloseTo(0.083819, 1);
+    expect(DataStorage.Megabits.toGibibits(100.4)).toBeCloseTo(0.093504786, 1);
+    expect(DataStorage.Megabits.toGibibits(1288.49)).toBeCloseTo(1.2, 1);
 });
 
 it('From Megabits to Terabits and back', () => {
@@ -1265,6 +4411,74 @@ it('Convert known Megabits to Terabits', () => {
     expect(DataStorage.Megabits.toTerabits(80009.0)).toBeCloseTo(0.080009, 1);
 });
 
+it('From Megabits to Tebibits and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Megabits.toTebibits(value)
+            const convertBack = DataStorage.Tebibits.toMegabits(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Megabits to Tebibits', () => {
+    expect(DataStorage.Megabits.toTebibits(18990.0)).toBeCloseTo(0.017271304, 1);
+    expect(DataStorage.Megabits.toTebibits(600900.0)).toBeCloseTo(0.546515366, 1);
+    expect(DataStorage.Megabits.toTebibits(989560.0)).toBeCloseTo(0.9, 1);
+});
+
+it('From Megabits to Petabits and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Megabits.toPetabits(value)
+            const convertBack = DataStorage.Petabits.toMegabits(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Megabits to Petabits', () => {
+    expect(DataStorage.Megabits.toPetabits(10090000.0)).toBeCloseTo(0.01009, 1);
+    expect(DataStorage.Megabits.toPetabits(100900666.0)).toBeCloseTo(0.100900666, 1);
+    expect(DataStorage.Megabits.toPetabits(8.1e+9)).toBeCloseTo(8.1, 1);
+});
+
+it('From Megabits to Pebibits and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Megabits.toPebibits(value)
+            const convertBack = DataStorage.Pebibits.toMegabits(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Megabits to Pebibits', () => {
+    expect(DataStorage.Megabits.toPebibits(100900666.0)).toBeCloseTo(0.0896177940746, 1);
+    expect(DataStorage.Megabits.toPebibits(50012345.0)).toBeCloseTo(0.044419885548, 1);
+    expect(DataStorage.Megabits.toPebibits(3.33e+9)).toBeCloseTo(2.957634137601, 1);
+});
+
+it('From Megabits to Bytes and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Megabits.toBytes(value)
+            const convertBack = DataStorage.Bytes.toMegabits(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Megabits to Bytes', () => {
+    expect(DataStorage.Megabits.toBytes(1.2)).toBeCloseTo(150000.0, 1);
+    expect(DataStorage.Megabits.toBytes(0.3)).toBeCloseTo(37500.0, 1);
+    expect(DataStorage.Megabits.toBytes(0.0987664)).toBeCloseTo(12345.8, 1);
+});
+
 it('From Megabits to Kilobytes and back', () => {
     fc.assert(
         fc.property(fc.float(), value => {
@@ -1280,6 +4494,23 @@ it('Convert known Megabits to Kilobytes', () => {
     expect(DataStorage.Megabits.toKilobytes(9.0)).toBeCloseTo(1125.0, 1);
     expect(DataStorage.Megabits.toKilobytes(1.23)).toBeCloseTo(153.75, 1);
     expect(DataStorage.Megabits.toKilobytes(98.1)).toBeCloseTo(12262.5, 1);
+});
+
+it('From Megabits to Kibibytes and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Megabits.toKibibytes(value)
+            const convertBack = DataStorage.Kibibytes.toMegabits(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Megabits to Kibibytes', () => {
+    expect(DataStorage.Megabits.toKibibytes(0.09876639999999999)).toBeCloseTo(12.0564453125, 1);
+    expect(DataStorage.Megabits.toKibibytes(3.2)).toBeCloseTo(390.625, 1);
+    expect(DataStorage.Megabits.toKibibytes(5.08)).toBeCloseTo(620.1171875, 1);
 });
 
 it('From Megabits to Megabytes and back', () => {
@@ -1299,6 +4530,23 @@ it('Convert known Megabits to Megabytes', () => {
     expect(DataStorage.Megabits.toMegabytes(888.123)).toBeCloseTo(111.015375, 1);
 });
 
+it('From Megabits to Mebibytes and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Megabits.toMebibytes(value)
+            const convertBack = DataStorage.Mebibytes.toMegabits(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Megabits to Mebibytes', () => {
+    expect(DataStorage.Megabits.toMebibytes(90.1)).toBeCloseTo(10.74076, 1);
+    expect(DataStorage.Megabits.toMebibytes(123.0)).toBeCloseTo(14.6627, 1);
+    expect(DataStorage.Megabits.toMebibytes(800.0)).toBeCloseTo(95.3674, 1);
+});
+
 it('From Megabits to Gigabytes and back', () => {
     fc.assert(
         fc.property(fc.float(), value => {
@@ -1314,6 +4562,23 @@ it('Convert known Megabits to Gigabytes', () => {
     expect(DataStorage.Megabits.toGigabytes(900.0)).toBeCloseTo(0.1125, 1);
     expect(DataStorage.Megabits.toGigabytes(10123.0)).toBeCloseTo(1.265375, 1);
     expect(DataStorage.Megabits.toGigabytes(9988.0)).toBeCloseTo(1.2485, 1);
+});
+
+it('From Megabits to Gibibytes and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Megabits.toGibibytes(value)
+            const convertBack = DataStorage.Gibibytes.toMegabits(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Megabits to Gibibytes', () => {
+    expect(DataStorage.Megabits.toGibibytes(1002.0)).toBeCloseTo(0.1166482, 1);
+    expect(DataStorage.Megabits.toGibibytes(1717.99)).toBeCloseTo(0.2, 1);
+    expect(DataStorage.Megabits.toGibibytes(900.0)).toBeCloseTo(0.104774, 1);
 });
 
 it('From Megabits to Terabytes and back', () => {
@@ -1333,38 +4598,55 @@ it('Convert known Megabits to Terabytes', () => {
     expect(DataStorage.Megabits.toTerabytes(9008877.0)).toBeCloseTo(1.126109625, 1);
 });
 
-it('From Megabits to Kibibits and back', () => {
+it('From Megabits to Tebibytes and back', () => {
     fc.assert(
         fc.property(fc.float(), value => {
-            const convertTo = DataStorage.Megabits.toKibibits(value)
-            const convertBack = DataStorage.Kibibits.toMegabits(convertTo)
+            const convertTo = DataStorage.Megabits.toTebibytes(value)
+            const convertBack = DataStorage.Tebibytes.toMegabits(convertTo)
 
             expect(convertBack).toBeCloseTo(convertBack, 1);
         })
     )
 });
 
-it('Convert known Megabits to Kibibits', () => {
-    expect(DataStorage.Megabits.toKibibits(12.0)).toBeCloseTo(11718.756, 1);
-    expect(DataStorage.Megabits.toKibibits(0.9)).toBeCloseTo(878.906, 1);
-    expect(DataStorage.Megabits.toKibibits(1.23)).toBeCloseTo(1201.172, 1);
+it('Convert known Megabits to Tebibytes', () => {
+    expect(DataStorage.Megabits.toTebibytes(100900.0)).toBeCloseTo(0.0114710019, 1);
+    expect(DataStorage.Megabits.toTebibytes(90.0)).toBeCloseTo(1.0232e-5, 1);
+    expect(DataStorage.Megabits.toTebibytes(703687.4)).toBeCloseTo(0.08, 1);
 });
 
-it('From Megabits to Mebibits and back', () => {
+it('From Megabits to Petabytes and back', () => {
     fc.assert(
         fc.property(fc.float(), value => {
-            const convertTo = DataStorage.Megabits.toMebibits(value)
-            const convertBack = DataStorage.Mebibits.toMegabits(convertTo)
+            const convertTo = DataStorage.Megabits.toPetabytes(value)
+            const convertBack = DataStorage.Petabytes.toMegabits(convertTo)
 
             expect(convertBack).toBeCloseTo(convertBack, 1);
         })
     )
 });
 
-it('Convert known Megabits to Mebibits', () => {
-    expect(DataStorage.Megabits.toMebibits(4.5)).toBeCloseTo(4.29153, 1);
-    expect(DataStorage.Megabits.toMebibits(0.8)).toBeCloseTo(0.762939, 1);
-    expect(DataStorage.Megabits.toMebibits(900.0)).toBeCloseTo(858.307, 1);
+it('Convert known Megabits to Petabytes', () => {
+    expect(DataStorage.Megabits.toPetabytes(90000800.0)).toBeCloseTo(0.0112501, 1);
+    expect(DataStorage.Megabits.toPetabytes(123456789.0)).toBeCloseTo(0.015432098625, 1);
+    expect(DataStorage.Megabits.toPetabytes(64000000.0)).toBeCloseTo(0.008, 1);
+});
+
+it('From Megabits to Pebibytes and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Megabits.toPebibytes(value)
+            const convertBack = DataStorage.Pebibytes.toMegabits(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Megabits to Pebibytes', () => {
+    expect(DataStorage.Megabits.toPebibytes(640000000.0)).toBeCloseTo(0.071054273576, 1);
+    expect(DataStorage.Megabits.toPebibytes(81064793.0)).toBeCloseTo(0.009, 1);
+    expect(DataStorage.Megabits.toPebibytes(9201232876.0)).toBeCloseTo(1.021542059387, 1);
 });
 
 it('From Megabytes to Bits and back', () => {
@@ -1381,7 +4663,7 @@ it('From Megabytes to Bits and back', () => {
 it('Convert known Megabytes to Bits', () => {
     expect(DataStorage.Megabytes.toBits(0.04)).toBeCloseTo(320000.0, 1);
     expect(DataStorage.Megabytes.toBits(0.0091)).toBeCloseTo(72800.0, 1);
-    expect(DataStorage.Megabytes.toBits(3e-5)).toBeCloseTo(240.0, 1);
+    expect(DataStorage.Megabytes.toBits(3.0e-5)).toBeCloseTo(240.0, 1);
 });
 
 it('From Megabytes to Kilobits and back', () => {
@@ -1401,6 +4683,23 @@ it('Convert known Megabytes to Kilobits', () => {
     expect(DataStorage.Megabytes.toKilobits(0.009)).toBeCloseTo(72.0, 1);
 });
 
+it('From Megabytes to Kibibits and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Megabytes.toKibibits(value)
+            const convertBack = DataStorage.Kibibits.toMegabytes(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Megabytes to Kibibits', () => {
+    expect(DataStorage.Megabytes.toKibibits(6.0)).toBeCloseTo(46875.0, 1);
+    expect(DataStorage.Megabytes.toKibibits(0.9)).toBeCloseTo(7031.25, 1);
+    expect(DataStorage.Megabytes.toKibibits(0.03)).toBeCloseTo(234.375, 1);
+});
+
 it('From Megabytes to Megabits and back', () => {
     fc.assert(
         fc.property(fc.float(), value => {
@@ -1416,6 +4715,23 @@ it('Convert known Megabytes to Megabits', () => {
     expect(DataStorage.Megabytes.toMegabits(3.0)).toBeCloseTo(24.0, 1);
     expect(DataStorage.Megabytes.toMegabits(0.9)).toBeCloseTo(7.2, 1);
     expect(DataStorage.Megabytes.toMegabits(13.0)).toBeCloseTo(104.0, 1);
+});
+
+it('From Megabytes to Mebibits and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Megabytes.toMebibits(value)
+            const convertBack = DataStorage.Mebibits.toMegabytes(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Megabytes to Mebibits', () => {
+    expect(DataStorage.Megabytes.toMebibits(0.03)).toBeCloseTo(0.2288818, 1);
+    expect(DataStorage.Megabytes.toMebibits(4.5)).toBeCloseTo(34.3323, 1);
+    expect(DataStorage.Megabytes.toMebibits(80.1)).toBeCloseTo(611.1145, 1);
 });
 
 it('From Megabytes to Gigabits and back', () => {
@@ -1435,6 +4751,23 @@ it('Convert known Megabytes to Gigabits', () => {
     expect(DataStorage.Megabytes.toGigabits(18000.0)).toBeCloseTo(144.0, 1);
 });
 
+it('From Megabytes to Gibibits and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Megabytes.toGibibits(value)
+            const convertBack = DataStorage.Gibibits.toMegabytes(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Megabytes to Gibibits', () => {
+    expect(DataStorage.Megabytes.toGibibits(250.0)).toBeCloseTo(1.862645149231, 1);
+    expect(DataStorage.Megabytes.toGibibits(987.6)).toBeCloseTo(7.358193397522, 1);
+    expect(DataStorage.Megabytes.toGibibits(330.0)).toBeCloseTo(2.458691596985, 1);
+});
+
 it('From Megabytes to Terabits and back', () => {
     fc.assert(
         fc.property(fc.float(), value => {
@@ -1449,7 +4782,75 @@ it('From Megabytes to Terabits and back', () => {
 it('Convert known Megabytes to Terabits', () => {
     expect(DataStorage.Megabytes.toTerabits(18000.0)).toBeCloseTo(0.144, 1);
     expect(DataStorage.Megabytes.toTerabits(9718290.0)).toBeCloseTo(77.74632, 1);
-    expect(DataStorage.Megabytes.toTerabits(9e12)).toBeCloseTo(72000000.0, 1);
+    expect(DataStorage.Megabytes.toTerabits(9.0e12)).toBeCloseTo(72000000.0, 1);
+});
+
+it('From Megabytes to Tebibits and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Megabytes.toTebibits(value)
+            const convertBack = DataStorage.Tebibits.toMegabytes(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Megabytes to Tebibits', () => {
+    expect(DataStorage.Megabytes.toTebibits(700000.0)).toBeCloseTo(5.093170329928, 1);
+    expect(DataStorage.Megabytes.toTebibits(1.234e+6)).toBeCloseTo(8.978531695902, 1);
+    expect(DataStorage.Megabytes.toTebibits(1.2e+6)).toBeCloseTo(8.73114913702, 1);
+});
+
+it('From Megabytes to Petabits and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Megabytes.toPetabits(value)
+            const convertBack = DataStorage.Petabits.toMegabytes(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Megabytes to Petabits', () => {
+    expect(DataStorage.Megabytes.toPetabits(7.89e+8)).toBeCloseTo(6.312, 1);
+    expect(DataStorage.Megabytes.toPetabits(2.5e+8)).toBeCloseTo(2.0, 1);
+    expect(DataStorage.Megabytes.toPetabits(7.0e+8)).toBeCloseTo(5.6, 1);
+});
+
+it('From Megabytes to Pebibits and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Megabytes.toPebibits(value)
+            const convertBack = DataStorage.Pebibits.toMegabytes(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Megabytes to Pebibits', () => {
+    expect(DataStorage.Megabytes.toPebibits(9.876e+8)).toBeCloseTo(7.017320058367, 1);
+    expect(DataStorage.Megabytes.toPebibits(8.1e+8)).toBeCloseTo(5.755396159657, 1);
+    expect(DataStorage.Megabytes.toPebibits(8.125e+8)).toBeCloseTo(5.773159728051, 1);
+});
+
+it('From Megabytes to Bytes and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Megabytes.toBytes(value)
+            const convertBack = DataStorage.Bytes.toMegabytes(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Megabytes to Bytes', () => {
+    expect(DataStorage.Megabytes.toBytes(0.64)).toBeCloseTo(640000.0, 1);
+    expect(DataStorage.Megabytes.toBytes(0.1234)).toBeCloseTo(123400.0, 1);
+    expect(DataStorage.Megabytes.toBytes(0.5555)).toBeCloseTo(555500.0, 1);
 });
 
 it('From Megabytes to Kilobytes and back', () => {
@@ -1469,6 +4870,40 @@ it('Convert known Megabytes to Kilobytes', () => {
     expect(DataStorage.Megabytes.toKilobytes(123.4)).toBeCloseTo(123400.0, 1);
 });
 
+it('From Megabytes to Kibibytes and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Megabytes.toKibibytes(value)
+            const convertBack = DataStorage.Kibibytes.toMegabytes(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Megabytes to Kibibytes', () => {
+    expect(DataStorage.Megabytes.toKibibytes(36.6)).toBeCloseTo(35742.1875, 1);
+    expect(DataStorage.Megabytes.toKibibytes(8.1)).toBeCloseTo(7910.15625, 1);
+    expect(DataStorage.Megabytes.toKibibytes(90.9)).toBeCloseTo(88769.53125, 1);
+});
+
+it('From Megabytes to Mebibytes and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Megabytes.toMebibytes(value)
+            const convertBack = DataStorage.Mebibytes.toMegabytes(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Megabytes to Mebibytes', () => {
+    expect(DataStorage.Megabytes.toMebibytes(7.89)).toBeCloseTo(7.524490356445, 1);
+    expect(DataStorage.Megabytes.toMebibytes(333.0)).toBeCloseTo(317.5735473633, 1);
+    expect(DataStorage.Megabytes.toMebibytes(7.0)).toBeCloseTo(6.675720214844, 1);
+});
+
 it('From Megabytes to Gigabytes and back', () => {
     fc.assert(
         fc.property(fc.float(), value => {
@@ -1483,7 +4918,24 @@ it('From Megabytes to Gigabytes and back', () => {
 it('Convert known Megabytes to Gigabytes', () => {
     expect(DataStorage.Megabytes.toGigabytes(123.4)).toBeCloseTo(0.1234, 1);
     expect(DataStorage.Megabytes.toGigabytes(900.0)).toBeCloseTo(0.9, 1);
-    expect(DataStorage.Megabytes.toGigabytes(8e6)).toBeCloseTo(8000.0, 1);
+    expect(DataStorage.Megabytes.toGigabytes(8.0e6)).toBeCloseTo(8000.0, 1);
+});
+
+it('From Megabytes to Gibibytes and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Megabytes.toGibibytes(value)
+            const convertBack = DataStorage.Gibibytes.toMegabytes(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Megabytes to Gibibytes', () => {
+    expect(DataStorage.Megabytes.toGibibytes(1700.0)).toBeCloseTo(1.583248376846, 1);
+    expect(DataStorage.Megabytes.toGibibytes(1500.0)).toBeCloseTo(1.396983861923, 1);
+    expect(DataStorage.Megabytes.toGibibytes(4219.5)).toBeCloseTo(3.92971560359, 1);
 });
 
 it('From Megabytes to Terabytes and back', () => {
@@ -1503,38 +4955,2197 @@ it('Convert known Megabytes to Terabytes', () => {
     expect(DataStorage.Megabytes.toTerabytes(900800.0)).toBeCloseTo(0.9008, 1);
 });
 
-it('From Megabytes to Kibibits and back', () => {
+it('From Megabytes to Tebibytes and back', () => {
     fc.assert(
         fc.property(fc.float(), value => {
-            const convertTo = DataStorage.Megabytes.toKibibits(value)
-            const convertBack = DataStorage.Kibibits.toMegabytes(convertTo)
+            const convertTo = DataStorage.Megabytes.toTebibytes(value)
+            const convertBack = DataStorage.Tebibytes.toMegabytes(convertTo)
 
             expect(convertBack).toBeCloseTo(convertBack, 1);
         })
     )
 });
 
-it('Convert known Megabytes to Kibibits', () => {
-    expect(DataStorage.Megabytes.toKibibits(6.0)).toBeCloseTo(46875.0, 1);
-    expect(DataStorage.Megabytes.toKibibits(0.9)).toBeCloseTo(7031.25, 1);
-    expect(DataStorage.Megabytes.toKibibits(0.03)).toBeCloseTo(234.375, 1);
+it('Convert known Megabytes to Tebibytes', () => {
+    expect(DataStorage.Megabytes.toTebibytes(7.89e+6)).toBeCloseTo(7.175913196988, 1);
+    expect(DataStorage.Megabytes.toTebibytes(5.08e+6)).toBeCloseTo(4.620233085006, 1);
+    expect(DataStorage.Megabytes.toTebibytes(1.7e+6)).toBeCloseTo(1.546140993014, 1);
 });
 
-it('From Megabytes to Mebibits and back', () => {
+it('From Megabytes to Petabytes and back', () => {
     fc.assert(
         fc.property(fc.float(), value => {
-            const convertTo = DataStorage.Megabytes.toMebibits(value)
-            const convertBack = DataStorage.Mebibits.toMegabytes(convertTo)
+            const convertTo = DataStorage.Megabytes.toPetabytes(value)
+            const convertBack = DataStorage.Petabytes.toMegabytes(convertTo)
 
             expect(convertBack).toBeCloseTo(convertBack, 1);
         })
     )
 });
 
-it('Convert known Megabytes to Mebibits', () => {
-    expect(DataStorage.Megabytes.toMebibits(0.03)).toBeCloseTo(0.2288818, 1);
-    expect(DataStorage.Megabytes.toMebibits(4.5)).toBeCloseTo(34.3323, 1);
-    expect(DataStorage.Megabytes.toMebibits(80.1)).toBeCloseTo(611.1145, 1);
+it('Convert known Megabytes to Petabytes', () => {
+    expect(DataStorage.Megabytes.toPetabytes(4.5e+9)).toBeCloseTo(4.5, 1);
+    expect(DataStorage.Megabytes.toPetabytes(3.33e+9)).toBeCloseTo(3.33, 1);
+    expect(DataStorage.Megabytes.toPetabytes(1.5e+9)).toBeCloseTo(1.5, 1);
+});
+
+it('From Megabytes to Pebibytes and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Megabytes.toPebibytes(value)
+            const convertBack = DataStorage.Pebibytes.toMegabytes(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Megabytes to Pebibytes', () => {
+    expect(DataStorage.Megabytes.toPebibytes(3.66e+9)).toBeCloseTo(3.250733016102, 1);
+    expect(DataStorage.Megabytes.toPebibytes(1.1e+10)).toBeCloseTo(9.769962616701, 1);
+    expect(DataStorage.Megabytes.toPebibytes(1.234e+9)).toBeCloseTo(1.09601216991, 1);
+});
+
+it('From Pebibits to Bits and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Pebibits.toBits(value)
+            const convertBack = DataStorage.Bits.toPebibits(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Pebibits to Bits', () => {
+    expect(DataStorage.Pebibits.toBits(8.125e-10)).toBeCloseTo(914793.6743096, 1);
+    expect(DataStorage.Pebibits.toBits(9.09e-11)).toBeCloseTo(102344.301532, 1);
+    expect(DataStorage.Pebibits.toBits(3.33e-10)).toBeCloseTo(374924.6689786, 1);
+});
+
+it('From Pebibits to Kilobits and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Pebibits.toKilobits(value)
+            const convertBack = DataStorage.Kilobits.toPebibits(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Pebibits to Kilobits', () => {
+    expect(DataStorage.Pebibits.toKilobits(5.555e-7)).toBeCloseTo(625437.3982511, 1);
+    expect(DataStorage.Pebibits.toKilobits(1.999e-7)).toBeCloseTo(225067.3913778, 1);
+    expect(DataStorage.Pebibits.toKilobits(1.2e-7)).toBeCloseTo(135107.9888211, 1);
+});
+
+it('From Pebibits to Kibibits and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Pebibits.toKibibits(value)
+            const convertBack = DataStorage.Kibibits.toPebibits(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Pebibits to Kibibits', () => {
+    expect(DataStorage.Pebibits.toKibibits(5.555e-7)).toBeCloseTo(610778.7092296, 1);
+    expect(DataStorage.Pebibits.toKibibits(4.2195e-7)).toBeCloseTo(463938.9313401, 1);
+    expect(DataStorage.Pebibits.toKibibits(7.13e-7)).toBeCloseTo(783951.7906043, 1);
+});
+
+it('From Pebibits to Megabits and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Pebibits.toMegabits(value)
+            const convertBack = DataStorage.Megabits.toPebibits(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Pebibits to Megabits', () => {
+    expect(DataStorage.Pebibits.toMegabits(0.0001999)).toBeCloseTo(225067.3913778, 1);
+    expect(DataStorage.Pebibits.toMegabits(0.00025)).toBeCloseTo(281474.9767107, 1);
+    expect(DataStorage.Pebibits.toMegabits(0.0007)).toBeCloseTo(788129.9347898, 1);
+});
+
+it('From Pebibits to Mebibits and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Pebibits.toMebibits(value)
+            const convertBack = DataStorage.Mebibits.toPebibits(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Pebibits to Mebibits', () => {
+    expect(DataStorage.Pebibits.toMebibits(0.00009876)).toBeCloseTo(106042.7425382, 1);
+    expect(DataStorage.Pebibits.toMebibits(0.0008125)).toBeCloseTo(872415.232, 1);
+    expect(DataStorage.Pebibits.toMebibits(0.00025)).toBeCloseTo(268435.456, 1);
+});
+
+it('From Pebibits to Gigabits and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Pebibits.toGigabits(value)
+            const convertBack = DataStorage.Gigabits.toPebibits(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Pebibits to Gigabits', () => {
+    expect(DataStorage.Pebibits.toGigabits(0.366)).toBeCloseTo(412079.3659044, 1);
+    expect(DataStorage.Pebibits.toGigabits(0.25)).toBeCloseTo(281474.9767107, 1);
+    expect(DataStorage.Pebibits.toGigabits(0.67)).toBeCloseTo(754352.9375846, 1);
+});
+
+it('From Pebibits to Gibibits and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Pebibits.toGibibits(value)
+            const convertBack = DataStorage.Gibibits.toPebibits(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Pebibits to Gibibits', () => {
+    expect(DataStorage.Pebibits.toGibibits(0.5555)).toBeCloseTo(582483.968, 1);
+    expect(DataStorage.Pebibits.toGibibits(0.508)).toBeCloseTo(532676.608, 1);
+    expect(DataStorage.Pebibits.toGibibits(0.789)).toBeCloseTo(827326.464, 1);
+});
+
+it('From Pebibits to Terabits and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Pebibits.toTerabits(value)
+            const convertBack = DataStorage.Terabits.toPebibits(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Pebibits to Terabits', () => {
+    expect(DataStorage.Pebibits.toTerabits(6.7)).toBeCloseTo(7543.529375846, 1);
+    expect(DataStorage.Pebibits.toTerabits(12.0)).toBeCloseTo(13510.79888211, 1);
+    expect(DataStorage.Pebibits.toTerabits(71.3)).toBeCloseTo(80276.66335788, 1);
+});
+
+it('From Pebibits to Tebibits and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Pebibits.toTebibits(value)
+            const convertBack = DataStorage.Tebibits.toPebibits(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Pebibits to Tebibits', () => {
+    expect(DataStorage.Pebibits.toTebibits(5.08)).toBeCloseTo(5201.92, 1);
+    expect(DataStorage.Pebibits.toTebibits(7.89)).toBeCloseTo(8079.36, 1);
+    expect(DataStorage.Pebibits.toTebibits(71.3)).toBeCloseTo(73011.2, 1);
+});
+
+it('From Pebibits to Petabits and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Pebibits.toPetabits(value)
+            const convertBack = DataStorage.Petabits.toPebibits(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Pebibits to Petabits', () => {
+    expect(DataStorage.Pebibits.toPetabits(4.5)).toBeCloseTo(5.066549580792, 1);
+    expect(DataStorage.Pebibits.toPetabits(55.55)).toBeCloseTo(62.54373982511, 1);
+    expect(DataStorage.Pebibits.toPetabits(98.76)).toBeCloseTo(111.1938747998, 1);
+});
+
+it('From Pebibits to Bytes and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Pebibits.toBytes(value)
+            const convertBack = DataStorage.Bytes.toPebibits(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Pebibits to Bytes', () => {
+    expect(DataStorage.Pebibits.toBytes(1.5e-9)).toBeCloseTo(211106.232533, 1);
+    expect(DataStorage.Pebibits.toBytes(2.5e-9)).toBeCloseTo(351843.7208883, 1);
+    expect(DataStorage.Pebibits.toBytes(9.09e-10)).toBeCloseTo(127930.376915, 1);
+});
+
+it('From Pebibits to Kilobytes and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Pebibits.toKilobytes(value)
+            const convertBack = DataStorage.Kilobytes.toPebibits(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Pebibits to Kilobytes', () => {
+    expect(DataStorage.Pebibits.toKilobytes(0.000001234)).toBeCloseTo(173670.0606305, 1);
+    expect(DataStorage.Pebibits.toKilobytes(0.0000042195)).toBeCloseTo(593841.8321153, 1);
+    expect(DataStorage.Pebibits.toKilobytes(7.13e-7)).toBeCloseTo(100345.8291973, 1);
+});
+
+it('From Pebibits to Kibibytes and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Pebibits.toKibibytes(value)
+            const convertBack = DataStorage.Kibibytes.toPebibits(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Pebibits to Kibibytes', () => {
+    expect(DataStorage.Pebibits.toKibibytes(0.00000333)).toBeCloseTo(457671.7150618, 1);
+    expect(DataStorage.Pebibits.toKibibytes(0.0000012)).toBeCloseTo(164926.7441664, 1);
+    expect(DataStorage.Pebibits.toKibibytes(0.0000064)).toBeCloseTo(879609.3022208, 1);
+});
+
+it('From Pebibits to Megabytes and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Pebibits.toMegabytes(value)
+            const convertBack = DataStorage.Megabytes.toPebibits(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Pebibits to Megabytes', () => {
+    expect(DataStorage.Pebibits.toMegabytes(0.007)).toBeCloseTo(985162.4184873, 1);
+    expect(DataStorage.Pebibits.toMegabytes(0.0017)).toBeCloseTo(239253.7302041, 1);
+    expect(DataStorage.Pebibits.toMegabytes(0.0025)).toBeCloseTo(351843.7208883, 1);
+});
+
+it('From Pebibits to Mebibytes and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Pebibits.toMebibytes(value)
+            const convertBack = DataStorage.Mebibytes.toPebibits(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Pebibits to Mebibytes', () => {
+    expect(DataStorage.Pebibits.toMebibytes(0.00081)).toBeCloseTo(108716.35968, 1);
+    expect(DataStorage.Pebibits.toMebibytes(0.0045)).toBeCloseTo(603979.776, 1);
+    expect(DataStorage.Pebibits.toMebibytes(0.0064)).toBeCloseTo(858993.4592, 1);
+});
+
+it('From Pebibits to Gigabytes and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Pebibits.toGigabytes(value)
+            const convertBack = DataStorage.Gigabytes.toPebibits(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Pebibits to Gigabytes', () => {
+    expect(DataStorage.Pebibits.toGigabytes(6.4)).toBeCloseTo(900719.9254741, 1);
+    expect(DataStorage.Pebibits.toGigabytes(2.5)).toBeCloseTo(351843.7208883, 1);
+    expect(DataStorage.Pebibits.toGigabytes(4.5)).toBeCloseTo(633318.697599, 1);
+});
+
+it('From Pebibits to Gibibytes and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Pebibits.toGibibytes(value)
+            const convertBack = DataStorage.Gibibytes.toPebibits(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Pebibits to Gibibytes', () => {
+    expect(DataStorage.Pebibits.toGibibytes(1.5)).toBeCloseTo(196608.0, 1);
+    expect(DataStorage.Pebibits.toGibibytes(3.66)).toBeCloseTo(479723.52, 1);
+    expect(DataStorage.Pebibits.toGibibytes(0.7)).toBeCloseTo(91750.4, 1);
+});
+
+it('From Pebibits to Terabytes and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Pebibits.toTerabytes(value)
+            const convertBack = DataStorage.Terabytes.toPebibits(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Pebibits to Terabytes', () => {
+    expect(DataStorage.Pebibits.toTerabytes(42.195)).toBeCloseTo(5938.418321153, 1);
+    expect(DataStorage.Pebibits.toTerabytes(0.7)).toBeCloseTo(98.51624184873, 1);
+    expect(DataStorage.Pebibits.toTerabytes(17.0)).toBeCloseTo(2392.537302041, 1);
+});
+
+it('From Pebibits to Tebibytes and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Pebibits.toTebibytes(value)
+            const convertBack = DataStorage.Tebibytes.toPebibits(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Pebibits to Tebibytes', () => {
+    expect(DataStorage.Pebibits.toTebibytes(6.7)).toBeCloseTo(857.6, 1);
+    expect(DataStorage.Pebibits.toTebibytes(812.5)).toBeCloseTo(104000.0, 1);
+    expect(DataStorage.Pebibits.toTebibytes(333.0)).toBeCloseTo(42624.0, 1);
+});
+
+it('From Pebibits to Petabytes and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Pebibits.toPetabytes(value)
+            const convertBack = DataStorage.Petabytes.toPebibits(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Pebibits to Petabytes', () => {
+    expect(DataStorage.Pebibits.toPetabytes(17.0)).toBeCloseTo(2.392537302041, 1);
+    expect(DataStorage.Pebibits.toPetabytes(25.0)).toBeCloseTo(3.518437208883, 1);
+    expect(DataStorage.Pebibits.toPetabytes(150.0)).toBeCloseTo(21.1106232533, 1);
+});
+
+it('From Pebibits to Pebibytes and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Pebibits.toPebibytes(value)
+            const convertBack = DataStorage.Pebibytes.toPebibits(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Pebibits to Pebibytes', () => {
+    expect(DataStorage.Pebibits.toPebibytes(50.8)).toBeCloseTo(6.35, 1);
+    expect(DataStorage.Pebibits.toPebibytes(33.0)).toBeCloseTo(4.125, 1);
+    expect(DataStorage.Pebibits.toPebibytes(45.0)).toBeCloseTo(5.625, 1);
+});
+
+it('From Pebibytes to Bits and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Pebibytes.toBits(value)
+            const convertBack = DataStorage.Bits.toPebibytes(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Pebibytes to Bits', () => {
+    expect(DataStorage.Pebibytes.toBits(9.876e-11)).toBeCloseTo(889550.9983982, 1);
+    expect(DataStorage.Pebibytes.toBits(1.999e-11)).toBeCloseTo(180053.9131023, 1);
+    expect(DataStorage.Pebibytes.toBits(5.08e-11)).toBeCloseTo(457565.7221408, 1);
+});
+
+it('From Pebibytes to Kilobits and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Pebibytes.toKilobits(value)
+            const convertBack = DataStorage.Kilobits.toPebibytes(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Pebibytes to Kilobits', () => {
+    expect(DataStorage.Pebibytes.toKilobits(9.09e-8)).toBeCloseTo(818754.412256, 1);
+    expect(DataStorage.Pebibytes.toKilobits(9.876e-8)).toBeCloseTo(889550.9983982, 1);
+    expect(DataStorage.Pebibytes.toKilobits(4.2195e-8)).toBeCloseTo(380058.7725538, 1);
+});
+
+it('From Pebibytes to Kibibits and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Pebibytes.toKibibits(value)
+            const convertBack = DataStorage.Kibibits.toPebibytes(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Pebibytes to Kibibits', () => {
+    expect(DataStorage.Pebibytes.toKibibits(7.13e-8)).toBeCloseTo(627161.4324834, 1);
+    expect(DataStorage.Pebibytes.toKibibits(2.5e-8)).toBeCloseTo(219902.3255552, 1);
+    expect(DataStorage.Pebibytes.toKibibits(3.66e-8)).toBeCloseTo(321937.0046128, 1);
+});
+
+it('From Pebibytes to Megabits and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Pebibytes.toMegabits(value)
+            const convertBack = DataStorage.Megabits.toPebibytes(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Pebibytes to Megabits', () => {
+    expect(DataStorage.Pebibytes.toMegabits(0.00005555)).toBeCloseTo(500349.9186009, 1);
+    expect(DataStorage.Pebibytes.toMegabits(0.0000713)).toBeCloseTo(642213.306863, 1);
+    expect(DataStorage.Pebibytes.toMegabits(0.0000909)).toBeCloseTo(818754.412256, 1);
+});
+
+it('From Pebibytes to Mebibits and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Pebibytes.toMebibits(value)
+            const convertBack = DataStorage.Mebibits.toPebibytes(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Pebibytes to Mebibits', () => {
+    expect(DataStorage.Pebibytes.toMebibits(0.0000789)).toBeCloseTo(677745.8393088, 1);
+    expect(DataStorage.Pebibytes.toMebibits(0.0000713)).toBeCloseTo(612462.3364096, 1);
+    expect(DataStorage.Pebibytes.toMebibits(0.000025)).toBeCloseTo(214748.3648, 1);
+});
+
+it('From Pebibytes to Gigabits and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Pebibytes.toGigabits(value)
+            const convertBack = DataStorage.Gigabits.toPebibytes(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Pebibytes to Gigabits', () => {
+    expect(DataStorage.Pebibytes.toGigabits(0.0713)).toBeCloseTo(642213.306863, 1);
+    expect(DataStorage.Pebibytes.toGigabits(0.042195)).toBeCloseTo(380058.7725538, 1);
+    expect(DataStorage.Pebibytes.toGigabits(0.08125)).toBeCloseTo(731834.9394477, 1);
+});
+
+it('From Pebibytes to Gibibits and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Pebibytes.toGibibits(value)
+            const convertBack = DataStorage.Gibibits.toPebibytes(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Pebibytes to Gibibits', () => {
+    expect(DataStorage.Pebibytes.toGibibits(0.012)).toBeCloseTo(100663.296, 1);
+    expect(DataStorage.Pebibytes.toGibibits(0.017)).toBeCloseTo(142606.336, 1);
+    expect(DataStorage.Pebibytes.toGibibits(0.033)).toBeCloseTo(276824.064, 1);
+});
+
+it('From Pebibytes to Terabits and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Pebibytes.toTerabits(value)
+            const convertBack = DataStorage.Terabits.toPebibytes(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Pebibytes to Terabits', () => {
+    expect(DataStorage.Pebibytes.toTerabits(3.3)).toBeCloseTo(29723.75754065, 1);
+    expect(DataStorage.Pebibytes.toTerabits(0.7)).toBeCloseTo(6305.039478319, 1);
+    expect(DataStorage.Pebibytes.toTerabits(8.1)).toBeCloseTo(72958.3139634, 1);
+});
+
+it('From Pebibytes to Tebibits and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Pebibytes.toTebibits(value)
+            const convertBack = DataStorage.Tebibits.toPebibytes(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Pebibytes to Tebibits', () => {
+    expect(DataStorage.Pebibytes.toTebibits(6.7)).toBeCloseTo(54886.4, 1);
+    expect(DataStorage.Pebibytes.toTebibits(33.3)).toBeCloseTo(272793.6, 1);
+    expect(DataStorage.Pebibytes.toTebibits(5.08)).toBeCloseTo(41615.36, 1);
+});
+
+it('From Pebibytes to Petabits and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Pebibytes.toPetabits(value)
+            const convertBack = DataStorage.Petabits.toPebibytes(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Pebibytes to Petabits', () => {
+    expect(DataStorage.Pebibytes.toPetabits(333.0)).toBeCloseTo(2999.397351829, 1);
+    expect(DataStorage.Pebibytes.toPetabits(98.76)).toBeCloseTo(889.5509983982, 1);
+    expect(DataStorage.Pebibytes.toPetabits(17.0)).toBeCloseTo(153.1223873306, 1);
+});
+
+it('From Pebibytes to Pebibits and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Pebibytes.toPebibits(value)
+            const convertBack = DataStorage.Pebibits.toPebibytes(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Pebibytes to Pebibits', () => {
+    expect(DataStorage.Pebibytes.toPebibits(98.76)).toBeCloseTo(790.08, 1);
+    expect(DataStorage.Pebibytes.toPebibits(55.55)).toBeCloseTo(444.4, 1);
+    expect(DataStorage.Pebibytes.toPebibits(90.9)).toBeCloseTo(727.2, 1);
+});
+
+it('From Pebibytes to Bytes and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Pebibytes.toBytes(value)
+            const convertBack = DataStorage.Bytes.toPebibytes(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Pebibytes to Bytes', () => {
+    expect(DataStorage.Pebibytes.toBytes(4.2195e-10)).toBeCloseTo(475073.4656922, 1);
+    expect(DataStorage.Pebibytes.toBytes(8.125e-10)).toBeCloseTo(914793.6743096, 1);
+    expect(DataStorage.Pebibytes.toBytes(3.3e-10)).toBeCloseTo(371546.9692581, 1);
+});
+
+it('From Pebibytes to Kilobytes and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Pebibytes.toKilobytes(value)
+            const convertBack = DataStorage.Kilobytes.toPebibytes(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Pebibytes to Kilobytes', () => {
+    expect(DataStorage.Pebibytes.toKilobytes(2.5e-7)).toBeCloseTo(281474.9767107, 1);
+    expect(DataStorage.Pebibytes.toKilobytes(1.2e-7)).toBeCloseTo(135107.9888211, 1);
+    expect(DataStorage.Pebibytes.toKilobytes(6.7e-7)).toBeCloseTo(754352.9375846, 1);
+});
+
+it('From Pebibytes to Kibibytes and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Pebibytes.toKibibytes(value)
+            const convertBack = DataStorage.Kibibytes.toPebibytes(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Pebibytes to Kibibytes', () => {
+    expect(DataStorage.Pebibytes.toKibibytes(2.5e-7)).toBeCloseTo(274877.906944, 1);
+    expect(DataStorage.Pebibytes.toKibibytes(9.876e-8)).toBeCloseTo(108587.7683592, 1);
+    expect(DataStorage.Pebibytes.toKibibytes(5.555e-7)).toBeCloseTo(610778.7092296, 1);
+});
+
+it('From Pebibytes to Megabytes and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Pebibytes.toMegabytes(value)
+            const convertBack = DataStorage.Megabytes.toPebibytes(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Pebibytes to Megabytes', () => {
+    expect(DataStorage.Pebibytes.toMegabytes(0.000713)).toBeCloseTo(802766.6335788, 1);
+    expect(DataStorage.Pebibytes.toMegabytes(0.000366)).toBeCloseTo(412079.3659044, 1);
+    expect(DataStorage.Pebibytes.toMegabytes(0.000508)).toBeCloseTo(571957.1526761, 1);
+});
+
+it('From Pebibytes to Mebibytes and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Pebibytes.toMebibytes(value)
+            const convertBack = DataStorage.Mebibytes.toPebibytes(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Pebibytes to Mebibytes', () => {
+    expect(DataStorage.Pebibytes.toMebibytes(0.00025)).toBeCloseTo(268435.456, 1);
+    expect(DataStorage.Pebibytes.toMebibytes(0.00011)).toBeCloseTo(118111.60064, 1);
+    expect(DataStorage.Pebibytes.toMebibytes(0.00012)).toBeCloseTo(128849.01888, 1);
+});
+
+it('From Pebibytes to Gigabytes and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Pebibytes.toGigabytes(value)
+            const convertBack = DataStorage.Gigabytes.toPebibytes(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Pebibytes to Gigabytes', () => {
+    expect(DataStorage.Pebibytes.toGigabytes(0.17)).toBeCloseTo(191402.9841632, 1);
+    expect(DataStorage.Pebibytes.toGigabytes(0.1234)).toBeCloseTo(138936.0485044, 1);
+    expect(DataStorage.Pebibytes.toGigabytes(0.508)).toBeCloseTo(571957.1526761, 1);
+});
+
+it('From Pebibytes to Gibibytes and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Pebibytes.toGibibytes(value)
+            const convertBack = DataStorage.Gibibytes.toPebibytes(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Pebibytes to Gibibytes', () => {
+    expect(DataStorage.Pebibytes.toGibibytes(0.64)).toBeCloseTo(671088.64, 1);
+    expect(DataStorage.Pebibytes.toGibibytes(0.17)).toBeCloseTo(178257.92, 1);
+    expect(DataStorage.Pebibytes.toGibibytes(0.25)).toBeCloseTo(262144.0, 1);
+});
+
+it('From Pebibytes to Terabytes and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Pebibytes.toTerabytes(value)
+            const convertBack = DataStorage.Terabytes.toPebibytes(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Pebibytes to Terabytes', () => {
+    expect(DataStorage.Pebibytes.toTerabytes(12.0)).toBeCloseTo(13510.79888211, 1);
+    expect(DataStorage.Pebibytes.toTerabytes(64.0)).toBeCloseTo(72057.59403793, 1);
+    expect(DataStorage.Pebibytes.toTerabytes(6.7)).toBeCloseTo(7543.529375846, 1);
+});
+
+it('From Pebibytes to Tebibytes and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Pebibytes.toTebibytes(value)
+            const convertBack = DataStorage.Tebibytes.toPebibytes(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Pebibytes to Tebibytes', () => {
+    expect(DataStorage.Pebibytes.toTebibytes(7.89)).toBeCloseTo(8079.36, 1);
+    expect(DataStorage.Pebibytes.toTebibytes(0.7)).toBeCloseTo(716.8, 1);
+    expect(DataStorage.Pebibytes.toTebibytes(333.0)).toBeCloseTo(340992.0, 1);
+});
+
+it('From Pebibytes to Petabytes and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Pebibytes.toPetabytes(value)
+            const convertBack = DataStorage.Petabytes.toPebibytes(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Pebibytes to Petabytes', () => {
+    expect(DataStorage.Pebibytes.toPetabytes(333.0)).toBeCloseTo(374.9246689786, 1);
+    expect(DataStorage.Pebibytes.toPetabytes(4.5)).toBeCloseTo(5.066549580792, 1);
+    expect(DataStorage.Pebibytes.toPetabytes(17.0)).toBeCloseTo(19.14029841632, 1);
+});
+
+it('From Petabits to Bits and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Petabits.toBits(value)
+            const convertBack = DataStorage.Bits.toPetabits(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Petabits to Bits', () => {
+    expect(DataStorage.Petabits.toBits(5.08e-10)).toBeCloseTo(508000.0, 1);
+    expect(DataStorage.Petabits.toBits(4.2195e-10)).toBeCloseTo(421950.0, 1);
+    expect(DataStorage.Petabits.toBits(1.5e-10)).toBeCloseTo(150000.0, 1);
+});
+
+it('From Petabits to Kilobits and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Petabits.toKilobits(value)
+            const convertBack = DataStorage.Kilobits.toPetabits(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Petabits to Kilobits', () => {
+    expect(DataStorage.Petabits.toKilobits(1.1e-7)).toBeCloseTo(110000.0, 1);
+    expect(DataStorage.Petabits.toKilobits(8.1e-7)).toBeCloseTo(810000.0, 1);
+    expect(DataStorage.Petabits.toKilobits(5.555e-7)).toBeCloseTo(555500.0, 1);
+});
+
+it('From Petabits to Kibibits and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Petabits.toKibibits(value)
+            const convertBack = DataStorage.Kibibits.toPetabits(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Petabits to Kibibits', () => {
+    expect(DataStorage.Petabits.toKibibits(3.33e-7)).toBeCloseTo(325195.3125, 1);
+    expect(DataStorage.Petabits.toKibibits(9.876e-7)).toBeCloseTo(964453.125, 1);
+    expect(DataStorage.Petabits.toKibibits(3.3e-7)).toBeCloseTo(322265.625, 1);
+});
+
+it('From Petabits to Megabits and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Petabits.toMegabits(value)
+            const convertBack = DataStorage.Megabits.toPetabits(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Petabits to Megabits', () => {
+    expect(DataStorage.Petabits.toMegabits(0.00025)).toBeCloseTo(250000.0, 1);
+    expect(DataStorage.Petabits.toMegabits(0.00081)).toBeCloseTo(810000.0, 1);
+    expect(DataStorage.Petabits.toMegabits(0.00017)).toBeCloseTo(170000.0, 1);
+});
+
+it('From Petabits to Mebibits and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Petabits.toMebibits(value)
+            const convertBack = DataStorage.Mebibits.toPetabits(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Petabits to Mebibits', () => {
+    expect(DataStorage.Petabits.toMebibits(0.0001234)).toBeCloseTo(117683.4106445, 1);
+    expect(DataStorage.Petabits.toMebibits(0.00025)).toBeCloseTo(238418.5791016, 1);
+    expect(DataStorage.Petabits.toMebibits(0.000333)).toBeCloseTo(317573.5473633, 1);
+});
+
+it('From Petabits to Gigabits and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Petabits.toGigabits(value)
+            const convertBack = DataStorage.Gigabits.toPetabits(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Petabits to Gigabits', () => {
+    expect(DataStorage.Petabits.toGigabits(0.909)).toBeCloseTo(909000.0, 1);
+    expect(DataStorage.Petabits.toGigabits(0.33)).toBeCloseTo(330000.0, 1);
+    expect(DataStorage.Petabits.toGigabits(0.1999)).toBeCloseTo(199900.0, 1);
+});
+
+it('From Petabits to Gibibits and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Petabits.toGibibits(value)
+            const convertBack = DataStorage.Gibibits.toPetabits(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Petabits to Gibibits', () => {
+    expect(DataStorage.Petabits.toGibibits(0.1234)).toBeCloseTo(114925.2057076, 1);
+    expect(DataStorage.Petabits.toGibibits(0.333)).toBeCloseTo(310130.417347, 1);
+    expect(DataStorage.Petabits.toGibibits(0.42195)).toBeCloseTo(392971.560359, 1);
+});
+
+it('From Petabits to Terabits and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Petabits.toTerabits(value)
+            const convertBack = DataStorage.Terabits.toPetabits(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Petabits to Terabits', () => {
+    expect(DataStorage.Petabits.toTerabits(0.7)).toBeCloseTo(700.0, 1);
+    expect(DataStorage.Petabits.toTerabits(71.3)).toBeCloseTo(71300.0, 1);
+    expect(DataStorage.Petabits.toTerabits(55.55)).toBeCloseTo(55550.0, 1);
+});
+
+it('From Petabits to Tebibits and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Petabits.toTebibits(value)
+            const convertBack = DataStorage.Tebibits.toPetabits(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Petabits to Tebibits', () => {
+    expect(DataStorage.Petabits.toTebibits(71.3)).toBeCloseTo(64846.97223641, 1);
+    expect(DataStorage.Petabits.toTebibits(90.9)).toBeCloseTo(82673.06839116, 1);
+    expect(DataStorage.Petabits.toTebibits(12.0)).toBeCloseTo(10913.93642128, 1);
+});
+
+it('From Petabits to Pebibits and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Petabits.toPebibits(value)
+            const convertBack = DataStorage.Pebibits.toPetabits(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Petabits to Pebibits', () => {
+    expect(DataStorage.Petabits.toPebibits(333.0)).toBeCloseTo(295.7634137601, 1);
+    expect(DataStorage.Petabits.toPebibits(4.5)).toBeCloseTo(3.996802888651, 1);
+    expect(DataStorage.Petabits.toPebibits(98.76)).toBeCloseTo(87.71650072958, 1);
+});
+
+it('From Petabits to Bytes and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Petabits.toBytes(value)
+            const convertBack = DataStorage.Bytes.toPetabits(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Petabits to Bytes', () => {
+    expect(DataStorage.Petabits.toBytes(3.33e-9)).toBeCloseTo(416250.0, 1);
+    expect(DataStorage.Petabits.toBytes(1.7e-9)).toBeCloseTo(212500.0, 1);
+    expect(DataStorage.Petabits.toBytes(3.3e-9)).toBeCloseTo(412500.0, 1);
+});
+
+it('From Petabits to Kilobytes and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Petabits.toKilobytes(value)
+            const convertBack = DataStorage.Kilobytes.toPetabits(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Petabits to Kilobytes', () => {
+    expect(DataStorage.Petabits.toKilobytes(0.00000366)).toBeCloseTo(457500.0, 1);
+    expect(DataStorage.Petabits.toKilobytes(0.0000015)).toBeCloseTo(187500.0, 1);
+    expect(DataStorage.Petabits.toKilobytes(0.0000067)).toBeCloseTo(837500.0, 1);
+});
+
+it('From Petabits to Kibibytes and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Petabits.toKibibytes(value)
+            const convertBack = DataStorage.Kibibytes.toPetabits(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Petabits to Kibibytes', () => {
+    expect(DataStorage.Petabits.toKibibytes(0.0000081)).toBeCloseTo(988769.53125, 1);
+    expect(DataStorage.Petabits.toKibibytes(0.0000017)).toBeCloseTo(207519.53125, 1);
+    expect(DataStorage.Petabits.toKibibytes(9.09e-7)).toBeCloseTo(110961.9140625, 1);
+});
+
+it('From Petabits to Megabytes and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Petabits.toMegabytes(value)
+            const convertBack = DataStorage.Megabytes.toPetabits(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Petabits to Megabytes', () => {
+    expect(DataStorage.Petabits.toMegabytes(0.0025)).toBeCloseTo(312500.0, 1);
+    expect(DataStorage.Petabits.toMegabytes(0.007)).toBeCloseTo(875000.0, 1);
+    expect(DataStorage.Petabits.toMegabytes(0.0042195)).toBeCloseTo(527437.5, 1);
+});
+
+it('From Petabits to Mebibytes and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Petabits.toMebibytes(value)
+            const convertBack = DataStorage.Mebibytes.toPetabits(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Petabits to Mebibytes', () => {
+    expect(DataStorage.Petabits.toMebibytes(0.001234)).toBeCloseTo(147104.2633057, 1);
+    expect(DataStorage.Petabits.toMebibytes(0.0009876)).toBeCloseTo(117731.0943604, 1);
+    expect(DataStorage.Petabits.toMebibytes(0.0081)).toBeCloseTo(965595.2453613, 1);
+});
+
+it('From Petabits to Gigabytes and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Petabits.toGigabytes(value)
+            const convertBack = DataStorage.Gigabytes.toPetabits(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Petabits to Gigabytes', () => {
+    expect(DataStorage.Petabits.toGigabytes(0.81)).toBeCloseTo(101250.0, 1);
+    expect(DataStorage.Petabits.toGigabytes(1.2)).toBeCloseTo(150000.0, 1);
+    expect(DataStorage.Petabits.toGigabytes(4.5)).toBeCloseTo(562500.0, 1);
+});
+
+it('From Petabits to Gibibytes and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Petabits.toGibibytes(value)
+            const convertBack = DataStorage.Gibibytes.toPetabits(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Petabits to Gibibytes', () => {
+    expect(DataStorage.Petabits.toGibibytes(5.08)).toBeCloseTo(591389.8348808, 1);
+    expect(DataStorage.Petabits.toGibibytes(2.5)).toBeCloseTo(291038.3045673, 1);
+    expect(DataStorage.Petabits.toGibibytes(1.999)).toBeCloseTo(232714.228332, 1);
+});
+
+it('From Petabits to Terabytes and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Petabits.toTerabytes(value)
+            const convertBack = DataStorage.Terabytes.toPetabits(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Petabits to Terabytes', () => {
+    expect(DataStorage.Petabits.toTerabytes(19.99)).toBeCloseTo(2498.75, 1);
+    expect(DataStorage.Petabits.toTerabytes(150.0)).toBeCloseTo(18750.0, 1);
+    expect(DataStorage.Petabits.toTerabytes(17.0)).toBeCloseTo(2125.0, 1);
+});
+
+it('From Petabits to Tebibytes and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Petabits.toTebibytes(value)
+            const convertBack = DataStorage.Tebibytes.toPetabits(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Petabits to Tebibytes', () => {
+    expect(DataStorage.Petabits.toTebibytes(0.7)).toBeCloseTo(79.58078640513, 1);
+    expect(DataStorage.Petabits.toTebibytes(7.89)).toBeCloseTo(896.9891496236, 1);
+    expect(DataStorage.Petabits.toTebibytes(1.1)).toBeCloseTo(125.0555214938, 1);
+});
+
+it('From Petabits to Petabytes and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Petabits.toPetabytes(value)
+            const convertBack = DataStorage.Petabytes.toPetabits(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Petabits to Petabytes', () => {
+    expect(DataStorage.Petabits.toPetabytes(19.99)).toBeCloseTo(2.49875, 1);
+    expect(DataStorage.Petabits.toPetabytes(333.0)).toBeCloseTo(41.625, 1);
+    expect(DataStorage.Petabits.toPetabytes(71.3)).toBeCloseTo(8.9125, 1);
+});
+
+it('From Petabits to Pebibytes and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Petabits.toPebibytes(value)
+            const convertBack = DataStorage.Pebibytes.toPetabits(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Petabits to Pebibytes', () => {
+    expect(DataStorage.Petabits.toPebibytes(90.9)).toBeCloseTo(10.09192729384, 1);
+    expect(DataStorage.Petabits.toPebibytes(70.0)).toBeCloseTo(7.771561172376, 1);
+    expect(DataStorage.Petabits.toPebibytes(17.0)).toBeCloseTo(1.887379141863, 1);
+});
+
+it('From Petabytes to Bits and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Petabytes.toBits(value)
+            const convertBack = DataStorage.Bits.toPetabytes(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Petabytes to Bits', () => {
+    expect(DataStorage.Petabytes.toBits(1.1e-10)).toBeCloseTo(880000.0, 1);
+    expect(DataStorage.Petabytes.toBits(8.125e-11)).toBeCloseTo(650000.0, 1);
+    expect(DataStorage.Petabytes.toBits(3.33e-11)).toBeCloseTo(266400.0, 1);
+});
+
+it('From Petabytes to Kilobits and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Petabytes.toKilobits(value)
+            const convertBack = DataStorage.Kilobits.toPetabytes(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Petabytes to Kilobits', () => {
+    expect(DataStorage.Petabytes.toKilobits(9.876e-8)).toBeCloseTo(790080.0, 1);
+    expect(DataStorage.Petabytes.toKilobits(7.0e-8)).toBeCloseTo(560000.0, 1);
+    expect(DataStorage.Petabytes.toKilobits(8.125e-8)).toBeCloseTo(650000.0, 1);
+});
+
+it('From Petabytes to Kibibits and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Petabytes.toKibibits(value)
+            const convertBack = DataStorage.Kibibits.toPetabytes(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Petabytes to Kibibits', () => {
+    expect(DataStorage.Petabytes.toKibibits(3.66e-8)).toBeCloseTo(285937.5, 1);
+    expect(DataStorage.Petabytes.toKibibits(6.4e-8)).toBeCloseTo(500000.0, 1);
+    expect(DataStorage.Petabytes.toKibibits(2.5e-8)).toBeCloseTo(195312.5, 1);
+});
+
+it('From Petabytes to Megabits and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Petabytes.toMegabits(value)
+            const convertBack = DataStorage.Megabits.toPetabytes(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Petabytes to Megabits', () => {
+    expect(DataStorage.Petabytes.toMegabits(0.00011)).toBeCloseTo(880000.0, 1);
+    expect(DataStorage.Petabytes.toMegabits(0.0000333)).toBeCloseTo(266400.0, 1);
+    expect(DataStorage.Petabytes.toMegabits(0.000025)).toBeCloseTo(200000.0, 1);
+});
+
+it('From Petabytes to Mebibits and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Petabytes.toMebibits(value)
+            const convertBack = DataStorage.Mebibits.toPetabytes(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Petabytes to Mebibits', () => {
+    expect(DataStorage.Petabytes.toMebibits(0.00005555)).toBeCloseTo(423812.8662109, 1);
+    expect(DataStorage.Petabytes.toMebibits(0.000017)).toBeCloseTo(129699.7070313, 1);
+    expect(DataStorage.Petabytes.toMebibits(0.0000713)).toBeCloseTo(543975.8300781, 1);
+});
+
+it('From Petabytes to Gigabits and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Petabytes.toGigabits(value)
+            const convertBack = DataStorage.Gigabits.toPetabytes(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Petabytes to Gigabits', () => {
+    expect(DataStorage.Petabytes.toGigabits(0.12)).toBeCloseTo(960000.0, 1);
+    expect(DataStorage.Petabytes.toGigabits(0.081)).toBeCloseTo(648000.0, 1);
+    expect(DataStorage.Petabytes.toGigabits(0.042195)).toBeCloseTo(337560.0, 1);
+});
+
+it('From Petabytes to Gibibits and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Petabytes.toGibibits(value)
+            const convertBack = DataStorage.Gibibits.toPetabytes(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Petabytes to Gibibits', () => {
+    expect(DataStorage.Petabytes.toGibibits(0.081)).toBeCloseTo(603497.0283508, 1);
+    expect(DataStorage.Petabytes.toGibibits(0.045)).toBeCloseTo(335276.1268616, 1);
+    expect(DataStorage.Petabytes.toGibibits(0.017)).toBeCloseTo(126659.8701477, 1);
+});
+
+it('From Petabytes to Terabits and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Petabytes.toTerabits(value)
+            const convertBack = DataStorage.Terabits.toPetabytes(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Petabytes to Terabits', () => {
+    expect(DataStorage.Petabytes.toTerabits(8.1)).toBeCloseTo(64800.0, 1);
+    expect(DataStorage.Petabytes.toTerabits(5.08)).toBeCloseTo(40640.0, 1);
+    expect(DataStorage.Petabytes.toTerabits(7.89)).toBeCloseTo(63120.0, 1);
+});
+
+it('From Petabytes to Tebibits and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Petabytes.toTebibits(value)
+            const convertBack = DataStorage.Tebibits.toPetabytes(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Petabytes to Tebibits', () => {
+    expect(DataStorage.Petabytes.toTebibits(12.0)).toBeCloseTo(87311.4913702, 1);
+    expect(DataStorage.Petabytes.toTebibits(0.7)).toBeCloseTo(5093.170329928, 1);
+    expect(DataStorage.Petabytes.toTebibits(55.55)).toBeCloseTo(404179.4454679, 1);
+});
+
+it('From Petabytes to Petabits and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Petabytes.toPetabits(value)
+            const convertBack = DataStorage.Petabits.toPetabytes(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Petabytes to Petabits', () => {
+    expect(DataStorage.Petabytes.toPetabits(0.7)).toBeCloseTo(5.6, 1);
+    expect(DataStorage.Petabytes.toPetabits(333.0)).toBeCloseTo(2664.0, 1);
+    expect(DataStorage.Petabytes.toPetabits(98.76)).toBeCloseTo(790.08, 1);
+});
+
+it('From Petabytes to Pebibits and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Petabytes.toPebibits(value)
+            const convertBack = DataStorage.Pebibits.toPetabytes(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Petabytes to Pebibits', () => {
+    expect(DataStorage.Petabytes.toPebibits(98.76)).toBeCloseTo(701.7320058367, 1);
+    expect(DataStorage.Petabytes.toPebibits(812.5)).toBeCloseTo(5773.159728051, 1);
+    expect(DataStorage.Petabytes.toPebibits(17.0)).toBeCloseTo(120.7922650792, 1);
+});
+
+it('From Petabytes to Bytes and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Petabytes.toBytes(value)
+            const convertBack = DataStorage.Bytes.toPetabytes(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Petabytes to Bytes', () => {
+    expect(DataStorage.Petabytes.toBytes(1.999e-10)).toBeCloseTo(199900.0, 1);
+    expect(DataStorage.Petabytes.toBytes(7.0e-10)).toBeCloseTo(700000.0, 1);
+    expect(DataStorage.Petabytes.toBytes(3.3e-10)).toBeCloseTo(330000.0, 1);
+});
+
+it('From Petabytes to Kilobytes and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Petabytes.toKilobytes(value)
+            const convertBack = DataStorage.Kilobytes.toPetabytes(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Petabytes to Kilobytes', () => {
+    expect(DataStorage.Petabytes.toKilobytes(8.125e-7)).toBeCloseTo(812500.0, 1);
+    expect(DataStorage.Petabytes.toKilobytes(6.4e-7)).toBeCloseTo(640000.0, 1);
+    expect(DataStorage.Petabytes.toKilobytes(3.33e-7)).toBeCloseTo(333000.0, 1);
+});
+
+it('From Petabytes to Kibibytes and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Petabytes.toKibibytes(value)
+            const convertBack = DataStorage.Kibibytes.toPetabytes(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Petabytes to Kibibytes', () => {
+    expect(DataStorage.Petabytes.toKibibytes(7.89e-7)).toBeCloseTo(770507.8125, 1);
+    expect(DataStorage.Petabytes.toKibibytes(1.999e-7)).toBeCloseTo(195214.84375, 1);
+    expect(DataStorage.Petabytes.toKibibytes(8.125e-7)).toBeCloseTo(793457.03125, 1);
+});
+
+it('From Petabytes to Megabytes and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Petabytes.toMegabytes(value)
+            const convertBack = DataStorage.Megabytes.toPetabytes(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Petabytes to Megabytes', () => {
+    expect(DataStorage.Petabytes.toMegabytes(0.0001999)).toBeCloseTo(199900.0, 1);
+    expect(DataStorage.Petabytes.toMegabytes(0.000333)).toBeCloseTo(333000.0, 1);
+    expect(DataStorage.Petabytes.toMegabytes(0.0008125)).toBeCloseTo(812500.0, 1);
+});
+
+it('From Petabytes to Mebibytes and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Petabytes.toMebibytes(value)
+            const convertBack = DataStorage.Mebibytes.toPetabytes(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Petabytes to Mebibytes', () => {
+    expect(DataStorage.Petabytes.toMebibytes(0.00045)).toBeCloseTo(429153.4423828, 1);
+    expect(DataStorage.Petabytes.toMebibytes(0.000366)).toBeCloseTo(349044.7998047, 1);
+    expect(DataStorage.Petabytes.toMebibytes(0.00033)).toBeCloseTo(314712.5244141, 1);
+});
+
+it('From Petabytes to Gigabytes and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Petabytes.toGigabytes(value)
+            const convertBack = DataStorage.Gigabytes.toPetabytes(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Petabytes to Gigabytes', () => {
+    expect(DataStorage.Petabytes.toGigabytes(0.11)).toBeCloseTo(110000.0, 1);
+    expect(DataStorage.Petabytes.toGigabytes(0.789)).toBeCloseTo(789000.0, 1);
+    expect(DataStorage.Petabytes.toGigabytes(0.366)).toBeCloseTo(366000.0, 1);
+});
+
+it('From Petabytes to Gibibytes and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Petabytes.toGibibytes(value)
+            const convertBack = DataStorage.Gibibytes.toPetabytes(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Petabytes to Gibibytes', () => {
+    expect(DataStorage.Petabytes.toGibibytes(0.366)).toBeCloseTo(340864.0623093, 1);
+    expect(DataStorage.Petabytes.toGibibytes(0.8125)).toBeCloseTo(756699.5918751, 1);
+    expect(DataStorage.Petabytes.toGibibytes(0.909)).toBeCloseTo(846572.2203255, 1);
+});
+
+it('From Petabytes to Terabytes and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Petabytes.toTerabytes(value)
+            const convertBack = DataStorage.Terabytes.toPetabytes(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Petabytes to Terabytes', () => {
+    expect(DataStorage.Petabytes.toTerabytes(2.5)).toBeCloseTo(2500.0, 1);
+    expect(DataStorage.Petabytes.toTerabytes(8.1)).toBeCloseTo(8100.0, 1);
+    expect(DataStorage.Petabytes.toTerabytes(90.9)).toBeCloseTo(90900.0, 1);
+});
+
+it('From Petabytes to Tebibytes and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Petabytes.toTebibytes(value)
+            const convertBack = DataStorage.Tebibytes.toPetabytes(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Petabytes to Tebibytes', () => {
+    expect(DataStorage.Petabytes.toTebibytes(98.76)).toBeCloseTo(89821.69674709, 1);
+    expect(DataStorage.Petabytes.toTebibytes(4.5)).toBeCloseTo(4092.726157978, 1);
+    expect(DataStorage.Petabytes.toTebibytes(1.1)).toBeCloseTo(1000.44417195, 1);
+});
+
+it('From Petabytes to Pebibytes and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Petabytes.toPebibytes(value)
+            const convertBack = DataStorage.Pebibytes.toPetabytes(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Petabytes to Pebibytes', () => {
+    expect(DataStorage.Petabytes.toPebibytes(333.0)).toBeCloseTo(295.7634137601, 1);
+    expect(DataStorage.Petabytes.toPebibytes(5.08)).toBeCloseTo(4.511946372077, 1);
+    expect(DataStorage.Petabytes.toPebibytes(55.55)).toBeCloseTo(49.33831121434, 1);
+});
+
+it('From Tebibits to Bits and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Tebibits.toBits(value)
+            const convertBack = DataStorage.Bits.toTebibits(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Tebibits to Bits', () => {
+    expect(DataStorage.Tebibits.toBits(0.0917687439132351)).toBeCloseTo(100900800999.0, 1);
+    expect(DataStorage.Tebibits.toBits(0.00001)).toBeCloseTo(10995116.28, 1);
+    expect(DataStorage.Tebibits.toBits(0.455293685081415)).toBeCloseTo(500600700800.0, 1);
+});
+
+it('From Tebibits to Kilobits and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Tebibits.toKilobits(value)
+            const convertBack = DataStorage.Kilobits.toTebibits(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Tebibits to Kilobits', () => {
+    expect(DataStorage.Tebibits.toKilobits(0.0006)).toBeCloseTo(659706.977, 1);
+    expect(DataStorage.Tebibits.toKilobits(0.000333)).toBeCloseTo(366137.3720494, 1);
+    expect(DataStorage.Tebibits.toKilobits(0.0001999)).toBeCloseTo(219792.3743924, 1);
+});
+
+it('From Tebibits to Kibibits and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Tebibits.toKibibits(value)
+            const convertBack = DataStorage.Kibibits.toTebibits(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Tebibits to Kibibits', () => {
+    expect(DataStorage.Tebibits.toKibibits(0.00123)).toBeCloseTo(1320702.444, 1);
+    expect(DataStorage.Tebibits.toKibibits(0.0006)).toBeCloseTo(644245.094, 1);
+    expect(DataStorage.Tebibits.toKibibits(0.00012)).toBeCloseTo(128849.01888, 1);
+});
+
+it('From Tebibits to Megabits and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Tebibits.toMegabits(value)
+            const convertBack = DataStorage.Megabits.toTebibits(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Tebibits to Megabits', () => {
+    expect(DataStorage.Tebibits.toMegabits(0.07)).toBeCloseTo(76965.81, 1);
+    expect(DataStorage.Tebibits.toMegabits(0.0023)).toBeCloseTo(2528.87674, 1);
+    expect(DataStorage.Tebibits.toMegabits(0.1234)).toBeCloseTo(135679.7348676, 1);
+});
+
+it('From Tebibits to Mebibits and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Tebibits.toMebibits(value)
+            const convertBack = DataStorage.Mebibits.toTebibits(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Tebibits to Mebibits', () => {
+    expect(DataStorage.Tebibits.toMebibits(0.09)).toBeCloseTo(94371.84, 1);
+    expect(DataStorage.Tebibits.toMebibits(0.333)).toBeCloseTo(349175.808, 1);
+    expect(DataStorage.Tebibits.toMebibits(0.909)).toBeCloseTo(953155.584, 1);
+});
+
+it('From Tebibits to Gigabits and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Tebibits.toGigabits(value)
+            const convertBack = DataStorage.Gigabits.toTebibits(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Tebibits to Gigabits', () => {
+    expect(DataStorage.Tebibits.toGigabits(0.3)).toBeCloseTo(329.853, 1);
+    expect(DataStorage.Tebibits.toGigabits(0.01)).toBeCloseTo(10.99512, 1);
+    expect(DataStorage.Tebibits.toGigabits(2.3)).toBeCloseTo(2528.88, 1);
+});
+
+it('From Tebibits to Gibibits and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Tebibits.toGibibits(value)
+            const convertBack = DataStorage.Gibibits.toTebibits(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Tebibits to Gibibits', () => {
+    expect(DataStorage.Tebibits.toGibibits(5.6)).toBeCloseTo(5734.4, 1);
+    expect(DataStorage.Tebibits.toGibibits(0.8)).toBeCloseTo(819.2, 1);
+    expect(DataStorage.Tebibits.toGibibits(12.4)).toBeCloseTo(12697.6, 1);
+});
+
+it('From Tebibits to Terabits and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Tebibits.toTerabits(value)
+            const convertBack = DataStorage.Terabits.toTebibits(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Tebibits to Terabits', () => {
+    expect(DataStorage.Tebibits.toTerabits(23.0)).toBeCloseTo(25.2888, 1);
+    expect(DataStorage.Tebibits.toTerabits(1.9)).toBeCloseTo(2.08907, 1);
+    expect(DataStorage.Tebibits.toTerabits(2090.8)).toBeCloseTo(2298.85891, 1);
+});
+
+it('From Tebibits to Petabits and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Tebibits.toPetabits(value)
+            const convertBack = DataStorage.Petabits.toTebibits(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Tebibits to Petabits', () => {
+    expect(DataStorage.Tebibits.toPetabits(6700.0)).toBeCloseTo(7.366728, 1);
+    expect(DataStorage.Tebibits.toPetabits(1234.5)).toBeCloseTo(1.3573471, 1);
+    expect(DataStorage.Tebibits.toPetabits(900.900)).toBeCloseTo(0.99055003, 1);
+});
+
+it('From Tebibits to Pebibits and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Tebibits.toPebibits(value)
+            const convertBack = DataStorage.Pebibits.toTebibits(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Tebibits to Pebibits', () => {
+    expect(DataStorage.Tebibits.toPebibits(100.0)).toBeCloseTo(0.0976563, 1);
+    expect(DataStorage.Tebibits.toPebibits(2048.0)).toBeCloseTo(2.0, 1);
+    expect(DataStorage.Tebibits.toPebibits(199.3)).toBeCloseTo(0.19462891, 1);
+});
+
+it('From Tebibits to Bytes and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Tebibits.toBytes(value)
+            const convertBack = DataStorage.Bytes.toTebibits(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Tebibits to Bytes', () => {
+    expect(DataStorage.Tebibits.toBytes(0.0000011)).toBeCloseTo(151182.8488192, 1);
+    expect(DataStorage.Tebibits.toBytes(9.09e-7)).toBeCloseTo(124932.008706, 1);
+    expect(DataStorage.Tebibits.toBytes(0.0000025)).toBeCloseTo(343597.38368, 1);
+});
+
+it('From Tebibits to Kilobytes and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Tebibits.toKilobytes(value)
+            const convertBack = DataStorage.Kilobytes.toTebibits(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Tebibits to Kilobytes', () => {
+    expect(DataStorage.Tebibits.toKilobytes(0.001)).toBeCloseTo(137438.95, 1);
+    expect(DataStorage.Tebibits.toKilobytes(0.0078)).toBeCloseTo(1072023.84, 1);
+    expect(DataStorage.Tebibits.toKilobytes(0.00988)).toBeCloseTo(1357896.86, 1);
+});
+
+it('From Tebibits to Kibibytes and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Tebibits.toKibibytes(value)
+            const convertBack = DataStorage.Kibibytes.toTebibits(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Tebibits to Kibibytes', () => {
+    expect(DataStorage.Tebibits.toKibibytes(0.001234)).toBeCloseTo(165624.676352, 1);
+    expect(DataStorage.Tebibits.toKibibytes(0.00366)).toBeCloseTo(491236.88448, 1);
+    expect(DataStorage.Tebibits.toKibibytes(0.0011)).toBeCloseTo(147639.5008, 1);
+});
+
+it('From Tebibits to Megabytes and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Tebibits.toMegabytes(value)
+            const convertBack = DataStorage.Megabytes.toTebibits(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Tebibits to Megabytes', () => {
+    expect(DataStorage.Tebibits.toMegabytes(1.234)).toBeCloseTo(169599.6685844, 1);
+    expect(DataStorage.Tebibits.toMegabytes(0.81)).toBeCloseTo(111325.5523123, 1);
+    expect(DataStorage.Tebibits.toMegabytes(6.7)).toBeCloseTo(920840.9882624, 1);
+});
+
+it('From Tebibits to Mebibytes and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Tebibits.toMebibytes(value)
+            const convertBack = DataStorage.Mebibytes.toTebibits(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Tebibits to Mebibytes', () => {
+    expect(DataStorage.Tebibits.toMebibytes(0.08)).toBeCloseTo(10485.76, 1);
+    expect(DataStorage.Tebibits.toMebibytes(0.0002)).toBeCloseTo(26.2144, 1);
+    expect(DataStorage.Tebibits.toMebibytes(2.5)).toBeCloseTo(327680.0, 1);
+});
+
+it('From Tebibits to Gigabytes and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Tebibits.toGigabytes(value)
+            const convertBack = DataStorage.Gigabytes.toTebibits(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Tebibits to Gigabytes', () => {
+    expect(DataStorage.Tebibits.toGigabytes(0.0002)).toBeCloseTo(0.0274877907, 1);
+    expect(DataStorage.Tebibits.toGigabytes(3.4)).toBeCloseTo(467.292, 1);
+    expect(DataStorage.Tebibits.toGigabytes(1.9)).toBeCloseTo(261.134, 1);
+});
+
+it('From Tebibits to Gibibytes and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Tebibits.toGibibytes(value)
+            const convertBack = DataStorage.Gibibytes.toTebibits(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Tebibits to Gibibytes', () => {
+    expect(DataStorage.Tebibits.toGibibytes(12.0)).toBeCloseTo(1536.0, 1);
+    expect(DataStorage.Tebibits.toGibibytes(900.1)).toBeCloseTo(115212.8, 1);
+    expect(DataStorage.Tebibits.toGibibytes(78.3)).toBeCloseTo(10022.4, 1);
+});
+
+it('From Tebibits to Terabytes and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Tebibits.toTerabytes(value)
+            const convertBack = DataStorage.Terabytes.toTebibits(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Tebibits to Terabytes', () => {
+    expect(DataStorage.Tebibits.toTerabytes(78.3)).toBeCloseTo(10.76147, 1);
+    expect(DataStorage.Tebibits.toTerabytes(7.1)).toBeCloseTo(0.975817, 1);
+    expect(DataStorage.Tebibits.toTerabytes(12.9)).toBeCloseTo(1.772962, 1);
+});
+
+it('From Tebibits to Tebibytes and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Tebibits.toTebibytes(value)
+            const convertBack = DataStorage.Tebibytes.toTebibits(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Tebibits to Tebibytes', () => {
+    expect(DataStorage.Tebibits.toTebibytes(233.0)).toBeCloseTo(29.125, 1);
+    expect(DataStorage.Tebibits.toTebibytes(9.1)).toBeCloseTo(1.1375, 1);
+    expect(DataStorage.Tebibits.toTebibytes(17.92)).toBeCloseTo(2.24, 1);
+});
+
+it('From Tebibits to Petabytes and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Tebibits.toPetabytes(value)
+            const convertBack = DataStorage.Petabytes.toTebibits(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Tebibits to Petabytes', () => {
+    expect(DataStorage.Tebibits.toPetabytes(178.0)).toBeCloseTo(0.0244641, 1);
+    expect(DataStorage.Tebibits.toPetabytes(100.8)).toBeCloseTo(0.013853847, 1);
+    expect(DataStorage.Tebibits.toPetabytes(90000.7)).toBeCloseTo(12.36960202, 1);
+});
+
+it('From Tebibits to Pebibytes and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Tebibits.toPebibytes(value)
+            const convertBack = DataStorage.Pebibytes.toTebibits(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Tebibits to Pebibytes', () => {
+    expect(DataStorage.Tebibits.toPebibytes(900.1)).toBeCloseTo(0.10987549, 1);
+    expect(DataStorage.Tebibits.toPebibytes(56000.0)).toBeCloseTo(6.8359375, 1);
+    expect(DataStorage.Tebibits.toPebibytes(1234.56)).toBeCloseTo(0.150703125, 1);
+});
+
+it('From Tebibytes to Bits and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Tebibytes.toBits(value)
+            const convertBack = DataStorage.Bits.toTebibytes(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Tebibytes to Bits', () => {
+    expect(DataStorage.Tebibytes.toBits(7.89e-8)).toBeCloseTo(694011.7394522, 1);
+    expect(DataStorage.Tebibytes.toBits(7.0e-8)).toBeCloseTo(615726.5115546, 1);
+    expect(DataStorage.Tebibytes.toBits(5.08e-8)).toBeCloseTo(446841.5255282, 1);
+});
+
+it('From Tebibytes to Kilobits and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Tebibytes.toKilobits(value)
+            const convertBack = DataStorage.Kilobits.toTebibytes(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Tebibytes to Kilobits', () => {
+    expect(DataStorage.Tebibytes.toKilobits(0.00001234)).toBeCloseTo(108543.787894, 1);
+    expect(DataStorage.Tebibytes.toKilobits(0.000012)).toBeCloseTo(105553.1162665, 1);
+    expect(DataStorage.Tebibytes.toKilobits(0.0000713)).toBeCloseTo(627161.4324834, 1);
+});
+
+it('From Tebibytes to Kibibits and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Tebibytes.toKibibits(value)
+            const convertBack = DataStorage.Kibibits.toTebibytes(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Tebibytes to Kibibits', () => {
+    expect(DataStorage.Tebibytes.toKibibits(0.000012)).toBeCloseTo(103079.215104, 1);
+    expect(DataStorage.Tebibytes.toKibibits(0.00001234)).toBeCloseTo(105999.7928653, 1);
+    expect(DataStorage.Tebibytes.toKibibits(0.0000333)).toBeCloseTo(286044.8219136, 1);
+});
+
+it('From Tebibytes to Megabits and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Tebibytes.toMegabits(value)
+            const convertBack = DataStorage.Megabits.toTebibytes(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Tebibytes to Megabits', () => {
+    expect(DataStorage.Tebibytes.toMegabits(0.045)).toBeCloseTo(395824.1859994, 1);
+    expect(DataStorage.Tebibytes.toMegabits(0.07)).toBeCloseTo(615726.5115546, 1);
+    expect(DataStorage.Tebibytes.toMegabits(0.081)).toBeCloseTo(712483.5347988, 1);
+});
+
+it('From Tebibytes to Mebibits and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Tebibytes.toMebibits(value)
+            const convertBack = DataStorage.Mebibits.toTebibytes(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Tebibytes to Mebibits', () => {
+    expect(DataStorage.Tebibytes.toMebibits(0.0909)).toBeCloseTo(762524.4672, 1);
+    expect(DataStorage.Tebibytes.toMebibits(0.01234)).toBeCloseTo(103515.42272, 1);
+    expect(DataStorage.Tebibytes.toMebibits(0.0789)).toBeCloseTo(661861.1712, 1);
+});
+
+it('From Tebibytes to Gigabits and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Tebibytes.toGigabits(value)
+            const convertBack = DataStorage.Gigabits.toTebibytes(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Tebibytes to Gigabits', () => {
+    expect(DataStorage.Tebibytes.toGigabits(4.5)).toBeCloseTo(39582.41859994, 1);
+    expect(DataStorage.Tebibytes.toGigabits(71.3)).toBeCloseTo(627161.4324834, 1);
+    expect(DataStorage.Tebibytes.toGigabits(55.55)).toBeCloseTo(488622.9673837, 1);
+});
+
+it('From Tebibytes to Gibibits and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Tebibytes.toGibibits(value)
+            const convertBack = DataStorage.Gibibits.toTebibytes(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Tebibytes to Gibibits', () => {
+    expect(DataStorage.Tebibytes.toGibibits(55.55)).toBeCloseTo(455065.6, 1);
+    expect(DataStorage.Tebibytes.toGibibits(81.25)).toBeCloseTo(665600.0, 1);
+    expect(DataStorage.Tebibytes.toGibibits(0.7)).toBeCloseTo(5734.4, 1);
+});
+
+it('From Tebibytes to Terabits and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Tebibytes.toTerabits(value)
+            const convertBack = DataStorage.Terabits.toTebibytes(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Tebibytes to Terabits', () => {
+    expect(DataStorage.Tebibytes.toTerabits(0.7)).toBeCloseTo(6.157265115546, 1);
+    expect(DataStorage.Tebibytes.toTerabits(98.76)).toBeCloseTo(868.7021468733, 1);
+    expect(DataStorage.Tebibytes.toTerabits(12.0)).toBeCloseTo(105.5531162665, 1);
+});
+
+it('From Tebibytes to Tebibits and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Tebibytes.toTebibits(value)
+            const convertBack = DataStorage.Tebibits.toTebibytes(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Tebibytes to Tebibits', () => {
+    expect(DataStorage.Tebibytes.toTebibits(333.0)).toBeCloseTo(2664.0, 1);
+    expect(DataStorage.Tebibytes.toTebibits(5.08)).toBeCloseTo(40.64, 1);
+    expect(DataStorage.Tebibytes.toTebibits(6.7)).toBeCloseTo(53.6, 1);
+});
+
+it('From Tebibytes to Petabits and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Tebibytes.toPetabits(value)
+            const convertBack = DataStorage.Petabits.toTebibytes(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Tebibytes to Petabits', () => {
+    expect(DataStorage.Tebibytes.toPetabits(987.6)).toBeCloseTo(8.687021468733, 1);
+    expect(DataStorage.Tebibytes.toPetabits(713.0)).toBeCloseTo(6.271614324834, 1);
+    expect(DataStorage.Tebibytes.toPetabits(199.9)).toBeCloseTo(1.758338995139, 1);
+});
+
+it('From Tebibytes to Pebibits and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Tebibytes.toPebibits(value)
+            const convertBack = DataStorage.Pebibits.toTebibytes(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Tebibytes to Pebibits', () => {
+    expect(DataStorage.Tebibytes.toPebibits(670.0)).toBeCloseTo(5.234375, 1);
+    expect(DataStorage.Tebibytes.toPebibits(1234.0)).toBeCloseTo(9.640625, 1);
+    expect(DataStorage.Tebibytes.toPebibits(250.0)).toBeCloseTo(1.953125, 1);
+});
+
+it('From Tebibytes to Bytes and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Tebibytes.toBytes(value)
+            const convertBack = DataStorage.Bytes.toTebibytes(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Tebibytes to Bytes', () => {
+    expect(DataStorage.Tebibytes.toBytes(2.5e-7)).toBeCloseTo(274877.906944, 1);
+    expect(DataStorage.Tebibytes.toBytes(7.0e-7)).toBeCloseTo(769658.1394432, 1);
+    expect(DataStorage.Tebibytes.toBytes(9.09e-7)).toBeCloseTo(999456.0696484, 1);
+});
+
+it('From Tebibytes to Kilobytes and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Tebibytes.toKilobytes(value)
+            const convertBack = DataStorage.Kilobytes.toTebibytes(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Tebibytes to Kilobytes', () => {
+    expect(DataStorage.Tebibytes.toKilobytes(0.000909)).toBeCloseTo(999456.0696484, 1);
+    expect(DataStorage.Tebibytes.toKilobytes(0.00015)).toBeCloseTo(164926.7441664, 1);
+    expect(DataStorage.Tebibytes.toKilobytes(0.000713)).toBeCloseTo(783951.7906043, 1);
+});
+
+it('From Tebibytes to Kibibytes and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Tebibytes.toKibibytes(value)
+            const convertBack = DataStorage.Kibibytes.toTebibytes(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Tebibytes to Kibibytes', () => {
+    expect(DataStorage.Tebibytes.toKibibytes(0.00012)).toBeCloseTo(128849.01888, 1);
+    expect(DataStorage.Tebibytes.toKibibytes(0.0001234)).toBeCloseTo(132499.7410816, 1);
+    expect(DataStorage.Tebibytes.toKibibytes(0.00067)).toBeCloseTo(719407.02208, 1);
+});
+
+it('From Tebibytes to Megabytes and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Tebibytes.toMegabytes(value)
+            const convertBack = DataStorage.Megabytes.toTebibytes(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Tebibytes to Megabytes', () => {
+    expect(DataStorage.Tebibytes.toMegabytes(0.366)).toBeCloseTo(402421.255766, 1);
+    expect(DataStorage.Tebibytes.toMegabytes(0.67)).toBeCloseTo(736672.7906099, 1);
+    expect(DataStorage.Tebibytes.toMegabytes(0.25)).toBeCloseTo(274877.906944, 1);
+});
+
+it('From Tebibytes to Mebibytes and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Tebibytes.toMebibytes(value)
+            const convertBack = DataStorage.Mebibytes.toTebibytes(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Tebibytes to Mebibytes', () => {
+    expect(DataStorage.Tebibytes.toMebibytes(0.7)).toBeCloseTo(734003.2, 1);
+    expect(DataStorage.Tebibytes.toMebibytes(0.25)).toBeCloseTo(262144.0, 1);
+    expect(DataStorage.Tebibytes.toMebibytes(0.909)).toBeCloseTo(953155.584, 1);
+});
+
+it('From Tebibytes to Gigabytes and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Tebibytes.toGigabytes(value)
+            const convertBack = DataStorage.Gigabytes.toTebibytes(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Tebibytes to Gigabytes', () => {
+    expect(DataStorage.Tebibytes.toGigabytes(55.55)).toBeCloseTo(61077.87092296, 1);
+    expect(DataStorage.Tebibytes.toGigabytes(812.5)).toBeCloseTo(893353.197568, 1);
+    expect(DataStorage.Tebibytes.toGigabytes(333.0)).toBeCloseTo(366137.3720494, 1);
+});
+
+it('From Tebibytes to Gibibytes and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Tebibytes.toGibibytes(value)
+            const convertBack = DataStorage.Gibibytes.toTebibytes(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Tebibytes to Gibibytes', () => {
+    expect(DataStorage.Tebibytes.toGibibytes(71.3)).toBeCloseTo(73011.2, 1);
+    expect(DataStorage.Tebibytes.toGibibytes(7.89)).toBeCloseTo(8079.36, 1);
+    expect(DataStorage.Tebibytes.toGibibytes(123.4)).toBeCloseTo(126361.6, 1);
+});
+
+it('From Tebibytes to Terabytes and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Tebibytes.toTerabytes(value)
+            const convertBack = DataStorage.Terabytes.toTebibytes(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Tebibytes to Terabytes', () => {
+    expect(DataStorage.Tebibytes.toTerabytes(42.195)).toBeCloseTo(46.39389313401, 1);
+    expect(DataStorage.Tebibytes.toTerabytes(6.7)).toBeCloseTo(7.366727906099, 1);
+    expect(DataStorage.Tebibytes.toTerabytes(17.0)).toBeCloseTo(18.69169767219, 1);
+});
+
+it('From Tebibytes to Petabytes and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Tebibytes.toPetabytes(value)
+            const convertBack = DataStorage.Petabytes.toTebibytes(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Tebibytes to Petabytes', () => {
+    expect(DataStorage.Tebibytes.toPetabytes(6700.0)).toBeCloseTo(7.366727906099, 1);
+    expect(DataStorage.Tebibytes.toPetabytes(3660.0)).toBeCloseTo(4.02421255766, 1);
+    expect(DataStorage.Tebibytes.toPetabytes(7890.0)).toBeCloseTo(8.675146743153, 1);
+});
+
+it('From Tebibytes to Pebibytes and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Tebibytes.toPebibytes(value)
+            const convertBack = DataStorage.Pebibytes.toTebibytes(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Tebibytes to Pebibytes', () => {
+    expect(DataStorage.Tebibytes.toPebibytes(9090.0)).toBeCloseTo(8.876953125, 1);
+    expect(DataStorage.Tebibytes.toPebibytes(7130.0)).toBeCloseTo(6.962890625, 1);
+    expect(DataStorage.Tebibytes.toPebibytes(1100.0)).toBeCloseTo(1.07421875, 1);
 });
 
 it('From Terabits to Bits and back', () => {
@@ -1571,6 +7182,23 @@ it('Convert known Terabits to Kilobits', () => {
     expect(DataStorage.Terabits.toKilobits(0.00009)).toBeCloseTo(90000.0, 1);
 });
 
+it('From Terabits to Kibibits and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Terabits.toKibibits(value)
+            const convertBack = DataStorage.Kibibits.toTerabits(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Terabits to Kibibits', () => {
+    expect(DataStorage.Terabits.toKibibits(0.0009)).toBeCloseTo(878906.25, 1);
+    expect(DataStorage.Terabits.toKibibits(6.1e-6)).toBeCloseTo(5957.031, 1);
+    expect(DataStorage.Terabits.toKibibits(12.0e-9)).toBeCloseTo(11.71875, 1);
+});
+
 it('From Terabits to Megabits and back', () => {
     fc.assert(
         fc.property(fc.float(), value => {
@@ -1586,6 +7214,23 @@ it('Convert known Terabits to Megabits', () => {
     expect(DataStorage.Terabits.toMegabits(0.09)).toBeCloseTo(90000.0, 1);
     expect(DataStorage.Terabits.toMegabits(3.5e-4)).toBeCloseTo(350.0, 1);
     expect(DataStorage.Terabits.toMegabits(0.0123)).toBeCloseTo(12300.0, 1);
+});
+
+it('From Terabits to Mebibits and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Terabits.toMebibits(value)
+            const convertBack = DataStorage.Mebibits.toTerabits(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Terabits to Mebibits', () => {
+    expect(DataStorage.Terabits.toMebibits(4.6e-3)).toBeCloseTo(4386.9, 1);
+    expect(DataStorage.Terabits.toMebibits(0.00123)).toBeCloseTo(1173.0194092, 1);
+    expect(DataStorage.Terabits.toMebibits(0.1234)).toBeCloseTo(117683.4106445, 1);
 });
 
 it('From Terabits to Gigabits and back', () => {
@@ -1605,6 +7250,91 @@ it('Convert known Terabits to Gigabits', () => {
     expect(DataStorage.Terabits.toGigabits(8.19)).toBeCloseTo(8190.0, 1);
 });
 
+it('From Terabits to Gibibits and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Terabits.toGibibits(value)
+            const convertBack = DataStorage.Gibibits.toTerabits(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Terabits to Gibibits', () => {
+    expect(DataStorage.Terabits.toGibibits(812.5)).toBeCloseTo(756699.5918751, 1);
+    expect(DataStorage.Terabits.toGibibits(333.0)).toBeCloseTo(310130.417347, 1);
+    expect(DataStorage.Terabits.toGibibits(123.4)).toBeCloseTo(114925.2057076, 1);
+});
+
+it('From Terabits to Tebibits and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Terabits.toTebibits(value)
+            const convertBack = DataStorage.Tebibits.toTerabits(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Terabits to Tebibits', () => {
+    expect(DataStorage.Terabits.toTebibits(8.1)).toBeCloseTo(7.366907084361, 1);
+    expect(DataStorage.Terabits.toTebibits(36.6)).toBeCloseTo(33.28750608489, 1);
+    expect(DataStorage.Terabits.toTebibits(150.0)).toBeCloseTo(136.4242052659, 1);
+});
+
+it('From Terabits to Petabits and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Terabits.toPetabits(value)
+            const convertBack = DataStorage.Petabits.toTerabits(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Terabits to Petabits', () => {
+    expect(DataStorage.Terabits.toPetabits(5080.0)).toBeCloseTo(5.08, 1);
+    expect(DataStorage.Terabits.toPetabits(7130.0)).toBeCloseTo(7.13, 1);
+    expect(DataStorage.Terabits.toPetabits(3660.0)).toBeCloseTo(3.66, 1);
+});
+
+it('From Terabits to Pebibits and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Terabits.toPebibits(value)
+            const convertBack = DataStorage.Pebibits.toTerabits(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Terabits to Pebibits', () => {
+    expect(DataStorage.Terabits.toPebibits(7130.0)).toBeCloseTo(6.332712132462, 1);
+    expect(DataStorage.Terabits.toPebibits(3660.0)).toBeCloseTo(3.250733016102, 1);
+    expect(DataStorage.Terabits.toPebibits(1200.0)).toBeCloseTo(1.06581410364, 1);
+});
+
+it('From Terabits to Bytes and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Terabits.toBytes(value)
+            const convertBack = DataStorage.Bytes.toTerabits(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Terabits to Bytes', () => {
+    expect(DataStorage.Terabits.toBytes(0.000005555)).toBeCloseTo(694375.0, 1);
+    expect(DataStorage.Terabits.toBytes(0.00000333)).toBeCloseTo(416250.0, 1);
+    expect(DataStorage.Terabits.toBytes(0.0000045)).toBeCloseTo(562500.0, 1);
+});
+
 it('From Terabits to Kilobytes and back', () => {
     fc.assert(
         fc.property(fc.float(), value => {
@@ -1620,6 +7350,23 @@ it('Convert known Terabits to Kilobytes', () => {
     expect(DataStorage.Terabits.toKilobytes(0.0009)).toBeCloseTo(112500.0, 1);
     expect(DataStorage.Terabits.toKilobytes(3.14e-6)).toBeCloseTo(392.5, 1);
     expect(DataStorage.Terabits.toKilobytes(0.001)).toBeCloseTo(125000.0, 1);
+});
+
+it('From Terabits to Kibibytes and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Terabits.toKibibytes(value)
+            const convertBack = DataStorage.Kibibytes.toTerabits(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Terabits to Kibibytes', () => {
+    expect(DataStorage.Terabits.toKibibytes(0.001234)).toBeCloseTo(150634.765625, 1);
+    expect(DataStorage.Terabits.toKibibytes(0.0042195)).toBeCloseTo(515075.6835938, 1);
+    expect(DataStorage.Terabits.toKibibytes(0.0017)).toBeCloseTo(207519.53125, 1);
 });
 
 it('From Terabits to Megabytes and back', () => {
@@ -1639,6 +7386,23 @@ it('Convert known Terabits to Megabytes', () => {
     expect(DataStorage.Terabits.toMegabytes(0.007)).toBeCloseTo(875.0, 1);
 });
 
+it('From Terabits to Mebibytes and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Terabits.toMebibytes(value)
+            const convertBack = DataStorage.Mebibytes.toTerabits(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Terabits to Mebibytes', () => {
+    expect(DataStorage.Terabits.toMebibytes(0.9876)).toBeCloseTo(117731.0943604, 1);
+    expect(DataStorage.Terabits.toMebibytes(3.33)).toBeCloseTo(396966.9342041, 1);
+    expect(DataStorage.Terabits.toMebibytes(1.999)).toBeCloseTo(238299.369812, 1);
+});
+
 it('From Terabits to Gigabytes and back', () => {
     fc.assert(
         fc.property(fc.float(), value => {
@@ -1654,6 +7418,23 @@ it('Convert known Terabits to Gigabytes', () => {
     expect(DataStorage.Terabits.toGigabytes(0.009)).toBeCloseTo(1.125, 1);
     expect(DataStorage.Terabits.toGigabytes(0.00123)).toBeCloseTo(0.15375, 1);
     expect(DataStorage.Terabits.toGigabytes(8.1e-3)).toBeCloseTo(1.0125, 1);
+});
+
+it('From Terabits to Gibibytes and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Terabits.toGibibytes(value)
+            const convertBack = DataStorage.Gibibytes.toTerabits(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Terabits to Gibibytes', () => {
+    expect(DataStorage.Terabits.toGibibytes(6.7)).toBeCloseTo(779.9826562405, 1);
+    expect(DataStorage.Terabits.toGibibytes(19.99)).toBeCloseTo(2327.14228332, 1);
+    expect(DataStorage.Terabits.toGibibytes(90.9)).toBeCloseTo(10582.15275407, 1);
 });
 
 it('From Terabits to Terabytes and back', () => {
@@ -1673,38 +7454,55 @@ it('Convert known Terabits to Terabytes', () => {
     expect(DataStorage.Terabits.toTerabytes(0.8)).toBeCloseTo(0.1, 1);
 });
 
-it('From Terabits to Kibibits and back', () => {
+it('From Terabits to Tebibytes and back', () => {
     fc.assert(
         fc.property(fc.float(), value => {
-            const convertTo = DataStorage.Terabits.toKibibits(value)
-            const convertBack = DataStorage.Kibibits.toTerabits(convertTo)
+            const convertTo = DataStorage.Terabits.toTebibytes(value)
+            const convertBack = DataStorage.Tebibytes.toTerabits(convertTo)
 
             expect(convertBack).toBeCloseTo(convertBack, 1);
         })
     )
 });
 
-it('Convert known Terabits to Kibibits', () => {
-    expect(DataStorage.Terabits.toKibibits(0.0009)).toBeCloseTo(878906.25, 1);
-    expect(DataStorage.Terabits.toKibibits(6.1e-6)).toBeCloseTo(5957.031, 1);
-    expect(DataStorage.Terabits.toKibibits(12e-9)).toBeCloseTo(11.71875, 1);
+it('Convert known Terabits to Tebibytes', () => {
+    expect(DataStorage.Terabits.toTebibytes(50.8)).toBeCloseTo(5.775291356258, 1);
+    expect(DataStorage.Terabits.toTebibytes(42.195)).toBeCloseTo(4.797016117664, 1);
+    expect(DataStorage.Terabits.toTebibytes(36.6)).toBeCloseTo(4.160938260611, 1);
 });
 
-it('From Terabits to Mebibits and back', () => {
+it('From Terabits to Petabytes and back', () => {
     fc.assert(
         fc.property(fc.float(), value => {
-            const convertTo = DataStorage.Terabits.toMebibits(value)
-            const convertBack = DataStorage.Mebibits.toTerabits(convertTo)
+            const convertTo = DataStorage.Terabits.toPetabytes(value)
+            const convertBack = DataStorage.Petabytes.toTerabits(convertTo)
 
             expect(convertBack).toBeCloseTo(convertBack, 1);
         })
     )
 });
 
-it('Convert known Terabits to Mebibits', () => {
-    expect(DataStorage.Terabits.toMebibits(0.9)).toBeCloseTo(858306.59999, 1);
-    expect(DataStorage.Terabits.toMebibits(4.6e-3)).toBeCloseTo(4386.9, 1);
-    expect(DataStorage.Terabits.toMebibits(0.00123)).toBeCloseTo(1173.0194092, 1);
+it('Convert known Terabits to Petabytes', () => {
+    expect(DataStorage.Terabits.toPetabytes(78900.0)).toBeCloseTo(9.8625, 1);
+    expect(DataStorage.Terabits.toPetabytes(9876.0)).toBeCloseTo(1.2345, 1);
+    expect(DataStorage.Terabits.toPetabytes(25000.0)).toBeCloseTo(3.125, 1);
+});
+
+it('From Terabits to Pebibytes and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Terabits.toPebibytes(value)
+            const convertBack = DataStorage.Pebibytes.toTerabits(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Terabits to Pebibytes', () => {
+    expect(DataStorage.Terabits.toPebibytes(12340.0)).toBeCloseTo(1.370015212387, 1);
+    expect(DataStorage.Terabits.toPebibytes(64000.0)).toBeCloseTo(7.105427357601, 1);
+    expect(DataStorage.Terabits.toPebibytes(81250.0)).toBeCloseTo(9.020562075079, 1);
 });
 
 it('From Terabytes to Bits and back', () => {
@@ -1741,6 +7539,23 @@ it('Convert known Terabytes to Kilobits', () => {
     expect(DataStorage.Terabytes.toKilobits(6.1e-5)).toBeCloseTo(488000.0, 1);
 });
 
+it('From Terabytes to Kibibits and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Terabytes.toKibibits(value)
+            const convertBack = DataStorage.Kibibits.toTerabytes(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Terabytes to Kibibits', () => {
+    expect(DataStorage.Terabytes.toKibibits(0.0009)).toBeCloseTo(7031250.0, 1);
+    expect(DataStorage.Terabytes.toKibibits(1.23e-5)).toBeCloseTo(96093.75, 1);
+    expect(DataStorage.Terabytes.toKibibits(0.0001)).toBeCloseTo(781250.0, 1);
+});
+
 it('From Terabytes to Megabits and back', () => {
     fc.assert(
         fc.property(fc.float(), value => {
@@ -1758,6 +7573,23 @@ it('Convert known Terabytes to Megabits', () => {
     expect(DataStorage.Terabytes.toMegabits(0.00006)).toBeCloseTo(480.0, 1);
 });
 
+it('From Terabytes to Mebibits and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Terabytes.toMebibits(value)
+            const convertBack = DataStorage.Mebibits.toTerabytes(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Terabytes to Mebibits', () => {
+    expect(DataStorage.Terabytes.toMebibits(0.008)).toBeCloseTo(61035.156, 1);
+    expect(DataStorage.Terabytes.toMebibits(2.0)).toBeCloseTo(15258789.0625, 1);
+    expect(DataStorage.Terabytes.toMebibits(0.067)).toBeCloseTo(511169.4335938, 1);
+});
+
 it('From Terabytes to Gigabits and back', () => {
     fc.assert(
         fc.property(fc.float(), value => {
@@ -1771,8 +7603,25 @@ it('From Terabytes to Gigabits and back', () => {
 
 it('Convert known Terabytes to Gigabits', () => {
     expect(DataStorage.Terabytes.toGigabits(0.008)).toBeCloseTo(64.0, 1);
-    expect(DataStorage.Terabytes.toGigabits(3e-7)).toBeCloseTo(0.0024, 1);
+    expect(DataStorage.Terabytes.toGigabits(3.0e-7)).toBeCloseTo(0.0024, 1);
     expect(DataStorage.Terabytes.toGigabits(0.00023)).toBeCloseTo(1.84, 1);
+});
+
+it('From Terabytes to Gibibits and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Terabytes.toGibibits(value)
+            const convertBack = DataStorage.Gibibits.toTerabytes(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Terabytes to Gibibits', () => {
+    expect(DataStorage.Terabytes.toGibibits(3.3)).toBeCloseTo(24586.91596985, 1);
+    expect(DataStorage.Terabytes.toGibibits(12.0)).toBeCloseTo(89406.96716309, 1);
+    expect(DataStorage.Terabytes.toGibibits(2.5)).toBeCloseTo(18626.45149231, 1);
 });
 
 it('From Terabytes to Terabits and back', () => {
@@ -1792,6 +7641,74 @@ it('Convert known Terabytes to Terabits', () => {
     expect(DataStorage.Terabytes.toTerabits(800.0)).toBeCloseTo(6400.0, 1);
 });
 
+it('From Terabytes to Tebibits and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Terabytes.toTebibits(value)
+            const convertBack = DataStorage.Tebibits.toTerabytes(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Terabytes to Tebibits', () => {
+    expect(DataStorage.Terabytes.toTebibits(4.5)).toBeCloseTo(32.74180926383, 1);
+    expect(DataStorage.Terabytes.toTebibits(3.3)).toBeCloseTo(24.01066012681, 1);
+    expect(DataStorage.Terabytes.toTebibits(0.7)).toBeCloseTo(5.093170329928, 1);
+});
+
+it('From Terabytes to Petabits and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Terabytes.toPetabits(value)
+            const convertBack = DataStorage.Petabits.toTerabytes(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Terabytes to Petabits', () => {
+    expect(DataStorage.Terabytes.toPetabits(1200.0)).toBeCloseTo(9.6, 1);
+    expect(DataStorage.Terabytes.toPetabits(812.5)).toBeCloseTo(6.5, 1);
+    expect(DataStorage.Terabytes.toPetabits(987.6)).toBeCloseTo(7.9008, 1);
+});
+
+it('From Terabytes to Pebibits and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Terabytes.toPebibits(value)
+            const convertBack = DataStorage.Pebibits.toTerabytes(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Terabytes to Pebibits', () => {
+    expect(DataStorage.Terabytes.toPebibits(640.0)).toBeCloseTo(4.547473508865, 1);
+    expect(DataStorage.Terabytes.toPebibits(1234.0)).toBeCloseTo(8.76809735928, 1);
+    expect(DataStorage.Terabytes.toPebibits(199.9)).toBeCloseTo(1.420374928784, 1);
+});
+
+it('From Terabytes to Bytes and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Terabytes.toBytes(value)
+            const convertBack = DataStorage.Bytes.toTerabytes(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Terabytes to Bytes', () => {
+    expect(DataStorage.Terabytes.toBytes(7.13e-7)).toBeCloseTo(713000.0, 1);
+    expect(DataStorage.Terabytes.toBytes(4.5e-7)).toBeCloseTo(450000.0, 1);
+    expect(DataStorage.Terabytes.toBytes(2.5e-7)).toBeCloseTo(250000.0, 1);
+});
+
 it('From Terabytes to Kilobytes and back', () => {
     fc.assert(
         fc.property(fc.float(), value => {
@@ -1809,6 +7726,23 @@ it('Convert known Terabytes to Kilobytes', () => {
     expect(DataStorage.Terabytes.toKilobytes(0.00063)).toBeCloseTo(630000.0, 1);
 });
 
+it('From Terabytes to Kibibytes and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Terabytes.toKibibytes(value)
+            const convertBack = DataStorage.Kibibytes.toTerabytes(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Terabytes to Kibibytes', () => {
+    expect(DataStorage.Terabytes.toKibibytes(0.0001999)).toBeCloseTo(195214.84375, 1);
+    expect(DataStorage.Terabytes.toKibibytes(0.0001234)).toBeCloseTo(120507.8125, 1);
+    expect(DataStorage.Terabytes.toKibibytes(0.000789)).toBeCloseTo(770507.8125, 1);
+});
+
 it('From Terabytes to Megabytes and back', () => {
     fc.assert(
         fc.property(fc.float(), value => {
@@ -1823,7 +7757,24 @@ it('From Terabytes to Megabytes and back', () => {
 it('Convert known Terabytes to Megabytes', () => {
     expect(DataStorage.Terabytes.toMegabytes(0.009)).toBeCloseTo(9000.0, 1);
     expect(DataStorage.Terabytes.toMegabytes(0.234)).toBeCloseTo(234000.0, 1);
-    expect(DataStorage.Terabytes.toMegabytes(2.0)).toBeCloseTo(2e+6, 1);
+    expect(DataStorage.Terabytes.toMegabytes(2.0)).toBeCloseTo(2.0e+6, 1);
+});
+
+it('From Terabytes to Mebibytes and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Terabytes.toMebibytes(value)
+            const convertBack = DataStorage.Mebibytes.toTerabytes(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Terabytes to Mebibytes', () => {
+    expect(DataStorage.Terabytes.toMebibytes(0.25)).toBeCloseTo(238418.5791016, 1);
+    expect(DataStorage.Terabytes.toMebibytes(0.11)).toBeCloseTo(104904.1748047, 1);
+    expect(DataStorage.Terabytes.toMebibytes(0.909)).toBeCloseTo(866889.9536133, 1);
 });
 
 it('From Terabytes to Gigabytes and back', () => {
@@ -1843,37 +7794,71 @@ it('Convert known Terabytes to Gigabytes', () => {
     expect(DataStorage.Terabytes.toGigabytes(0.0123)).toBeCloseTo(12.3, 1);
 });
 
-it('From Terabytes to Kibibits and back', () => {
+it('From Terabytes to Gibibytes and back', () => {
     fc.assert(
         fc.property(fc.float(), value => {
-            const convertTo = DataStorage.Terabytes.toKibibits(value)
-            const convertBack = DataStorage.Kibibits.toTerabytes(convertTo)
+            const convertTo = DataStorage.Terabytes.toGibibytes(value)
+            const convertBack = DataStorage.Gibibytes.toTerabytes(convertTo)
 
             expect(convertBack).toBeCloseTo(convertBack, 1);
         })
     )
 });
 
-it('Convert known Terabytes to Kibibits', () => {
-    expect(DataStorage.Terabytes.toKibibits(0.0009)).toBeCloseTo(7031250.0, 1);
-    expect(DataStorage.Terabytes.toKibibits(1.23e-5)).toBeCloseTo(96093.75, 1);
-    expect(DataStorage.Terabytes.toKibibits(0.0001)).toBeCloseTo(781250.0, 1);
+it('Convert known Terabytes to Gibibytes', () => {
+    expect(DataStorage.Terabytes.toGibibytes(123.4)).toBeCloseTo(114925.2057076, 1);
+    expect(DataStorage.Terabytes.toGibibytes(98.76)).toBeCloseTo(91977.41746902, 1);
+    expect(DataStorage.Terabytes.toGibibytes(8.1)).toBeCloseTo(7543.712854385, 1);
 });
 
-it('From Terabytes to Mebibits and back', () => {
+it('From Terabytes to Tebibytes and back', () => {
     fc.assert(
         fc.property(fc.float(), value => {
-            const convertTo = DataStorage.Terabytes.toMebibits(value)
-            const convertBack = DataStorage.Mebibits.toTerabytes(convertTo)
+            const convertTo = DataStorage.Terabytes.toTebibytes(value)
+            const convertBack = DataStorage.Tebibytes.toTerabytes(convertTo)
 
             expect(convertBack).toBeCloseTo(convertBack, 1);
         })
     )
 });
 
-it('Convert known Terabytes to Mebibits', () => {
-    expect(DataStorage.Terabytes.toMebibits(0.01)).toBeCloseTo(76293.95, 1);
-    expect(DataStorage.Terabytes.toMebibits(0.008)).toBeCloseTo(61035.156, 1);
-    expect(DataStorage.Terabytes.toMebibits(2.0)).toBeCloseTo(15258789.0625, 1);
+it('Convert known Terabytes to Tebibytes', () => {
+    expect(DataStorage.Terabytes.toTebibytes(12.0)).toBeCloseTo(10.91393642128, 1);
+    expect(DataStorage.Terabytes.toTebibytes(5.08)).toBeCloseTo(4.620233085006, 1);
+    expect(DataStorage.Terabytes.toTebibytes(7.0)).toBeCloseTo(6.36646291241, 1);
+});
+
+it('From Terabytes to Petabytes and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Terabytes.toPetabytes(value)
+            const convertBack = DataStorage.Petabytes.toTerabytes(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Terabytes to Petabytes', () => {
+    expect(DataStorage.Terabytes.toPetabytes(9090.0)).toBeCloseTo(9.09, 1);
+    expect(DataStorage.Terabytes.toPetabytes(2500.0)).toBeCloseTo(2.5, 1);
+    expect(DataStorage.Terabytes.toPetabytes(3660.0)).toBeCloseTo(3.66, 1);
+});
+
+it('From Terabytes to Pebibytes and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = DataStorage.Terabytes.toPebibytes(value)
+            const convertBack = DataStorage.Pebibytes.toTerabytes(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Terabytes to Pebibytes', () => {
+    expect(DataStorage.Terabytes.toPebibytes(4500.0)).toBeCloseTo(3.996802888651, 1);
+    expect(DataStorage.Terabytes.toPebibytes(7130.0)).toBeCloseTo(6.332712132462, 1);
+    expect(DataStorage.Terabytes.toPebibytes(5555.0)).toBeCloseTo(4.933831121434, 1);
 });
 

@@ -30,6 +30,12 @@ export namespace Length {
 		static toNauticalMiles(value: number): number {
 			return value / 185200.0;
 		}
+		static toMicrometres(value: number): number {
+			return value * 10000.0;
+		}
+		static toNanometres(value: number): number {
+			return value * 1.0e+7;
+		}
 	}
 
 	export class Feet {
@@ -56,6 +62,12 @@ export namespace Length {
 		}
 		static toNauticalMiles(value: number): number {
 			return value / 6076.12;
+		}
+		static toMicrometres(value: number): number {
+			return value * 304800.0;
+		}
+		static toNanometres(value: number): number {
+			return value * 3.048e+8;
 		}
 	}
 
@@ -84,6 +96,12 @@ export namespace Length {
 		static toNauticalMiles(value: number): number {
 			return value / 72913.4;
 		}
+		static toMicrometres(value: number): number {
+			return value * 25400.0;
+		}
+		static toNanometres(value: number): number {
+			return value * 2.54e+7;
+		}
 	}
 
 	export class Kilometres {
@@ -110,6 +128,12 @@ export namespace Length {
 		}
 		static toNauticalMiles(value: number): number {
 			return value / 1.85200;
+		}
+		static toMicrometres(value: number): number {
+			return value * 1.0e+9;
+		}
+		static toNanometres(value: number): number {
+			return value * 1.0e+12;
 		}
 	}
 
@@ -138,6 +162,45 @@ export namespace Length {
 		static toNauticalMiles(value: number): number {
 			return value / 1852.0;
 		}
+		static toMicrometres(value: number): number {
+			return value * 1.0e+6;
+		}
+		static toNanometres(value: number): number {
+			return value * 1.0e+9;
+		}
+	}
+
+	export class Micrometres {
+		static toMillimetres(value: number): number {
+			return value / 1000.0;
+		}
+		static toCentimetres(value: number): number {
+			return value / 10000.0;
+		}
+		static toMetres(value: number): number {
+			return value / 1.0e+6;
+		}
+		static toKilometres(value: number): number {
+			return value / 1.0e+9;
+		}
+		static toInches(value: number): number {
+			return value / 25400.0;
+		}
+		static toFeet(value: number): number {
+			return value / 304800.0;
+		}
+		static toYards(value: number): number {
+			return value / 914400.0;
+		}
+		static toMiles(value: number): number {
+			return value / 1609344000.0;
+		}
+		static toNauticalMiles(value: number): number {
+			return value / 1.852e+9;
+		}
+		static toNanometres(value: number): number {
+			return value * 1000.0;
+		}
 	}
 
 	export class Miles {
@@ -164,6 +227,12 @@ export namespace Length {
 		}
 		static toNauticalMiles(value: number): number {
 			return value / 1.15078;
+		}
+		static toMicrometres(value: number): number {
+			return value * 1609344000.0;
+		}
+		static toNanometres(value: number): number {
+			return value * 1609344000000.0;
 		}
 	}
 
@@ -192,6 +261,45 @@ export namespace Length {
 		static toNauticalMiles(value: number): number {
 			return value / 1852000.0;
 		}
+		static toMicrometres(value: number): number {
+			return value * 1000.0;
+		}
+		static toNanometres(value: number): number {
+			return value * 1.0e+6;
+		}
+	}
+
+	export class Nanometres {
+		static toMillimetres(value: number): number {
+			return value / 1.0e+6;
+		}
+		static toCentimetres(value: number): number {
+			return value / 1.0e+7;
+		}
+		static toMetres(value: number): number {
+			return value / 1.0e+9;
+		}
+		static toKilometres(value: number): number {
+			return value / 1.0e+12;
+		}
+		static toInches(value: number): number {
+			return value / 2.54e+7;
+		}
+		static toFeet(value: number): number {
+			return value / 3.048e+8;
+		}
+		static toYards(value: number): number {
+			return value / 9.144e+8;
+		}
+		static toMiles(value: number): number {
+			return value / 1609344000000.0;
+		}
+		static toNauticalMiles(value: number): number {
+			return value / 1.852e+12;
+		}
+		static toMicrometres(value: number): number {
+			return value / 1000.0;
+		}
 	}
 
 	export class NauticalMiles {
@@ -219,6 +327,12 @@ export namespace Length {
 		static toMiles(value: number): number {
 			return value * 1.15078;
 		}
+		static toMicrometres(value: number): number {
+			return value * 1.852e+9;
+		}
+		static toNanometres(value: number): number {
+			return value * 1.852e+12;
+		}
 	}
 
 	export class Yards {
@@ -245,6 +359,12 @@ export namespace Length {
 		}
 		static toNauticalMiles(value: number): number {
 			return value / 2025.37;
+		}
+		static toMicrometres(value: number): number {
+			return value * 914400.0;
+		}
+		static toNanometres(value: number): number {
+			return value * 9.144e+8;
 		}
 	}
 }

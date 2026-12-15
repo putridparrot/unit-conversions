@@ -61,7 +61,7 @@ export namespace Energy {
 			return value * 3.08596;
 		}
 		static toElectronvolts(value: number): number {
-			return value * 2.6131936951817e+19;
+			return value * 2.6114473967543831e+19;
 		}
 	}
 
@@ -70,7 +70,7 @@ export namespace Energy {
 			return value / 6241509744511500156928.00;
 		}
 		static toKilocalories(value: number): number {
-			return value / 26131952998320305078272.00;
+			return value / 2.6114473967543831e+22;
 		}
 		static toJoules(value: number): number {
 			return value / 6241509343300000000.0;
@@ -79,10 +79,10 @@ export namespace Energy {
 			return value / 6585141385224143241216.0;
 		}
 		static toCalories(value: number): number {
-			return value / 2.6131936951817e+19;
+			return value / 2.6114473967543831e+19;
 		}
 		static toUSTherms(value: number): number {
-			return value / 6.5835660010911e+26;
+			return value / 6.5835687377775102e+26;
 		}
 		static toWattHours(value: number): number {
 			return value / 2.2469422907138e+22;
@@ -112,7 +112,7 @@ export namespace Energy {
 			return value / 3.08596;
 		}
 		static toUSTherms(value: number): number {
-			return value / 77816937.099186;
+			return value / 77798350.530625661;
 		}
 		static toWattHours(value: number): number {
 			return value / 2655.22;
@@ -181,7 +181,7 @@ export namespace Energy {
 			return value * 3085.96;
 		}
 		static toElectronvolts(value: number): number {
-			return value * 26131952998320305078272.00;
+			return value * 2.6114473967543831e+22;
 		}
 	}
 
@@ -199,7 +199,7 @@ export namespace Energy {
 			return value * 239.0057;
 		}
 		static toUSTherms(value: number): number {
-			return value / 105480.04;
+			return value / 105480.4;
 		}
 		static toWattHours(value: number): number {
 			return value / 3.6;
@@ -247,7 +247,7 @@ export namespace Energy {
 
 	export class USTherms {
 		static toKilojoules(value: number): number {
-			return value * 105480.04;
+			return value * 105480.4;
 		}
 		static toKilocalories(value: number): number {
 			return value * 25210.44007218;
@@ -268,10 +268,10 @@ export namespace Energy {
 			return value * 29.3001;
 		}
 		static toFootPounds(value: number): number {
-			return value * 77816937.099186;
+			return value * 77798350.530625661;
 		}
 		static toElectronvolts(value: number): number {
-			return value * 6.5835660010911e+26;
+			return value * 6.5835687377775102e+26;
 		}
 	}
 

@@ -52,7 +52,7 @@ export namespace Volume {
 			return value * 957.506;
 		}
 		static toUSCups(value: number): number {
-			return value * 117.987;
+			return value * 119.68831168831169;
 		}
 		static toCubicMetres(value: number): number {
 			return value / 35.3147;
@@ -112,7 +112,7 @@ export namespace Volume {
 			return value / 1.80469;
 		}
 		static toUSCups(value: number): number {
-			return value / 14.6457;
+			return value / 14.4375;
 		}
 		static toCubicMetres(value: number): number {
 			return value / 61023.7;
@@ -172,7 +172,7 @@ export namespace Volume {
 			return value * 33814.0;
 		}
 		static toUSCups(value: number): number {
-			return value * 4166.67;
+			return value / 0.0002365882365;
 		}
 		static toCubicFeet(value: number): number {
 			return value * 35.3147;
@@ -532,7 +532,7 @@ export namespace Volume {
 			return value * 5376.0;
 		}
 		static toUSCups(value: number): number {
-			return value * 662.447;
+			return value * 672.0;
 		}
 		static toCubicMetres(value: number): number {
 			return value / 6.28981;
@@ -832,16 +832,16 @@ export namespace Volume {
 			return value * 8.0;
 		}
 		static toCubicMetres(value: number): number {
-			return value / 4166.67;
+			return value * 0.0002365882365;
 		}
 		static toCubicFeet(value: number): number {
-			return value / 117.987;
+			return value / 119.68831168831169;
 		}
 		static toCubicInches(value: number): number {
-			return value * 14.6457;
+			return value * 14.4375;
 		}
 		static toOilBarrels(value: number): number {
-			return value / 662.447;
+			return value / 672.0;
 		}
 	}
 

@@ -274,9 +274,9 @@ it('From Cubic Feet to US Cups and back', () => {
 });
 
 it('Convert known Cubic Feet to US Cups', () => {
-    expect(Volume.CubicFeet.toUSCups(77.0)).toBeCloseTo(9084.99, 1);
-    expect(Volume.CubicFeet.toUSCups(8.0)).toBeCloseTo(943.895, 1);
-    expect(Volume.CubicFeet.toUSCups(4.79714)).toBeCloseTo(566.0, 1);
+    expect(Volume.CubicFeet.toUSCups(12.0)).toBeCloseTo(1436.25974026, 1);
+    expect(Volume.CubicFeet.toUSCups(1.1)).toBeCloseTo(131.6571428571, 1);
+    expect(Volume.CubicFeet.toUSCups(64.0)).toBeCloseTo(7660.051948052, 1);
 });
 
 it('From Cubic Feet to Cubic Metres and back', () => {
@@ -597,9 +597,9 @@ it('From Cubic Inches to US Cups and back', () => {
 });
 
 it('Convert known Cubic Inches to US Cups', () => {
-    expect(Volume.CubicInches.toUSCups(7.0)).toBeCloseTo(0.477956, 1);
-    expect(Volume.CubicInches.toUSCups(77.0)).toBeCloseTo(5.25752, 1);
-    expect(Volume.CubicInches.toUSCups(123.0)).toBeCloseTo(8.39837, 1);
+    expect(Volume.CubicInches.toUSCups(25.0)).toBeCloseTo(1.731601731602, 1);
+    expect(Volume.CubicInches.toUSCups(110.0)).toBeCloseTo(7.619047619048, 1);
+    expect(Volume.CubicInches.toUSCups(333.0)).toBeCloseTo(23.06493506494, 1);
 });
 
 it('From Cubic Inches to Cubic Metres and back', () => {
@@ -920,9 +920,9 @@ it('From Cubic Metres to US Cups and back', () => {
 });
 
 it('Convert known Cubic Metres to US Cups', () => {
-    expect(Volume.CubicMetres.toUSCups(7.0)).toBeCloseTo(29166.7, 1);
-    expect(Volume.CubicMetres.toUSCups(11.0)).toBeCloseTo(45833.37, 1);
-    expect(Volume.CubicMetres.toUSCups(66.0)).toBeCloseTo(275000.22, 1);
+    expect(Volume.CubicMetres.toUSCups(5.08)).toBeCloseTo(21471.90441567, 1);
+    expect(Volume.CubicMetres.toUSCups(98.76)).toBeCloseTo(417434.1102543, 1);
+    expect(Volume.CubicMetres.toUSCups(71.3)).toBeCloseTo(301367.4773302, 1);
 });
 
 it('From Cubic Metres to Cubic Feet and back', () => {
@@ -2858,9 +2858,9 @@ it('From Oil Barrels to US Cups and back', () => {
 });
 
 it('Convert known Oil Barrels to US Cups', () => {
-    expect(Volume.OilBarrels.toUSCups(55.0)).toBeCloseTo(36434.5849, 1);
-    expect(Volume.OilBarrels.toUSCups(0.686847)).toBeCloseTo(455.0, 1);
-    expect(Volume.OilBarrels.toUSCups(9.2)).toBeCloseTo(6094.51, 1);
+    expect(Volume.OilBarrels.toUSCups(6.7)).toBeCloseTo(4502.4, 1);
+    expect(Volume.OilBarrels.toUSCups(64.0)).toBeCloseTo(43008.0, 1);
+    expect(Volume.OilBarrels.toUSCups(333.0)).toBeCloseTo(223776.0, 1);
 });
 
 it('From Oil Barrels to Cubic Metres and back', () => {
@@ -4473,9 +4473,9 @@ it('From US Cups to Cubic Metres and back', () => {
 });
 
 it('Convert known US Cups to Cubic Metres', () => {
-    expect(Volume.USCups.toCubicMetres(4555.0)).toBeCloseTo(1.0932, 1);
-    expect(Volume.USCups.toCubicMetres(100900.0)).toBeCloseTo(24.216, 1);
-    expect(Volume.USCups.toCubicMetres(7800.0)).toBeCloseTo(1.872, 1);
+    expect(Volume.USCups.toCubicMetres(9876.0)).toBeCloseTo(2.336545423674, 1);
+    expect(Volume.USCups.toCubicMetres(33300.0)).toBeCloseTo(7.87838827545, 1);
+    expect(Volume.USCups.toCubicMetres(25000.0)).toBeCloseTo(5.9147059125, 1);
 });
 
 it('From US Cups to Cubic Feet and back', () => {
@@ -4490,9 +4490,9 @@ it('From US Cups to Cubic Feet and back', () => {
 });
 
 it('Convert known US Cups to Cubic Feet', () => {
-    expect(Volume.USCups.toCubicFeet(88.0)).toBeCloseTo(0.745846, 1);
-    expect(Volume.USCups.toCubicFeet(471.947)).toBeCloseTo(4.0, 1);
-    expect(Volume.USCups.toCubicFeet(123.0)).toBeCloseTo(1.04249, 1);
+    expect(Volume.USCups.toCubicFeet(670.0)).toBeCloseTo(5.597873263889, 1);
+    expect(Volume.USCups.toCubicFeet(700.0)).toBeCloseTo(5.848524305556, 1);
+    expect(Volume.USCups.toCubicFeet(333.0)).toBeCloseTo(2.7822265625, 1);
 });
 
 it('From US Cups to Cubic Inches and back', () => {
@@ -4507,9 +4507,9 @@ it('From US Cups to Cubic Inches and back', () => {
 });
 
 it('Convert known US Cups to Cubic Inches', () => {
-    expect(Volume.USCups.toCubicInches(6.0)).toBeCloseTo(87.8742, 1);
-    expect(Volume.USCups.toCubicInches(2.3)).toBeCloseTo(33.6851, 1);
-    expect(Volume.USCups.toCubicInches(0.9)).toBeCloseTo(13.1811, 1);
+    expect(Volume.USCups.toCubicInches(1.1)).toBeCloseTo(15.88125, 1);
+    expect(Volume.USCups.toCubicInches(333.0)).toBeCloseTo(4807.6875, 1);
+    expect(Volume.USCups.toCubicInches(64.0)).toBeCloseTo(924.0, 1);
 });
 
 it('From US Cups to Oil Barrels and back', () => {
@@ -4524,9 +4524,9 @@ it('From US Cups to Oil Barrels and back', () => {
 });
 
 it('Convert known US Cups to Oil Barrels', () => {
-    expect(Volume.USCups.toOilBarrels(43721.5)).toBeCloseTo(66.0, 1);
-    expect(Volume.USCups.toOilBarrels(1111.0)).toBeCloseTo(1.677115, 1);
-    expect(Volume.USCups.toOilBarrels(3312.24)).toBeCloseTo(5.0, 1);
+    expect(Volume.USCups.toOilBarrels(3660.0)).toBeCloseTo(5.446428571429, 1);
+    expect(Volume.USCups.toOilBarrels(1999.0)).toBeCloseTo(2.974702380952, 1);
+    expect(Volume.USCups.toOilBarrels(3330.0)).toBeCloseTo(4.955357142857, 1);
 });
 
 it('From US Fluid Ounces to Millilitres and back', () => {

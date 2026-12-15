@@ -21,6 +21,9 @@ export namespace Angle {
 		static toSecondsOfArc(value: number): number {
 			return value * 3600.0;
 		}
+		static toTurns(value: number): number {
+			return value / 360.0;
+		}
 	}
 
 	export class Gradians {
@@ -38,6 +41,9 @@ export namespace Angle {
 		}
 		static toSecondsOfArc(value: number): number {
 			return value * 3240.0;
+		}
+		static toTurns(value: number): number {
+			return value / 400.0;
 		}
 	}
 
@@ -57,6 +63,9 @@ export namespace Angle {
 		static toSecondsOfArc(value: number): number {
 			return value * (3600.0 * 180.0)/(1000.0 * Math.PI);
 		}
+		static toTurns(value: number): number {
+			return value / (2000.0 * Math.PI);
+		}
 	}
 
 	export class MinuteOfArc {
@@ -74,6 +83,9 @@ export namespace Angle {
 		}
 		static toSecondsOfArc(value: number): number {
 			return value * 60.0;
+		}
+		static toTurns(value: number): number {
+			return value / 21600.0;
 		}
 	}
 
@@ -93,6 +105,9 @@ export namespace Angle {
 		static toSecondsOfArc(value: number): number {
 			return value * (3600.0 * 180.0)/Math.PI;
 		}
+		static toTurns(value: number): number {
+			return value / (2.0 * Math.PI);
+		}
 	}
 
 	export class SecondsOfArc {
@@ -110,6 +125,30 @@ export namespace Angle {
 		}
 		static toMinuteOfArc(value: number): number {
 			return value / 60.0;
+		}
+		static toTurns(value: number): number {
+			return value / 1.296e+6;
+		}
+	}
+
+	export class Turns {
+		static toDegrees(value: number): number {
+			return value * 360.0;
+		}
+		static toRadians(value: number): number {
+			return value * 2.0 * Math.PI;
+		}
+		static toGradians(value: number): number {
+			return value * 400.0;
+		}
+		static toMilliradians(value: number): number {
+			return value * 2000.0 * Math.PI;
+		}
+		static toMinuteOfArc(value: number): number {
+			return value * 21600.0;
+		}
+		static toSecondsOfArc(value: number): number {
+			return value * 1.296e+6;
 		}
 	}
 }

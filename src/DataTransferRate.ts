@@ -10,25 +10,31 @@ export namespace DataTransferRate {
 			return value / 1000.0;
 		}
 		static toMegaBitsPerSecond(value: number): number {
-			return value / 1e+6;
+			return value / 1.0e+6;
 		}
 		static toGigaBitsPerSecond(value: number): number {
-			return value / 1e+9;
+			return value / 1.0e+9;
 		}
 		static toTeraBitsPerSecond(value: number): number {
-			return value / 1e+12;
+			return value / 1.0e+12;
+		}
+		static toPetaBitsPerSecond(value: number): number {
+			return value / 1.0e+15;
 		}
 		static toKiloBytesPerSecond(value: number): number {
 			return value / 8000.0;
 		}
 		static toMegaBytesPerSecond(value: number): number {
-			return value / 8e+6;
+			return value / 8.0e+6;
 		}
 		static toGigaBytesPerSecond(value: number): number {
-			return value / 8e+9;
+			return value / 8.0e+9;
 		}
 		static toTeraBytesPerSecond(value: number): number {
-			return value / 8e+12;
+			return value / 8.0e+12;
+		}
+		static toPetaBytesPerSecond(value: number): number {
+			return value / 8.0e+15;
 		}
 		static toKibibitsPerSecond(value: number): number {
 			return value / 1024.0;
@@ -36,20 +42,173 @@ export namespace DataTransferRate {
 		static toMebibitsPerSecond(value: number): number {
 			return value / 1048576.0;
 		}
+		static toGibibitsPerSecond(value: number): number {
+			return value / 1073741824.0;
+		}
+		static toTebibitsPerSecond(value: number): number {
+			return value / 1099511627776.0;
+		}
+		static toPebibitsPerSecond(value: number): number {
+			return value / 1125899906842624.0;
+		}
+		static toKibibytesPerSecond(value: number): number {
+			return value / 8192.0;
+		}
+		static toMebibytesPerSecond(value: number): number {
+			return value / 8388608.0;
+		}
+		static toGibibytesPerSecond(value: number): number {
+			return value / 8589934592.0;
+		}
+		static toTebibytesPerSecond(value: number): number {
+			return value / 8796093022208.0;
+		}
+		static toPebibytesPerSecond(value: number): number {
+			return value / 9007199254740992.0;
+		}
+	}
+
+	export class GibibitsPerSecond {
+		static toBitsPerSecond(value: number): number {
+			return value * 1073741824.0;
+		}
+		static toKiloBitsPerSecond(value: number): number {
+			return value * 1073741.824;
+		}
+		static toMegaBitsPerSecond(value: number): number {
+			return value * 1073.741824;
+		}
+		static toGigaBitsPerSecond(value: number): number {
+			return value * 1.073741824;
+		}
+		static toTeraBitsPerSecond(value: number): number {
+			return value * 0.001073741824;
+		}
+		static toPetaBitsPerSecond(value: number): number {
+			return value * 0.000001073741824;
+		}
+		static toKiloBytesPerSecond(value: number): number {
+			return value * 134217.728;
+		}
+		static toMegaBytesPerSecond(value: number): number {
+			return value * 134.217728;
+		}
+		static toGigaBytesPerSecond(value: number): number {
+			return value * 0.134217728;
+		}
+		static toTeraBytesPerSecond(value: number): number {
+			return value * 0.000134217728;
+		}
+		static toPetaBytesPerSecond(value: number): number {
+			return value * 1.34217728e-7;
+		}
+		static toKibibitsPerSecond(value: number): number {
+			return value * 1048576.0;
+		}
+		static toMebibitsPerSecond(value: number): number {
+			return value * 1024.0;
+		}
+		static toTebibitsPerSecond(value: number): number {
+			return value / 1024.0;
+		}
+		static toPebibitsPerSecond(value: number): number {
+			return value / 1048576.0;
+		}
+		static toKibibytesPerSecond(value: number): number {
+			return value * 131072.0;
+		}
+		static toMebibytesPerSecond(value: number): number {
+			return value * 128.0;
+		}
+		static toGibibytesPerSecond(value: number): number {
+			return value / 8.0;
+		}
+		static toTebibytesPerSecond(value: number): number {
+			return value / 8192.0;
+		}
+		static toPebibytesPerSecond(value: number): number {
+			return value / 8388608.0;
+		}
+	}
+
+	export class GibibytesPerSecond {
+		static toBitsPerSecond(value: number): number {
+			return value * 8589934592.0;
+		}
+		static toKiloBitsPerSecond(value: number): number {
+			return value * 8589934.592;
+		}
+		static toMegaBitsPerSecond(value: number): number {
+			return value * 8589.934592;
+		}
+		static toGigaBitsPerSecond(value: number): number {
+			return value * 8.589934592;
+		}
+		static toTeraBitsPerSecond(value: number): number {
+			return value * 0.008589934592;
+		}
+		static toPetaBitsPerSecond(value: number): number {
+			return value * 0.000008589934592;
+		}
+		static toKiloBytesPerSecond(value: number): number {
+			return value * 1073741.824;
+		}
+		static toMegaBytesPerSecond(value: number): number {
+			return value * 1073.741824;
+		}
+		static toGigaBytesPerSecond(value: number): number {
+			return value * 1.073741824;
+		}
+		static toTeraBytesPerSecond(value: number): number {
+			return value * 0.001073741824;
+		}
+		static toPetaBytesPerSecond(value: number): number {
+			return value * 0.000001073741824;
+		}
+		static toKibibitsPerSecond(value: number): number {
+			return value * 8388608.0;
+		}
+		static toMebibitsPerSecond(value: number): number {
+			return value * 8192.0;
+		}
+		static toGibibitsPerSecond(value: number): number {
+			return value * 8.0;
+		}
+		static toTebibitsPerSecond(value: number): number {
+			return value / 128.0;
+		}
+		static toPebibitsPerSecond(value: number): number {
+			return value / 131072.0;
+		}
+		static toKibibytesPerSecond(value: number): number {
+			return value * 1048576.0;
+		}
+		static toMebibytesPerSecond(value: number): number {
+			return value * 1024.0;
+		}
+		static toTebibytesPerSecond(value: number): number {
+			return value / 1024.0;
+		}
+		static toPebibytesPerSecond(value: number): number {
+			return value / 1048576.0;
+		}
 	}
 
 	export class GigaBitsPerSecond {
 		static toBitsPerSecond(value: number): number {
-			return value * 1e+9;
+			return value * 1.0e+9;
 		}
 		static toKiloBitsPerSecond(value: number): number {
-			return value * 1e+6;
+			return value * 1.0e+6;
 		}
 		static toMegaBitsPerSecond(value: number): number {
 			return value * 1000.0;
 		}
 		static toTeraBitsPerSecond(value: number): number {
 			return value / 1000.0;
+		}
+		static toPetaBitsPerSecond(value: number): number {
+			return value / 1.0e+6;
 		}
 		static toKiloBytesPerSecond(value: number): number {
 			return value * 125000.0;
@@ -63,20 +222,47 @@ export namespace DataTransferRate {
 		static toTeraBytesPerSecond(value: number): number {
 			return value / 8000.0;
 		}
+		static toPetaBytesPerSecond(value: number): number {
+			return value / 8.0e+6;
+		}
 		static toKibibitsPerSecond(value: number): number {
 			return value * 976562.5;
 		}
 		static toMebibitsPerSecond(value: number): number {
-			return value * 953.67431640625;
+			return value / 0.001048576;
+		}
+		static toGibibitsPerSecond(value: number): number {
+			return value / 1.073741824;
+		}
+		static toTebibitsPerSecond(value: number): number {
+			return value / 1099.511627776;
+		}
+		static toPebibitsPerSecond(value: number): number {
+			return value / 1125899.906842624;
+		}
+		static toKibibytesPerSecond(value: number): number {
+			return value / 0.000008192;
+		}
+		static toMebibytesPerSecond(value: number): number {
+			return value / 0.008388608;
+		}
+		static toGibibytesPerSecond(value: number): number {
+			return value / 8.589934592;
+		}
+		static toTebibytesPerSecond(value: number): number {
+			return value / 8796.093022208;
+		}
+		static toPebibytesPerSecond(value: number): number {
+			return value / 9007199.254740992;
 		}
 	}
 
 	export class GigaBytesPerSecond {
 		static toBitsPerSecond(value: number): number {
-			return value * 8e+9;
+			return value * 8.0e+9;
 		}
 		static toKiloBitsPerSecond(value: number): number {
-			return value * 8e+6;
+			return value * 8.0e+6;
 		}
 		static toMegaBitsPerSecond(value: number): number {
 			return value * 8000.0;
@@ -87,8 +273,11 @@ export namespace DataTransferRate {
 		static toTeraBitsPerSecond(value: number): number {
 			return value / 125.0;
 		}
+		static toPetaBitsPerSecond(value: number): number {
+			return value / 125000.0;
+		}
 		static toKiloBytesPerSecond(value: number): number {
-			return value * 1e+6;
+			return value * 1.0e+6;
 		}
 		static toMegaBytesPerSecond(value: number): number {
 			return value * 1000.0;
@@ -96,11 +285,38 @@ export namespace DataTransferRate {
 		static toTeraBytesPerSecond(value: number): number {
 			return value / 1000.0;
 		}
+		static toPetaBytesPerSecond(value: number): number {
+			return value / 1.0e+6;
+		}
 		static toKibibitsPerSecond(value: number): number {
 			return value * 7812500.0;
 		}
 		static toMebibitsPerSecond(value: number): number {
-			return value * 7629.39;
+			return value / 0.000131072;
+		}
+		static toGibibitsPerSecond(value: number): number {
+			return value / 0.134217728;
+		}
+		static toTebibitsPerSecond(value: number): number {
+			return value / 137.438953472;
+		}
+		static toPebibitsPerSecond(value: number): number {
+			return value / 140737.488355328;
+		}
+		static toKibibytesPerSecond(value: number): number {
+			return value / 0.000001024;
+		}
+		static toMebibytesPerSecond(value: number): number {
+			return value / 0.001048576;
+		}
+		static toGibibytesPerSecond(value: number): number {
+			return value / 1.073741824;
+		}
+		static toTebibytesPerSecond(value: number): number {
+			return value / 1099.511627776;
+		}
+		static toPebibytesPerSecond(value: number): number {
+			return value / 1125899.906842624;
 		}
 	}
 
@@ -112,13 +328,16 @@ export namespace DataTransferRate {
 			return value * 1.024;
 		}
 		static toMegaBitsPerSecond(value: number): number {
-			return value / 976.563;
+			return value * 0.001024;
 		}
 		static toGigaBitsPerSecond(value: number): number {
 			return value / 976562.5;
 		}
 		static toTeraBitsPerSecond(value: number): number {
 			return value / 976562500.0;
+		}
+		static toPetaBitsPerSecond(value: number): number {
+			return value / 976562500000.0;
 		}
 		static toKiloBytesPerSecond(value: number): number {
 			return value / 7.8125;
@@ -132,8 +351,98 @@ export namespace DataTransferRate {
 		static toTeraBytesPerSecond(value: number): number {
 			return value / 7812500000.0;
 		}
+		static toPetaBytesPerSecond(value: number): number {
+			return value / 7812500000000.0;
+		}
 		static toMebibitsPerSecond(value: number): number {
 			return value / 1024.0;
+		}
+		static toGibibitsPerSecond(value: number): number {
+			return value / 1048576.0;
+		}
+		static toTebibitsPerSecond(value: number): number {
+			return value / 1073741824.0;
+		}
+		static toPebibitsPerSecond(value: number): number {
+			return value / 1099511627776.0;
+		}
+		static toKibibytesPerSecond(value: number): number {
+			return value / 8.0;
+		}
+		static toMebibytesPerSecond(value: number): number {
+			return value / 8192.0;
+		}
+		static toGibibytesPerSecond(value: number): number {
+			return value / 8388608.0;
+		}
+		static toTebibytesPerSecond(value: number): number {
+			return value / 8589934592.0;
+		}
+		static toPebibytesPerSecond(value: number): number {
+			return value / 8796093022208.0;
+		}
+	}
+
+	export class KibibytesPerSecond {
+		static toBitsPerSecond(value: number): number {
+			return value * 8192.0;
+		}
+		static toKiloBitsPerSecond(value: number): number {
+			return value * 8.192;
+		}
+		static toMegaBitsPerSecond(value: number): number {
+			return value * 0.008192;
+		}
+		static toGigaBitsPerSecond(value: number): number {
+			return value * 0.000008192;
+		}
+		static toTeraBitsPerSecond(value: number): number {
+			return value * 8.192e-9;
+		}
+		static toPetaBitsPerSecond(value: number): number {
+			return value / 122070312500.0;
+		}
+		static toKiloBytesPerSecond(value: number): number {
+			return value * 1.024;
+		}
+		static toMegaBytesPerSecond(value: number): number {
+			return value * 0.001024;
+		}
+		static toGigaBytesPerSecond(value: number): number {
+			return value * 0.000001024;
+		}
+		static toTeraBytesPerSecond(value: number): number {
+			return value / 976562500.0;
+		}
+		static toPetaBytesPerSecond(value: number): number {
+			return value / 976562500000.0;
+		}
+		static toKibibitsPerSecond(value: number): number {
+			return value * 8.0;
+		}
+		static toMebibitsPerSecond(value: number): number {
+			return value / 128.0;
+		}
+		static toGibibitsPerSecond(value: number): number {
+			return value / 131072.0;
+		}
+		static toTebibitsPerSecond(value: number): number {
+			return value / 134217728.0;
+		}
+		static toPebibitsPerSecond(value: number): number {
+			return value / 137438953472.0;
+		}
+		static toMebibytesPerSecond(value: number): number {
+			return value / 1024.0;
+		}
+		static toGibibytesPerSecond(value: number): number {
+			return value / 1048576.0;
+		}
+		static toTebibytesPerSecond(value: number): number {
+			return value / 1073741824.0;
+		}
+		static toPebibytesPerSecond(value: number): number {
+			return value / 1099511627776.0;
 		}
 	}
 
@@ -145,10 +454,13 @@ export namespace DataTransferRate {
 			return value / 1000.0;
 		}
 		static toGigaBitsPerSecond(value: number): number {
-			return value / 1e+6;
+			return value / 1.0e+6;
 		}
 		static toTeraBitsPerSecond(value: number): number {
-			return value / 1e+9;
+			return value / 1.0e+9;
+		}
+		static toPetaBitsPerSecond(value: number): number {
+			return value / 1.0e+12;
 		}
 		static toKiloBytesPerSecond(value: number): number {
 			return value / 8.0;
@@ -157,16 +469,43 @@ export namespace DataTransferRate {
 			return value / 8000.0;
 		}
 		static toGigaBytesPerSecond(value: number): number {
-			return value / 8e+6;
+			return value / 8.0e+6;
 		}
 		static toTeraBytesPerSecond(value: number): number {
-			return value / 8e+9;
+			return value / 8.0e+9;
+		}
+		static toPetaBytesPerSecond(value: number): number {
+			return value / 8.0e+12;
 		}
 		static toKibibitsPerSecond(value: number): number {
 			return value / 1.024;
 		}
 		static toMebibitsPerSecond(value: number): number {
-			return value / 1048.58;
+			return value / 1048.576;
+		}
+		static toGibibitsPerSecond(value: number): number {
+			return value / 1073741.824;
+		}
+		static toTebibitsPerSecond(value: number): number {
+			return value / 1099511627.776;
+		}
+		static toPebibitsPerSecond(value: number): number {
+			return value / 1125899906842.624;
+		}
+		static toKibibytesPerSecond(value: number): number {
+			return value / 8.192;
+		}
+		static toMebibytesPerSecond(value: number): number {
+			return value / 8388.608;
+		}
+		static toGibibytesPerSecond(value: number): number {
+			return value / 8589934.592;
+		}
+		static toTebibytesPerSecond(value: number): number {
+			return value / 8796093022.208;
+		}
+		static toPebibytesPerSecond(value: number): number {
+			return value / 9007199254740.992;
 		}
 	}
 
@@ -186,20 +525,50 @@ export namespace DataTransferRate {
 		static toTeraBitsPerSecond(value: number): number {
 			return value / 1.25e+8;
 		}
+		static toPetaBitsPerSecond(value: number): number {
+			return value / 1.25e+11;
+		}
 		static toMegaBytesPerSecond(value: number): number {
 			return value / 1000.0;
 		}
 		static toGigaBytesPerSecond(value: number): number {
-			return value / 1e+6;
+			return value / 1.0e+6;
 		}
 		static toTeraBytesPerSecond(value: number): number {
-			return value / 1e+9;
+			return value / 1.0e+9;
+		}
+		static toPetaBytesPerSecond(value: number): number {
+			return value / 1.0e+12;
 		}
 		static toKibibitsPerSecond(value: number): number {
 			return value * 7.8125;
 		}
 		static toMebibitsPerSecond(value: number): number {
-			return value * 0.00762939;
+			return value / 131.072;
+		}
+		static toGibibitsPerSecond(value: number): number {
+			return value / 134217.728;
+		}
+		static toTebibitsPerSecond(value: number): number {
+			return value / 137438953.472;
+		}
+		static toPebibitsPerSecond(value: number): number {
+			return value / 140737488355.328;
+		}
+		static toKibibytesPerSecond(value: number): number {
+			return value / 1.024;
+		}
+		static toMebibytesPerSecond(value: number): number {
+			return value / 1048.576;
+		}
+		static toGibibytesPerSecond(value: number): number {
+			return value / 1073741.824;
+		}
+		static toTebibytesPerSecond(value: number): number {
+			return value / 1099511627.776;
+		}
+		static toPebibytesPerSecond(value: number): number {
+			return value / 1125899906842.624;
 		}
 	}
 
@@ -208,37 +577,130 @@ export namespace DataTransferRate {
 			return value * 1048576.0;
 		}
 		static toKiloBitsPerSecond(value: number): number {
-			return value * 1048.58;
+			return value * 1048.576;
 		}
 		static toMegaBitsPerSecond(value: number): number {
-			return value * 1.04858;
+			return value * 1.048576;
 		}
 		static toGigaBitsPerSecond(value: number): number {
-			return value / 953.67431640625;
+			return value * 0.001048576;
 		}
 		static toTeraBitsPerSecond(value: number): number {
-			return value / 953674.0;
+			return value * 0.000001048576;
+		}
+		static toPetaBitsPerSecond(value: number): number {
+			return value * 1.048576e-9;
 		}
 		static toKiloBytesPerSecond(value: number): number {
-			return value / 0.00762939;
+			return value * 131.072;
 		}
 		static toMegaBytesPerSecond(value: number): number {
-			return value / 7.62939;
+			return value * 0.131072;
 		}
 		static toGigaBytesPerSecond(value: number): number {
-			return value / 7629.39;
+			return value * 0.000131072;
 		}
 		static toTeraBytesPerSecond(value: number): number {
-			return value * 0.000000131072;
+			return value * 1.31072e-7;
+		}
+		static toPetaBytesPerSecond(value: number): number {
+			return value * 1.31072e-10;
 		}
 		static toKibibitsPerSecond(value: number): number {
 			return value * 1024.0;
+		}
+		static toGibibitsPerSecond(value: number): number {
+			return value / 1024.0;
+		}
+		static toTebibitsPerSecond(value: number): number {
+			return value / 1048576.0;
+		}
+		static toPebibitsPerSecond(value: number): number {
+			return value / 1073741824.0;
+		}
+		static toKibibytesPerSecond(value: number): number {
+			return value * 128.0;
+		}
+		static toMebibytesPerSecond(value: number): number {
+			return value / 8.0;
+		}
+		static toGibibytesPerSecond(value: number): number {
+			return value / 8192.0;
+		}
+		static toTebibytesPerSecond(value: number): number {
+			return value / 8388608.0;
+		}
+		static toPebibytesPerSecond(value: number): number {
+			return value / 8589934592.0;
+		}
+	}
+
+	export class MebibytesPerSecond {
+		static toBitsPerSecond(value: number): number {
+			return value * 8388608.0;
+		}
+		static toKiloBitsPerSecond(value: number): number {
+			return value * 8388.608;
+		}
+		static toMegaBitsPerSecond(value: number): number {
+			return value * 8.388608;
+		}
+		static toGigaBitsPerSecond(value: number): number {
+			return value * 0.008388608;
+		}
+		static toTeraBitsPerSecond(value: number): number {
+			return value * 0.000008388608;
+		}
+		static toPetaBitsPerSecond(value: number): number {
+			return value * 8.388608e-9;
+		}
+		static toKiloBytesPerSecond(value: number): number {
+			return value * 1048.576;
+		}
+		static toMegaBytesPerSecond(value: number): number {
+			return value * 1.048576;
+		}
+		static toGigaBytesPerSecond(value: number): number {
+			return value * 0.001048576;
+		}
+		static toTeraBytesPerSecond(value: number): number {
+			return value * 0.000001048576;
+		}
+		static toPetaBytesPerSecond(value: number): number {
+			return value * 1.048576e-9;
+		}
+		static toKibibitsPerSecond(value: number): number {
+			return value * 8192.0;
+		}
+		static toMebibitsPerSecond(value: number): number {
+			return value * 8.0;
+		}
+		static toGibibitsPerSecond(value: number): number {
+			return value / 128.0;
+		}
+		static toTebibitsPerSecond(value: number): number {
+			return value / 131072.0;
+		}
+		static toPebibitsPerSecond(value: number): number {
+			return value / 134217728.0;
+		}
+		static toKibibytesPerSecond(value: number): number {
+			return value * 1024.0;
+		}
+		static toGibibytesPerSecond(value: number): number {
+			return value / 1024.0;
+		}
+		static toTebibytesPerSecond(value: number): number {
+			return value / 1048576.0;
+		}
+		static toPebibytesPerSecond(value: number): number {
+			return value / 1073741824.0;
 		}
 	}
 
 	export class MegaBitsPerSecond {
 		static toBitsPerSecond(value: number): number {
-			return value * 1e+6;
+			return value * 1.0e+6;
 		}
 		static toKiloBitsPerSecond(value: number): number {
 			return value * 1000.0;
@@ -247,7 +709,10 @@ export namespace DataTransferRate {
 			return value / 1000.0;
 		}
 		static toTeraBitsPerSecond(value: number): number {
-			return value / 1e+6;
+			return value / 1.0e+6;
+		}
+		static toPetaBitsPerSecond(value: number): number {
+			return value / 1.0e+9;
 		}
 		static toKiloBytesPerSecond(value: number): number {
 			return value * 125.0;
@@ -259,19 +724,46 @@ export namespace DataTransferRate {
 			return value / 8000.0;
 		}
 		static toTeraBytesPerSecond(value: number): number {
-			return value / 8e+6;
+			return value / 8.0e+6;
+		}
+		static toPetaBytesPerSecond(value: number): number {
+			return value / 8.0e+9;
 		}
 		static toKibibitsPerSecond(value: number): number {
-			return value * 976.563;
+			return value / 0.001024;
 		}
 		static toMebibitsPerSecond(value: number): number {
-			return value / 1.04858;
+			return value / 1.048576;
+		}
+		static toGibibitsPerSecond(value: number): number {
+			return value / 1073.741824;
+		}
+		static toTebibitsPerSecond(value: number): number {
+			return value / 1099511.627776;
+		}
+		static toPebibitsPerSecond(value: number): number {
+			return value / 1125899906.842624;
+		}
+		static toKibibytesPerSecond(value: number): number {
+			return value / 0.008192;
+		}
+		static toMebibytesPerSecond(value: number): number {
+			return value / 8.388608;
+		}
+		static toGibibytesPerSecond(value: number): number {
+			return value / 8589.934592;
+		}
+		static toTebibytesPerSecond(value: number): number {
+			return value / 8796093.022208;
+		}
+		static toPebibytesPerSecond(value: number): number {
+			return value / 9007199254.740992;
 		}
 	}
 
 	export class MegaBytesPerSecond {
 		static toBitsPerSecond(value: number): number {
-			return value * 8e+6;
+			return value * 8.0e+6;
 		}
 		static toKiloBitsPerSecond(value: number): number {
 			return value * 8000.0;
@@ -285,6 +777,9 @@ export namespace DataTransferRate {
 		static toTeraBitsPerSecond(value: number): number {
 			return value / 125000.0;
 		}
+		static toPetaBitsPerSecond(value: number): number {
+			return value / 1.25e+8;
+		}
 		static toKiloBytesPerSecond(value: number): number {
 			return value * 1000.0;
 		}
@@ -292,28 +787,436 @@ export namespace DataTransferRate {
 			return value / 1000.0;
 		}
 		static toTeraBytesPerSecond(value: number): number {
-			return value / 1e+6;
+			return value / 1.0e+6;
+		}
+		static toPetaBytesPerSecond(value: number): number {
+			return value / 1.0e+9;
 		}
 		static toKibibitsPerSecond(value: number): number {
 			return value * 7812.5;
 		}
 		static toMebibitsPerSecond(value: number): number {
-			return value * 7.62939;
+			return value / 0.131072;
+		}
+		static toGibibitsPerSecond(value: number): number {
+			return value / 134.217728;
+		}
+		static toTebibitsPerSecond(value: number): number {
+			return value / 137438.953472;
+		}
+		static toPebibitsPerSecond(value: number): number {
+			return value / 140737488.355328;
+		}
+		static toKibibytesPerSecond(value: number): number {
+			return value / 0.001024;
+		}
+		static toMebibytesPerSecond(value: number): number {
+			return value / 1.048576;
+		}
+		static toGibibytesPerSecond(value: number): number {
+			return value / 1073.741824;
+		}
+		static toTebibytesPerSecond(value: number): number {
+			return value / 1099511.627776;
+		}
+		static toPebibytesPerSecond(value: number): number {
+			return value / 1125899906.842624;
+		}
+	}
+
+	export class PebibitsPerSecond {
+		static toBitsPerSecond(value: number): number {
+			return value * 1125899906842624.0;
+		}
+		static toKiloBitsPerSecond(value: number): number {
+			return value * 1125899906842.624;
+		}
+		static toMegaBitsPerSecond(value: number): number {
+			return value * 1125899906.842624;
+		}
+		static toGigaBitsPerSecond(value: number): number {
+			return value * 1125899.906842624;
+		}
+		static toTeraBitsPerSecond(value: number): number {
+			return value * 1125.899906842624;
+		}
+		static toPetaBitsPerSecond(value: number): number {
+			return value * 1.125899906842624;
+		}
+		static toKiloBytesPerSecond(value: number): number {
+			return value * 140737488355.328;
+		}
+		static toMegaBytesPerSecond(value: number): number {
+			return value * 140737488.355328;
+		}
+		static toGigaBytesPerSecond(value: number): number {
+			return value * 140737.488355328;
+		}
+		static toTeraBytesPerSecond(value: number): number {
+			return value * 140.737488355328;
+		}
+		static toPetaBytesPerSecond(value: number): number {
+			return value * 0.140737488355328;
+		}
+		static toKibibitsPerSecond(value: number): number {
+			return value * 1099511627776.0;
+		}
+		static toMebibitsPerSecond(value: number): number {
+			return value * 1073741824.0;
+		}
+		static toGibibitsPerSecond(value: number): number {
+			return value * 1048576.0;
+		}
+		static toTebibitsPerSecond(value: number): number {
+			return value * 1024.0;
+		}
+		static toKibibytesPerSecond(value: number): number {
+			return value * 137438953472.0;
+		}
+		static toMebibytesPerSecond(value: number): number {
+			return value * 134217728.0;
+		}
+		static toGibibytesPerSecond(value: number): number {
+			return value * 131072.0;
+		}
+		static toTebibytesPerSecond(value: number): number {
+			return value * 128.0;
+		}
+		static toPebibytesPerSecond(value: number): number {
+			return value / 8.0;
+		}
+	}
+
+	export class PebibytesPerSecond {
+		static toBitsPerSecond(value: number): number {
+			return value * 9007199254740992.0;
+		}
+		static toKiloBitsPerSecond(value: number): number {
+			return value * 9007199254740.992;
+		}
+		static toMegaBitsPerSecond(value: number): number {
+			return value * 9007199254.740992;
+		}
+		static toGigaBitsPerSecond(value: number): number {
+			return value * 9007199.254740992;
+		}
+		static toTeraBitsPerSecond(value: number): number {
+			return value * 9007.199254740992;
+		}
+		static toPetaBitsPerSecond(value: number): number {
+			return value * 9.007199254740992;
+		}
+		static toKiloBytesPerSecond(value: number): number {
+			return value * 1125899906842.624;
+		}
+		static toMegaBytesPerSecond(value: number): number {
+			return value * 1125899906.842624;
+		}
+		static toGigaBytesPerSecond(value: number): number {
+			return value * 1125899.906842624;
+		}
+		static toTeraBytesPerSecond(value: number): number {
+			return value * 1125.899906842624;
+		}
+		static toPetaBytesPerSecond(value: number): number {
+			return value * 1.125899906842624;
+		}
+		static toKibibitsPerSecond(value: number): number {
+			return value * 8796093022208.0;
+		}
+		static toMebibitsPerSecond(value: number): number {
+			return value * 8589934592.0;
+		}
+		static toGibibitsPerSecond(value: number): number {
+			return value * 8388608.0;
+		}
+		static toTebibitsPerSecond(value: number): number {
+			return value * 8192.0;
+		}
+		static toPebibitsPerSecond(value: number): number {
+			return value * 8.0;
+		}
+		static toKibibytesPerSecond(value: number): number {
+			return value * 1099511627776.0;
+		}
+		static toMebibytesPerSecond(value: number): number {
+			return value * 1073741824.0;
+		}
+		static toGibibytesPerSecond(value: number): number {
+			return value * 1048576.0;
+		}
+		static toTebibytesPerSecond(value: number): number {
+			return value * 1024.0;
+		}
+	}
+
+	export class PetaBitsPerSecond {
+		static toBitsPerSecond(value: number): number {
+			return value * 1.0e+15;
+		}
+		static toKiloBitsPerSecond(value: number): number {
+			return value * 1.0e+12;
+		}
+		static toMegaBitsPerSecond(value: number): number {
+			return value * 1.0e+9;
+		}
+		static toGigaBitsPerSecond(value: number): number {
+			return value * 1.0e+6;
+		}
+		static toTeraBitsPerSecond(value: number): number {
+			return value * 1000.0;
+		}
+		static toKiloBytesPerSecond(value: number): number {
+			return value * 1.25e+11;
+		}
+		static toMegaBytesPerSecond(value: number): number {
+			return value * 1.25e+8;
+		}
+		static toGigaBytesPerSecond(value: number): number {
+			return value * 125000.0;
+		}
+		static toTeraBytesPerSecond(value: number): number {
+			return value * 125.0;
+		}
+		static toPetaBytesPerSecond(value: number): number {
+			return value / 8.0;
+		}
+		static toKibibitsPerSecond(value: number): number {
+			return value * 976562500000.0;
+		}
+		static toMebibitsPerSecond(value: number): number {
+			return value / 1.048576e-9;
+		}
+		static toGibibitsPerSecond(value: number): number {
+			return value / 0.000001073741824;
+		}
+		static toTebibitsPerSecond(value: number): number {
+			return value / 0.001099511627776;
+		}
+		static toPebibitsPerSecond(value: number): number {
+			return value / 1.125899906842624;
+		}
+		static toKibibytesPerSecond(value: number): number {
+			return value * 122070312500.0;
+		}
+		static toMebibytesPerSecond(value: number): number {
+			return value / 8.388608e-9;
+		}
+		static toGibibytesPerSecond(value: number): number {
+			return value / 0.000008589934592;
+		}
+		static toTebibytesPerSecond(value: number): number {
+			return value / 0.008796093022208;
+		}
+		static toPebibytesPerSecond(value: number): number {
+			return value / 9.007199254740992;
+		}
+	}
+
+	export class PetaBytesPerSecond {
+		static toBitsPerSecond(value: number): number {
+			return value * 8.0e+15;
+		}
+		static toKiloBitsPerSecond(value: number): number {
+			return value * 8.0e+12;
+		}
+		static toMegaBitsPerSecond(value: number): number {
+			return value * 8.0e+9;
+		}
+		static toGigaBitsPerSecond(value: number): number {
+			return value * 8.0e+6;
+		}
+		static toTeraBitsPerSecond(value: number): number {
+			return value * 8000.0;
+		}
+		static toPetaBitsPerSecond(value: number): number {
+			return value * 8.0;
+		}
+		static toKiloBytesPerSecond(value: number): number {
+			return value * 1.0e+12;
+		}
+		static toMegaBytesPerSecond(value: number): number {
+			return value * 1.0e+9;
+		}
+		static toGigaBytesPerSecond(value: number): number {
+			return value * 1.0e+6;
+		}
+		static toTeraBytesPerSecond(value: number): number {
+			return value * 1000.0;
+		}
+		static toKibibitsPerSecond(value: number): number {
+			return value * 7812500000000.0;
+		}
+		static toMebibitsPerSecond(value: number): number {
+			return value / 1.31072e-10;
+		}
+		static toGibibitsPerSecond(value: number): number {
+			return value / 1.34217728e-7;
+		}
+		static toTebibitsPerSecond(value: number): number {
+			return value / 0.000137438953472;
+		}
+		static toPebibitsPerSecond(value: number): number {
+			return value / 0.140737488355328;
+		}
+		static toKibibytesPerSecond(value: number): number {
+			return value * 976562500000.0;
+		}
+		static toMebibytesPerSecond(value: number): number {
+			return value / 1.048576e-9;
+		}
+		static toGibibytesPerSecond(value: number): number {
+			return value / 0.000001073741824;
+		}
+		static toTebibytesPerSecond(value: number): number {
+			return value / 0.001099511627776;
+		}
+		static toPebibytesPerSecond(value: number): number {
+			return value / 1.125899906842624;
+		}
+	}
+
+	export class TebibitsPerSecond {
+		static toBitsPerSecond(value: number): number {
+			return value * 1099511627776.0;
+		}
+		static toKiloBitsPerSecond(value: number): number {
+			return value * 1099511627.776;
+		}
+		static toMegaBitsPerSecond(value: number): number {
+			return value * 1099511.627776;
+		}
+		static toGigaBitsPerSecond(value: number): number {
+			return value * 1099.511627776;
+		}
+		static toTeraBitsPerSecond(value: number): number {
+			return value * 1.099511627776;
+		}
+		static toPetaBitsPerSecond(value: number): number {
+			return value * 0.001099511627776;
+		}
+		static toKiloBytesPerSecond(value: number): number {
+			return value * 137438953.472;
+		}
+		static toMegaBytesPerSecond(value: number): number {
+			return value * 137438.953472;
+		}
+		static toGigaBytesPerSecond(value: number): number {
+			return value * 137.438953472;
+		}
+		static toTeraBytesPerSecond(value: number): number {
+			return value * 0.137438953472;
+		}
+		static toPetaBytesPerSecond(value: number): number {
+			return value * 0.000137438953472;
+		}
+		static toKibibitsPerSecond(value: number): number {
+			return value * 1073741824.0;
+		}
+		static toMebibitsPerSecond(value: number): number {
+			return value * 1048576.0;
+		}
+		static toGibibitsPerSecond(value: number): number {
+			return value * 1024.0;
+		}
+		static toPebibitsPerSecond(value: number): number {
+			return value / 1024.0;
+		}
+		static toKibibytesPerSecond(value: number): number {
+			return value * 134217728.0;
+		}
+		static toMebibytesPerSecond(value: number): number {
+			return value * 131072.0;
+		}
+		static toGibibytesPerSecond(value: number): number {
+			return value * 128.0;
+		}
+		static toTebibytesPerSecond(value: number): number {
+			return value / 8.0;
+		}
+		static toPebibytesPerSecond(value: number): number {
+			return value / 8192.0;
+		}
+	}
+
+	export class TebibytesPerSecond {
+		static toBitsPerSecond(value: number): number {
+			return value * 8796093022208.0;
+		}
+		static toKiloBitsPerSecond(value: number): number {
+			return value * 8796093022.208;
+		}
+		static toMegaBitsPerSecond(value: number): number {
+			return value * 8796093.022208;
+		}
+		static toGigaBitsPerSecond(value: number): number {
+			return value * 8796.093022208;
+		}
+		static toTeraBitsPerSecond(value: number): number {
+			return value * 8.796093022208;
+		}
+		static toPetaBitsPerSecond(value: number): number {
+			return value * 0.008796093022208;
+		}
+		static toKiloBytesPerSecond(value: number): number {
+			return value * 1099511627.776;
+		}
+		static toMegaBytesPerSecond(value: number): number {
+			return value * 1099511.627776;
+		}
+		static toGigaBytesPerSecond(value: number): number {
+			return value * 1099.511627776;
+		}
+		static toTeraBytesPerSecond(value: number): number {
+			return value * 1.099511627776;
+		}
+		static toPetaBytesPerSecond(value: number): number {
+			return value * 0.001099511627776;
+		}
+		static toKibibitsPerSecond(value: number): number {
+			return value * 8589934592.0;
+		}
+		static toMebibitsPerSecond(value: number): number {
+			return value * 8388608.0;
+		}
+		static toGibibitsPerSecond(value: number): number {
+			return value * 8192.0;
+		}
+		static toTebibitsPerSecond(value: number): number {
+			return value * 8.0;
+		}
+		static toPebibitsPerSecond(value: number): number {
+			return value / 128.0;
+		}
+		static toKibibytesPerSecond(value: number): number {
+			return value * 1073741824.0;
+		}
+		static toMebibytesPerSecond(value: number): number {
+			return value * 1048576.0;
+		}
+		static toGibibytesPerSecond(value: number): number {
+			return value * 1024.0;
+		}
+		static toPebibytesPerSecond(value: number): number {
+			return value / 1024.0;
 		}
 	}
 
 	export class TeraBitsPerSecond {
 		static toBitsPerSecond(value: number): number {
-			return value * 1e+12;
+			return value * 1.0e+12;
 		}
 		static toKiloBitsPerSecond(value: number): number {
-			return value * 1e+9;
+			return value * 1.0e+9;
 		}
 		static toMegaBitsPerSecond(value: number): number {
-			return value * 1e+6;
+			return value * 1.0e+6;
 		}
 		static toGigaBitsPerSecond(value: number): number {
 			return value * 1000.0;
+		}
+		static toPetaBitsPerSecond(value: number): number {
+			return value / 1000.0;
 		}
 		static toKiloBytesPerSecond(value: number): number {
 			return value * 1.25e+8;
@@ -327,23 +1230,50 @@ export namespace DataTransferRate {
 		static toTeraBytesPerSecond(value: number): number {
 			return value / 8.0;
 		}
+		static toPetaBytesPerSecond(value: number): number {
+			return value / 8000.0;
+		}
 		static toKibibitsPerSecond(value: number): number {
 			return value * 976562500.0;
 		}
 		static toMebibitsPerSecond(value: number): number {
-			return value * 953674.0;
+			return value / 0.000001048576;
+		}
+		static toGibibitsPerSecond(value: number): number {
+			return value / 0.001073741824;
+		}
+		static toTebibitsPerSecond(value: number): number {
+			return value / 1.099511627776;
+		}
+		static toPebibitsPerSecond(value: number): number {
+			return value / 1125.899906842624;
+		}
+		static toKibibytesPerSecond(value: number): number {
+			return value / 8.192e-9;
+		}
+		static toMebibytesPerSecond(value: number): number {
+			return value / 0.000008388608;
+		}
+		static toGibibytesPerSecond(value: number): number {
+			return value / 0.008589934592;
+		}
+		static toTebibytesPerSecond(value: number): number {
+			return value / 8.796093022208;
+		}
+		static toPebibytesPerSecond(value: number): number {
+			return value / 9007.199254740992;
 		}
 	}
 
 	export class TeraBytesPerSecond {
 		static toBitsPerSecond(value: number): number {
-			return value * 8e+12;
+			return value * 8.0e+12;
 		}
 		static toKiloBitsPerSecond(value: number): number {
-			return value * 8e+9;
+			return value * 8.0e+9;
 		}
 		static toMegaBitsPerSecond(value: number): number {
-			return value * 8e+6;
+			return value * 8.0e+6;
 		}
 		static toGigaBitsPerSecond(value: number): number {
 			return value * 8000.0;
@@ -351,20 +1281,50 @@ export namespace DataTransferRate {
 		static toTeraBitsPerSecond(value: number): number {
 			return value * 8.0;
 		}
+		static toPetaBitsPerSecond(value: number): number {
+			return value / 125.0;
+		}
 		static toKiloBytesPerSecond(value: number): number {
-			return value * 1e+9;
+			return value * 1.0e+9;
 		}
 		static toMegaBytesPerSecond(value: number): number {
-			return value * 1e+6;
+			return value * 1.0e+6;
 		}
 		static toGigaBytesPerSecond(value: number): number {
 			return value * 1000.0;
+		}
+		static toPetaBytesPerSecond(value: number): number {
+			return value / 1000.0;
 		}
 		static toKibibitsPerSecond(value: number): number {
 			return value * 7812500000.0;
 		}
 		static toMebibitsPerSecond(value: number): number {
-			return value / 0.000000131072;
+			return value / 1.31072e-7;
+		}
+		static toGibibitsPerSecond(value: number): number {
+			return value / 0.000134217728;
+		}
+		static toTebibitsPerSecond(value: number): number {
+			return value / 0.137438953472;
+		}
+		static toPebibitsPerSecond(value: number): number {
+			return value / 140.737488355328;
+		}
+		static toKibibytesPerSecond(value: number): number {
+			return value * 976562500.0;
+		}
+		static toMebibytesPerSecond(value: number): number {
+			return value / 0.000001048576;
+		}
+		static toGibibytesPerSecond(value: number): number {
+			return value / 0.001073741824;
+		}
+		static toTebibytesPerSecond(value: number): number {
+			return value / 1.099511627776;
+		}
+		static toPebibytesPerSecond(value: number): number {
+			return value / 1125.899906842624;
 		}
 	}
 }

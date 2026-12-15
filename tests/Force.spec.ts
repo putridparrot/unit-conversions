@@ -58,6 +58,40 @@ it('Convert known Dynes to Kilogram-force', () => {
     expect(Force.Dynes.toKilogramforce(987654321.0)).toBeCloseTo(1007.12712394, 1);
 });
 
+it('From Dynes to Pounds Force and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = Force.Dynes.toPoundsForce(value)
+            const convertBack = Force.PoundsForce.toDynes(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Dynes to Pounds Force', () => {
+    expect(Force.Dynes.toPoundsForce(812500.0)).toBeCloseTo(1.826572662685, 1);
+    expect(Force.Dynes.toPoundsForce(4219500.0)).toBeCloseTo(9.485813354092, 1);
+    expect(Force.Dynes.toPoundsForce(1.1e+6)).toBeCloseTo(2.472898374097, 1);
+});
+
+it('From Dynes to Kilonewtons and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = Force.Dynes.toKilonewtons(value)
+            const convertBack = Force.Kilonewtons.toDynes(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Dynes to Kilonewtons', () => {
+    expect(Force.Dynes.toKilonewtons(6.7e+8)).toBeCloseTo(6.7, 1);
+    expect(Force.Dynes.toKilonewtons(1.234e+8)).toBeCloseTo(1.234, 1);
+    expect(Force.Dynes.toKilonewtons(3.66e+8)).toBeCloseTo(3.66, 1);
+});
+
 it('From Kilogram-force to Newtons and back', () => {
     fc.assert(
         fc.property(fc.float(), value => {
@@ -107,6 +141,125 @@ it('Convert known Kilogram-force to Poundals', () => {
     expect(Force.Kilogramforce.toPoundals(2.0)).toBeCloseTo(141.863, 1);
     expect(Force.Kilogramforce.toPoundals(8.4)).toBeCloseTo(595.826, 1);
     expect(Force.Kilogramforce.toPoundals(0.9)).toBeCloseTo(63.8385, 1);
+});
+
+it('From Kilogram-force to Pounds Force and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = Force.Kilogramforce.toPoundsForce(value)
+            const convertBack = Force.PoundsForce.toKilogramforce(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Kilogram-force to Pounds Force', () => {
+    expect(Force.Kilogramforce.toPoundsForce(150.0)).toBeCloseTo(330.6933932773, 1);
+    expect(Force.Kilogramforce.toPoundsForce(3.3)).toBeCloseTo(7.275254652101, 1);
+    expect(Force.Kilogramforce.toPoundsForce(71.3)).toBeCloseTo(157.1895929378, 1);
+});
+
+it('From Kilogram-force to Kilonewtons and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = Force.Kilogramforce.toKilonewtons(value)
+            const convertBack = Force.Kilonewtons.toKilogramforce(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Kilogram-force to Kilonewtons', () => {
+    expect(Force.Kilogramforce.toKilonewtons(366.0)).toBeCloseTo(3.5892339, 1);
+    expect(Force.Kilogramforce.toKilonewtons(987.6)).toBeCloseTo(9.68504754, 1);
+    expect(Force.Kilogramforce.toKilonewtons(713.0)).toBeCloseTo(6.99214145, 1);
+});
+
+it('From Kilonewtons to Newtons and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = Force.Kilonewtons.toNewtons(value)
+            const convertBack = Force.Newtons.toKilonewtons(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Kilonewtons to Newtons', () => {
+    expect(Force.Kilonewtons.toNewtons(25.0)).toBeCloseTo(25000.0, 1);
+    expect(Force.Kilonewtons.toNewtons(12.0)).toBeCloseTo(12000.0, 1);
+    expect(Force.Kilonewtons.toNewtons(150.0)).toBeCloseTo(150000.0, 1);
+});
+
+it('From Kilonewtons to Dynes and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = Force.Kilonewtons.toDynes(value)
+            const convertBack = Force.Dynes.toKilonewtons(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Kilonewtons to Dynes', () => {
+    expect(Force.Kilonewtons.toDynes(0.001234)).toBeCloseTo(123400.0, 1);
+    expect(Force.Kilonewtons.toDynes(0.00713)).toBeCloseTo(713000.0, 1);
+    expect(Force.Kilonewtons.toDynes(0.0025)).toBeCloseTo(250000.0, 1);
+});
+
+it('From Kilonewtons to Poundals and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = Force.Kilonewtons.toPoundals(value)
+            const convertBack = Force.Poundals.toKilonewtons(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Kilonewtons to Poundals', () => {
+    expect(Force.Kilonewtons.toPoundals(1.1)).toBeCloseTo(7956.315236331, 1);
+    expect(Force.Kilonewtons.toPoundals(123.4)).toBeCloseTo(892553.9092393, 1);
+    expect(Force.Kilonewtons.toPoundals(7.89)).toBeCloseTo(57068.47928605, 1);
+});
+
+it('From Kilonewtons to Kilogram-force and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = Force.Kilonewtons.toKilogramforce(value)
+            const convertBack = Force.Kilogramforce.toKilonewtons(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Kilonewtons to Kilogram-force', () => {
+    expect(Force.Kilonewtons.toKilogramforce(6.7)).toBeCloseTo(683.2098626952, 1);
+    expect(Force.Kilonewtons.toKilogramforce(64.0)).toBeCloseTo(6526.183763059, 1);
+    expect(Force.Kilonewtons.toKilogramforce(4.5)).toBeCloseTo(458.8722958401, 1);
+});
+
+it('From Kilonewtons to Pounds Force and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = Force.Kilonewtons.toPoundsForce(value)
+            const convertBack = Force.PoundsForce.toKilonewtons(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Kilonewtons to Pounds Force', () => {
+    expect(Force.Kilonewtons.toPoundsForce(55.55)).toBeCloseTo(12488.13678919, 1);
+    expect(Force.Kilonewtons.toPoundsForce(2.5)).toBeCloseTo(562.0223577493, 1);
+    expect(Force.Kilonewtons.toPoundsForce(123.4)).toBeCloseTo(27741.4235785, 1);
 });
 
 it('From Newtons to Dynes and back', () => {
@@ -160,6 +313,40 @@ it('Convert known Newtons to Kilogram-force', () => {
     expect(Force.Newtons.toKilogramforce(6.9)).toBeCloseTo(0.703604, 1);
 });
 
+it('From Newtons to Pounds Force and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = Force.Newtons.toPoundsForce(value)
+            const convertBack = Force.PoundsForce.toNewtons(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Newtons to Pounds Force', () => {
+    expect(Force.Newtons.toPoundsForce(17.0)).toBeCloseTo(3.821752032695, 1);
+    expect(Force.Newtons.toPoundsForce(8.1)).toBeCloseTo(1.820952439108, 1);
+    expect(Force.Newtons.toPoundsForce(33.0)).toBeCloseTo(7.41869512229, 1);
+});
+
+it('From Newtons to Kilonewtons and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = Force.Newtons.toKilonewtons(value)
+            const convertBack = Force.Kilonewtons.toNewtons(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Newtons to Kilonewtons', () => {
+    expect(Force.Newtons.toKilonewtons(1200.0)).toBeCloseTo(1.2, 1);
+    expect(Force.Newtons.toKilonewtons(4219.5)).toBeCloseTo(4.2195, 1);
+    expect(Force.Newtons.toKilonewtons(5080.0)).toBeCloseTo(5.08, 1);
+});
+
 it('From Poundals to Newtons and back', () => {
     fc.assert(
         fc.property(fc.float(), value => {
@@ -209,5 +396,124 @@ it('Convert known Poundals to Kilogram-force', () => {
     expect(Force.Poundals.toKilogramforce(34.0)).toBeCloseTo(0.479335, 1);
     expect(Force.Poundals.toKilogramforce(101.1)).toBeCloseTo(1.4253161, 1);
     expect(Force.Poundals.toKilogramforce(9.5)).toBeCloseTo(0.133932, 1);
+});
+
+it('From Poundals to Pounds Force and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = Force.Poundals.toPoundsForce(value)
+            const convertBack = Force.PoundsForce.toPoundals(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Poundals to Pounds Force', () => {
+    expect(Force.Poundals.toPoundsForce(36.6)).toBeCloseTo(1.137562776279, 1);
+    expect(Force.Poundals.toPoundsForce(110.0)).toBeCloseTo(3.418904518872, 1);
+    expect(Force.Poundals.toPoundsForce(45.0)).toBeCloseTo(1.398642757721, 1);
+});
+
+it('From Poundals to Kilonewtons and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = Force.Poundals.toKilonewtons(value)
+            const convertBack = Force.Kilonewtons.toPoundals(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Poundals to Kilonewtons', () => {
+    expect(Force.Poundals.toKilonewtons(11000.0)).toBeCloseTo(1.520804498136, 1);
+    expect(Force.Poundals.toKilonewtons(50800.0)).toBeCloseTo(7.023351682301, 1);
+    expect(Force.Poundals.toKilonewtons(64000.0)).toBeCloseTo(8.848317080064, 1);
+});
+
+it('From Pounds Force to Newtons and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = Force.PoundsForce.toNewtons(value)
+            const convertBack = Force.Newtons.toPoundsForce(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Pounds Force to Newtons', () => {
+    expect(Force.PoundsForce.toNewtons(42.195)).toBeCloseTo(187.6927110559, 1);
+    expect(Force.PoundsForce.toNewtons(6.7)).toBeCloseTo(29.80308482225, 1);
+    expect(Force.PoundsForce.toNewtons(90.9)).toBeCloseTo(404.3433448272, 1);
+});
+
+it('From Pounds Force to Dynes and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = Force.PoundsForce.toDynes(value)
+            const convertBack = Force.Dynes.toPoundsForce(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Pounds Force to Dynes', () => {
+    expect(Force.PoundsForce.toDynes(0.45)).toBeCloseTo(200169.9726867, 1);
+    expect(Force.PoundsForce.toDynes(0.9876)).toBeCloseTo(439306.3667231, 1);
+    expect(Force.PoundsForce.toDynes(1.7)).toBeCloseTo(756197.6745943, 1);
+});
+
+it('From Pounds Force to Poundals and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = Force.PoundsForce.toPoundals(value)
+            const convertBack = Force.Poundals.toPoundsForce(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Pounds Force to Poundals', () => {
+    expect(Force.PoundsForce.toPoundals(333.0)).toBeCloseTo(10713.95816929, 1);
+    expect(Force.PoundsForce.toPoundals(42.195)).toBeCloseTo(1357.583978839, 1);
+    expect(Force.PoundsForce.toPoundals(36.6)).toBeCloseTo(1177.570177165, 1);
+});
+
+it('From Pounds Force to Kilogram-force and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = Force.PoundsForce.toKilogramforce(value)
+            const convertBack = Force.Kilogramforce.toPoundsForce(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Pounds Force to Kilogram-force', () => {
+    expect(Force.PoundsForce.toKilogramforce(3.3)).toBeCloseTo(1.496854821, 1);
+    expect(Force.PoundsForce.toKilogramforce(36.6)).toBeCloseTo(16.601480742, 1);
+    expect(Force.PoundsForce.toKilogramforce(7.89)).toBeCloseTo(3.5788437993, 1);
+});
+
+it('From Pounds Force to Kilonewtons and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = Force.PoundsForce.toKilonewtons(value)
+            const convertBack = Force.Kilonewtons.toPoundsForce(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Pounds Force to Kilonewtons', () => {
+    expect(Force.PoundsForce.toKilonewtons(713.0)).toBeCloseTo(3.171582011681, 1);
+    expect(Force.PoundsForce.toKilonewtons(1200.0)).toBeCloseTo(5.337865938313, 1);
+    expect(Force.PoundsForce.toKilonewtons(812.5)).toBeCloseTo(3.614180062399, 1);
 });
 

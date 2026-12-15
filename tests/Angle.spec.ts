@@ -93,6 +93,23 @@ it('Convert known Degrees to Seconds Of Arc', () => {
     expect(Angle.Degrees.toSecondsOfArc(5.6)).toBeCloseTo(20160.0, 1);
 });
 
+it('From Degrees to Turns and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = Angle.Degrees.toTurns(value)
+            const convertBack = Angle.Turns.toDegrees(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Degrees to Turns', () => {
+    expect(Angle.Degrees.toTurns(1100.0)).toBeCloseTo(3.055555555556, 1);
+    expect(Angle.Degrees.toTurns(2500.0)).toBeCloseTo(6.944444444444, 1);
+    expect(Angle.Degrees.toTurns(987.6)).toBeCloseTo(2.743333333333, 1);
+});
+
 it('From Gradians to Degrees and back', () => {
     fc.assert(
         fc.property(fc.float(), value => {
@@ -176,6 +193,23 @@ it('Convert known Gradians to Seconds Of Arc', () => {
     expect(Angle.Gradians.toSecondsOfArc(0.9)).toBeCloseTo(2916.0, 1);
     expect(Angle.Gradians.toSecondsOfArc(12.3)).toBeCloseTo(39852.0, 1);
     expect(Angle.Gradians.toSecondsOfArc(5.1)).toBeCloseTo(16524.0, 1);
+});
+
+it('From Gradians to Turns and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = Angle.Gradians.toTurns(value)
+            const convertBack = Angle.Turns.toGradians(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Gradians to Turns', () => {
+    expect(Angle.Gradians.toTurns(2500.0)).toBeCloseTo(6.25, 1);
+    expect(Angle.Gradians.toTurns(3660.0)).toBeCloseTo(9.15, 1);
+    expect(Angle.Gradians.toTurns(789.0)).toBeCloseTo(1.9725, 1);
 });
 
 it('From Milliradians to Degrees and back', () => {
@@ -264,6 +298,23 @@ it('Convert known Milliradians to Seconds Of Arc', () => {
     expect(Angle.Milliradians.toSecondsOfArc(812.5)).toBeCloseTo(167590.16, 1);
 });
 
+it('From Milliradians to Turns and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = Angle.Milliradians.toTurns(value)
+            const convertBack = Angle.Turns.toMilliradians(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Milliradians to Turns', () => {
+    expect(Angle.Milliradians.toTurns(17000.0)).toBeCloseTo(2.705634032562, 1);
+    expect(Angle.Milliradians.toTurns(7130.0)).toBeCloseTo(1.134774744245, 1);
+    expect(Angle.Milliradians.toTurns(8125.0)).toBeCloseTo(1.293133912622, 1);
+});
+
 it('From Minute Of Arc to Degrees and back', () => {
     fc.assert(
         fc.property(fc.float(), value => {
@@ -347,6 +398,23 @@ it('Convert known Minute Of Arc to Seconds Of Arc', () => {
     expect(Angle.MinuteOfArc.toSecondsOfArc(0.9)).toBeCloseTo(54.0, 1);
     expect(Angle.MinuteOfArc.toSecondsOfArc(70.0)).toBeCloseTo(4200.0, 1);
     expect(Angle.MinuteOfArc.toSecondsOfArc(901.6)).toBeCloseTo(54096.0, 1);
+});
+
+it('From Minute Of Arc to Turns and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = Angle.MinuteOfArc.toTurns(value)
+            const convertBack = Angle.Turns.toMinuteOfArc(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Minute Of Arc to Turns', () => {
+    expect(Angle.MinuteOfArc.toTurns(81250.0)).toBeCloseTo(3.761574074074, 1);
+    expect(Angle.MinuteOfArc.toTurns(55550.0)).toBeCloseTo(2.571759259259, 1);
+    expect(Angle.MinuteOfArc.toTurns(78900.0)).toBeCloseTo(3.652777777778, 1);
 });
 
 it('From Radians to Degrees and back', () => {
@@ -435,6 +503,23 @@ it('Convert known Radians to Seconds Of Arc', () => {
     expect(Angle.Radians.toSecondsOfArc(0.9)).toBeCloseTo(185638.32562238674, 1);
 });
 
+it('From Radians to Turns and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = Angle.Radians.toTurns(value)
+            const convertBack = Angle.Turns.toRadians(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Radians to Turns', () => {
+    expect(Angle.Radians.toTurns(7.0)).toBeCloseTo(1.114084601643, 1);
+    expect(Angle.Radians.toTurns(8.1)).toBeCloseTo(1.289155039044, 1);
+    expect(Angle.Radians.toTurns(812.5)).toBeCloseTo(129.3133912622, 1);
+});
+
 it('From Seconds Of Arc to Degrees and back', () => {
     fc.assert(
         fc.property(fc.float(), value => {
@@ -518,5 +603,124 @@ it('Convert known Seconds Of Arc to Minute Of Arc', () => {
     expect(Angle.SecondsOfArc.toMinuteOfArc(100.0)).toBeCloseTo(1.66667, 1);
     expect(Angle.SecondsOfArc.toMinuteOfArc(908.0)).toBeCloseTo(15.1333, 1);
     expect(Angle.SecondsOfArc.toMinuteOfArc(8091.0)).toBeCloseTo(134.85, 1);
+});
+
+it('From Seconds Of Arc to Turns and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = Angle.SecondsOfArc.toTurns(value)
+            const convertBack = Angle.Turns.toSecondsOfArc(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Seconds Of Arc to Turns', () => {
+    expect(Angle.SecondsOfArc.toTurns(1.2e+7)).toBeCloseTo(9.259259259259, 1);
+    expect(Angle.SecondsOfArc.toTurns(5.555e+6)).toBeCloseTo(4.286265432099, 1);
+    expect(Angle.SecondsOfArc.toTurns(1.1e+7)).toBeCloseTo(8.487654320988, 1);
+});
+
+it('From Turns to Degrees and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = Angle.Turns.toDegrees(value)
+            const convertBack = Angle.Degrees.toTurns(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Turns to Degrees', () => {
+    expect(Angle.Turns.toDegrees(19.99)).toBeCloseTo(7196.4, 1);
+    expect(Angle.Turns.toDegrees(5.08)).toBeCloseTo(1828.8, 1);
+    expect(Angle.Turns.toDegrees(98.76)).toBeCloseTo(35553.6, 1);
+});
+
+it('From Turns to Radians and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = Angle.Turns.toRadians(value)
+            const convertBack = Angle.Radians.toTurns(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Turns to Radians', () => {
+    expect(Angle.Turns.toRadians(90.9)).toBeCloseTo(571.1415444226, 1);
+    expect(Angle.Turns.toRadians(12.0)).toBeCloseTo(75.39822368616, 1);
+    expect(Angle.Turns.toRadians(3.3)).toBeCloseTo(20.73451151369, 1);
+});
+
+it('From Turns to Gradians and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = Angle.Turns.toGradians(value)
+            const convertBack = Angle.Gradians.toTurns(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Turns to Gradians', () => {
+    expect(Angle.Turns.toGradians(55.55)).toBeCloseTo(22220.0, 1);
+    expect(Angle.Turns.toGradians(8.1)).toBeCloseTo(3240.0, 1);
+    expect(Angle.Turns.toGradians(1.1)).toBeCloseTo(440.0, 1);
+});
+
+it('From Turns to Milliradians and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = Angle.Turns.toMilliradians(value)
+            const convertBack = Angle.Milliradians.toTurns(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Turns to Milliradians', () => {
+    expect(Angle.Turns.toMilliradians(12.0)).toBeCloseTo(75398.22368616, 1);
+    expect(Angle.Turns.toMilliradians(81.25)).toBeCloseTo(510508.8062083, 1);
+    expect(Angle.Turns.toMilliradians(36.6)).toBeCloseTo(229964.5822428, 1);
+});
+
+it('From Turns to Minute Of Arc and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = Angle.Turns.toMinuteOfArc(value)
+            const convertBack = Angle.MinuteOfArc.toTurns(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Turns to Minute Of Arc', () => {
+    expect(Angle.Turns.toMinuteOfArc(7.13)).toBeCloseTo(154008.0, 1);
+    expect(Angle.Turns.toMinuteOfArc(8.125)).toBeCloseTo(175500.0, 1);
+    expect(Angle.Turns.toMinuteOfArc(12.0)).toBeCloseTo(259200.0, 1);
+});
+
+it('From Turns to Seconds Of Arc and back', () => {
+    fc.assert(
+        fc.property(fc.float(), value => {
+            const convertTo = Angle.Turns.toSecondsOfArc(value)
+            const convertBack = Angle.SecondsOfArc.toTurns(convertTo)
+
+            expect(convertBack).toBeCloseTo(convertBack, 1);
+        })
+    )
+});
+
+it('Convert known Turns to Seconds Of Arc', () => {
+    expect(Angle.Turns.toSecondsOfArc(0.1999)).toBeCloseTo(259070.4, 1);
+    expect(Angle.Turns.toSecondsOfArc(0.08125)).toBeCloseTo(105300.0, 1);
+    expect(Angle.Turns.toSecondsOfArc(0.333)).toBeCloseTo(431568.0, 1);
 });
 

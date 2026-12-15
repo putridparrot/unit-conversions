@@ -7,16 +7,16 @@
 export namespace Time {
 	export class Centuries {
 		static toNanoseconds(value: number): number {
-			return value * 3.154e+18;
+			return value * 3.1536e+18;
 		}
 		static toMicroseconds(value: number): number {
-			return value * 3.154e+15;
+			return value * 3153600000000000.0;
 		}
 		static toMilliseconds(value: number): number {
-			return value * 3.154e+12;
+			return value * 3153600000000.0;
 		}
 		static toSeconds(value: number): number {
-			return value * 3.154e+9;
+			return value * 3153600000.0;
 		}
 		static toMinutes(value: number): number {
 			return value * 5.256e+7;
@@ -28,7 +28,7 @@ export namespace Time {
 			return value * 36500.0;
 		}
 		static toWeeks(value: number): number {
-			return value * 5214.29;
+			return value * 5214.2857142857143;
 		}
 		static toMonths(value: number): number {
 			return value * 1200.0;
@@ -64,7 +64,7 @@ export namespace Time {
 			return value / 7.0;
 		}
 		static toMonths(value: number): number {
-			return value / 30.4167;
+			return value / 30.416666666666667;
 		}
 		static toYears(value: number): number {
 			return value / 365.0;
@@ -79,16 +79,16 @@ export namespace Time {
 
 	export class Decades {
 		static toNanoseconds(value: number): number {
-			return value * 3.154e+17;
+			return value * 315360000000000000.0;
 		}
 		static toMicroseconds(value: number): number {
-			return value * 3.154e+14;
+			return value * 315360000000000.0;
 		}
 		static toMilliseconds(value: number): number {
-			return value * 3.154e+11;
+			return value * 315360000000.0;
 		}
 		static toSeconds(value: number): number {
-			return value * 3.154e+8;
+			return value * 315360000.0;
 		}
 		static toMinutes(value: number): number {
 			return value * 5.256e+6;
@@ -100,7 +100,7 @@ export namespace Time {
 			return value * 3650.0;
 		}
 		static toWeeks(value: number): number {
-			return value * 521.429;
+			return value * 521.42857142857143;
 		}
 		static toMonths(value: number): number {
 			return value * 120.0;
@@ -136,7 +136,7 @@ export namespace Time {
 			return value / 168.0;
 		}
 		static toMonths(value: number): number {
-			return value / 730.001;
+			return value / 730.0;
 		}
 		static toYears(value: number): number {
 			return value / 8760.0;
@@ -157,10 +157,10 @@ export namespace Time {
 			return value / 1000.0;
 		}
 		static toSeconds(value: number): number {
-			return value / 1e+6;
+			return value / 1.0e+6;
 		}
 		static toMinutes(value: number): number {
-			return value / 6e+7;
+			return value / 6.0e+7;
 		}
 		static toHours(value: number): number {
 			return value / 3.6e+9;
@@ -172,22 +172,22 @@ export namespace Time {
 			return value / 6.048e+11;
 		}
 		static toMonths(value: number): number {
-			return value / 2629746000000.0;
+			return value / 2.628e+12;
 		}
 		static toYears(value: number): number {
-			return value / 3.154e+13;
+			return value / 31536000000000.0;
 		}
 		static toDecades(value: number): number {
-			return value / 3.154e+14;
+			return value / 315360000000000.0;
 		}
 		static toCenturies(value: number): number {
-			return value / 3.154e+15;
+			return value / 3153600000000000.0;
 		}
 	}
 
 	export class Milliseconds {
 		static toNanoseconds(value: number): number {
-			return value * 1e+6;
+			return value * 1.0e+6;
 		}
 		static toMicroseconds(value: number): number {
 			return value * 1000.0;
@@ -208,25 +208,25 @@ export namespace Time {
 			return value / 6.048e+8;
 		}
 		static toMonths(value: number): number {
-			return value / 2629746000.0;
+			return value / 2.628e+9;
 		}
 		static toYears(value: number): number {
-			return value / 31556952000.0;
+			return value / 31536000000.0;
 		}
 		static toDecades(value: number): number {
-			return value / 3.154e+11;
+			return value / 315360000000.0;
 		}
 		static toCenturies(value: number): number {
-			return value / 3.154e+12;
+			return value / 3153600000000.0;
 		}
 	}
 
 	export class Minutes {
 		static toNanoseconds(value: number): number {
-			return value * 6e+10;
+			return value * 6.0e+10;
 		}
 		static toMicroseconds(value: number): number {
-			return value * 6e+7;
+			return value * 6.0e+7;
 		}
 		static toMilliseconds(value: number): number {
 			return value * 60000.0;
@@ -259,13 +259,13 @@ export namespace Time {
 
 	export class Months {
 		static toNanoseconds(value: number): number {
-			return value * 2629746000000000.0;
+			return value * 2.628e+15;
 		}
 		static toMicroseconds(value: number): number {
-			return value * 2629746000000.0;
+			return value * 2.628e+12;
 		}
 		static toMilliseconds(value: number): number {
-			return value * 2629746000.0;
+			return value * 2.628e+9;
 		}
 		static toSeconds(value: number): number {
 			return value * 2.628e+6;
@@ -274,13 +274,13 @@ export namespace Time {
 			return value * 43800.0;
 		}
 		static toHours(value: number): number {
-			return value * 730.001;
+			return value * 730.0;
 		}
 		static toDays(value: number): number {
-			return value * 30.4167;
+			return value * 30.416666666666667;
 		}
 		static toWeeks(value: number): number {
-			return value * 4.34524;
+			return value * 4.3452380952380952;
 		}
 		static toYears(value: number): number {
 			return value / 12.0;
@@ -298,13 +298,13 @@ export namespace Time {
 			return value / 1000.0;
 		}
 		static toMilliseconds(value: number): number {
-			return value / 1e+6;
+			return value / 1.0e+6;
 		}
 		static toSeconds(value: number): number {
-			return value / 1e+9;
+			return value / 1.0e+9;
 		}
 		static toMinutes(value: number): number {
-			return value / 6e+10;
+			return value / 6.0e+10;
 		}
 		static toHours(value: number): number {
 			return value / 3.6e+12;
@@ -316,25 +316,25 @@ export namespace Time {
 			return value / 6.048e+14;
 		}
 		static toMonths(value: number): number {
-			return value / 2629746000000000.0;
+			return value / 2.628e+15;
 		}
 		static toYears(value: number): number {
-			return value / 3.154e+16;
+			return value / 31536000000000000.0;
 		}
 		static toDecades(value: number): number {
-			return value / 3.154e+17;
+			return value / 315360000000000000.0;
 		}
 		static toCenturies(value: number): number {
-			return value / 3.154e+18;
+			return value / 3.1536e+18;
 		}
 	}
 
 	export class Seconds {
 		static toNanoseconds(value: number): number {
-			return value * 1e+9;
+			return value * 1.0e+9;
 		}
 		static toMicroseconds(value: number): number {
-			return value * 1e+6;
+			return value * 1.0e+6;
 		}
 		static toMilliseconds(value: number): number {
 			return value * 1000.0;
@@ -358,10 +358,10 @@ export namespace Time {
 			return value / 3.1536e+7;
 		}
 		static toDecades(value: number): number {
-			return value / 3.154e+8;
+			return value / 315360000.0;
 		}
 		static toCenturies(value: number): number {
-			return value / 3.154e+9;
+			return value / 3153600000.0;
 		}
 	}
 
@@ -388,28 +388,28 @@ export namespace Time {
 			return value * 7.0;
 		}
 		static toMonths(value: number): number {
-			return value / 4.34524;
+			return value / 4.3452380952380952;
 		}
 		static toYears(value: number): number {
-			return value / 52.143;
+			return value / 52.142857142857143;
 		}
 		static toDecades(value: number): number {
-			return value / 521.429;
+			return value / 521.42857142857143;
 		}
 		static toCenturies(value: number): number {
-			return value / 5214.29;
+			return value / 5214.2857142857143;
 		}
 	}
 
 	export class Years {
 		static toNanoseconds(value: number): number {
-			return value * 3.154e+16;
+			return value * 31536000000000000.0;
 		}
 		static toMicroseconds(value: number): number {
-			return value * 3.154e+13;
+			return value * 31536000000000.0;
 		}
 		static toMilliseconds(value: number): number {
-			return value * 31556952000.0;
+			return value * 31536000000.0;
 		}
 		static toSeconds(value: number): number {
 			return value * 3.1536e+7;
@@ -424,7 +424,7 @@ export namespace Time {
 			return value * 365.0;
 		}
 		static toWeeks(value: number): number {
-			return value * 52.143;
+			return value * 52.142857142857143;
 		}
 		static toMonths(value: number): number {
 			return value * 12.0;

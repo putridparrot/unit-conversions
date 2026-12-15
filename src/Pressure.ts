@@ -18,6 +18,21 @@ export namespace Pressure {
 		static toPsi(value: number): number {
 			return value * 14.69596432068;
 		}
+		static toKilopascals(value: number): number {
+			return value * 101.325;
+		}
+		static toHectopascals(value: number): number {
+			return value * 1013.25;
+		}
+		static toMegapascals(value: number): number {
+			return value * 0.101325;
+		}
+		static toMillimetresOfMercury(value: number): number {
+			return value * 759.99989172561128;
+		}
+		static toInchesOfMercury(value: number): number {
+			return value * 29.921255579748476;
+		}
 	}
 
 	export class Bars {
@@ -32,6 +47,171 @@ export namespace Pressure {
 		}
 		static toPsi(value: number): number {
 			return value * 14.50378911491;
+		}
+		static toKilopascals(value: number): number {
+			return value * 100.0;
+		}
+		static toHectopascals(value: number): number {
+			return value * 1000.0;
+		}
+		static toMegapascals(value: number): number {
+			return value / 10.0;
+		}
+		static toMillimetresOfMercury(value: number): number {
+			return value / 0.00133322387415;
+		}
+		static toInchesOfMercury(value: number): number {
+			return value / 0.03386388640341;
+		}
+	}
+
+	export class Hectopascals {
+		static toPascals(value: number): number {
+			return value * 100.0;
+		}
+		static toBars(value: number): number {
+			return value / 1000.0;
+		}
+		static toAtmospheres(value: number): number {
+			return value / 1013.25;
+		}
+		static toTorrs(value: number): number {
+			return value / 1.3332236842105263;
+		}
+		static toPsi(value: number): number {
+			return value / 68.947572931683613;
+		}
+		static toKilopascals(value: number): number {
+			return value / 10.0;
+		}
+		static toMegapascals(value: number): number {
+			return value / 10000.0;
+		}
+		static toMillimetresOfMercury(value: number): number {
+			return value / 1.33322387415;
+		}
+		static toInchesOfMercury(value: number): number {
+			return value / 33.86388640341;
+		}
+	}
+
+	export class InchesOfMercury {
+		static toPascals(value: number): number {
+			return value * 3386.388640341;
+		}
+		static toBars(value: number): number {
+			return value * 0.03386388640341;
+		}
+		static toAtmospheres(value: number): number {
+			return value / 29.921255579748476;
+		}
+		static toTorrs(value: number): number {
+			return value * 25.40000361864456;
+		}
+		static toPsi(value: number): number {
+			return value / 2.0360206773177925;
+		}
+		static toKilopascals(value: number): number {
+			return value * 3.386388640341;
+		}
+		static toHectopascals(value: number): number {
+			return value * 33.86388640341;
+		}
+		static toMegapascals(value: number): number {
+			return value * 0.003386388640341;
+		}
+		static toMillimetresOfMercury(value: number): number {
+			return value * 25.4;
+		}
+	}
+
+	export class Kilopascals {
+		static toPascals(value: number): number {
+			return value * 1000.0;
+		}
+		static toBars(value: number): number {
+			return value / 100.0;
+		}
+		static toAtmospheres(value: number): number {
+			return value / 101.325;
+		}
+		static toTorrs(value: number): number {
+			return value * 7.5006168270416975;
+		}
+		static toPsi(value: number): number {
+			return value / 6.8947572931683613;
+		}
+		static toHectopascals(value: number): number {
+			return value * 10.0;
+		}
+		static toMegapascals(value: number): number {
+			return value / 1000.0;
+		}
+		static toMillimetresOfMercury(value: number): number {
+			return value / 0.133322387415;
+		}
+		static toInchesOfMercury(value: number): number {
+			return value / 3.386388640341;
+		}
+	}
+
+	export class Megapascals {
+		static toPascals(value: number): number {
+			return value * 1.0e+6;
+		}
+		static toBars(value: number): number {
+			return value * 10.0;
+		}
+		static toAtmospheres(value: number): number {
+			return value / 0.101325;
+		}
+		static toTorrs(value: number): number {
+			return value * 7500.6168270416975;
+		}
+		static toPsi(value: number): number {
+			return value * 145.03773773020922;
+		}
+		static toKilopascals(value: number): number {
+			return value * 1000.0;
+		}
+		static toHectopascals(value: number): number {
+			return value * 10000.0;
+		}
+		static toMillimetresOfMercury(value: number): number {
+			return value / 0.000133322387415;
+		}
+		static toInchesOfMercury(value: number): number {
+			return value / 0.003386388640341;
+		}
+	}
+
+	export class MillimetresOfMercury {
+		static toPascals(value: number): number {
+			return value * 133.322387415;
+		}
+		static toBars(value: number): number {
+			return value * 0.00133322387415;
+		}
+		static toAtmospheres(value: number): number {
+			return value / 759.99989172561128;
+		}
+		static toTorrs(value: number): number {
+			return value * 1.0000001424663212;
+		}
+		static toPsi(value: number): number {
+			return value / 51.71492520387193;
+		}
+		static toKilopascals(value: number): number {
+			return value * 0.133322387415;
+		}
+		static toHectopascals(value: number): number {
+			return value * 1.33322387415;
+		}
+		static toMegapascals(value: number): number {
+			return value * 0.000133322387415;
+		}
+		static toInchesOfMercury(value: number): number {
+			return value / 25.4;
 		}
 	}
 
@@ -48,6 +228,21 @@ export namespace Pressure {
 		static toPsi(value: number): number {
 			return value * 0.0001450378911491;
 		}
+		static toKilopascals(value: number): number {
+			return value / 1000.0;
+		}
+		static toHectopascals(value: number): number {
+			return value / 100.0;
+		}
+		static toMegapascals(value: number): number {
+			return value / 1.0e+6;
+		}
+		static toMillimetresOfMercury(value: number): number {
+			return value / 133.322387415;
+		}
+		static toInchesOfMercury(value: number): number {
+			return value / 3386.388640341;
+		}
 	}
 
 	export class Psi {
@@ -63,6 +258,21 @@ export namespace Pressure {
 		static toTorrs(value: number): number {
 			return value / 0.01933679515879;
 		}
+		static toKilopascals(value: number): number {
+			return value * 6.8947572931683613;
+		}
+		static toHectopascals(value: number): number {
+			return value * 68.947572931683613;
+		}
+		static toMegapascals(value: number): number {
+			return value / 145.03773773020922;
+		}
+		static toMillimetresOfMercury(value: number): number {
+			return value * 51.71492520387193;
+		}
+		static toInchesOfMercury(value: number): number {
+			return value * 2.0360206773177925;
+		}
 	}
 
 	export class Torrs {
@@ -77,6 +287,21 @@ export namespace Pressure {
 		}
 		static toPsi(value: number): number {
 			return value * 0.01933679515879;
+		}
+		static toKilopascals(value: number): number {
+			return value / 7.5006168270416975;
+		}
+		static toHectopascals(value: number): number {
+			return value * 1.3332236842105263;
+		}
+		static toMegapascals(value: number): number {
+			return value / 7500.6168270416975;
+		}
+		static toMillimetresOfMercury(value: number): number {
+			return value / 1.0000001424663212;
+		}
+		static toInchesOfMercury(value: number): number {
+			return value / 25.40000361864456;
 		}
 	}
 }

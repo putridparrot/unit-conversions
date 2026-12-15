@@ -378,7 +378,7 @@ it('From Square Inches to Square Kilometres and back', () => {
 it('Convert known Square Inches to Square Kilometres', () => {
     expect(Area.SquareInches.toSquareKilometres(678900000.0)).toBeCloseTo(0.437999124, 1);
     expect(Area.SquareInches.toSquareKilometres(10000000000.0)).toBeCloseTo(6.4516, 1);
-    expect(Area.SquareInches.toSquareKilometres(9e12)).toBeCloseTo(5806.44, 1);
+    expect(Area.SquareInches.toSquareKilometres(9.0e12)).toBeCloseTo(5806.44, 1);
 });
 
 it('From Square Inches to Square Metres and back', () => {
@@ -412,7 +412,7 @@ it('From Square Inches to Square Miles and back', () => {
 it('Convert known Square Inches to Square Miles', () => {
     expect(Area.SquareInches.toSquareMiles(1007008000.0)).toBeCloseTo(0.2508433450668, 1);
     expect(Area.SquareInches.toSquareMiles(1.2e12)).toBeCloseTo(298.9172023262932, 1);
-    expect(Area.SquareInches.toSquareMiles(250e7)).toBeCloseTo(0.6227441715131, 1);
+    expect(Area.SquareInches.toSquareMiles(250.0e7)).toBeCloseTo(0.6227441715131, 1);
 });
 
 it('From Square Inches to Square Yards and back', () => {
@@ -429,7 +429,7 @@ it('From Square Inches to Square Yards and back', () => {
 it('Convert known Square Inches to Square Yards', () => {
     expect(Area.SquareInches.toSquareYards(900.0)).toBeCloseTo(0.694444, 1);
     expect(Area.SquareInches.toSquareYards(15000.0)).toBeCloseTo(11.574074, 1);
-    expect(Area.SquareInches.toSquareYards(3e6)).toBeCloseTo(2314.814815, 1);
+    expect(Area.SquareInches.toSquareYards(3.0e6)).toBeCloseTo(2314.814815, 1);
 });
 
 it('From Square Inches to Square Feet and back', () => {
@@ -479,7 +479,7 @@ it('From Square Inches to Acres and back', () => {
 
 it('Convert known Square Inches to Acres', () => {
     expect(Area.SquareInches.toAcres(900100.0)).toBeCloseTo(0.143496199, 1);
-    expect(Area.SquareInches.toAcres(5e6)).toBeCloseTo(0.7971125395, 1);
+    expect(Area.SquareInches.toAcres(5.0e6)).toBeCloseTo(0.7971125395, 1);
     expect(Area.SquareInches.toAcres(12345678.0)).toBeCloseTo(1.9681789486, 1);
 });
 

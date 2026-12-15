@@ -241,7 +241,7 @@ it('From Calories to US Therms and back', () => {
 
 it('Convert known Calories to US Therms', () => {
     expect(Energy.Calories.toUSTherms(9000000.0)).toBeCloseTo(0.356995242, 1);
-    expect(Energy.Calories.toUSTherms(12e6)).toBeCloseTo(0.475993657, 1);
+    expect(Energy.Calories.toUSTherms(12.0e6)).toBeCloseTo(0.475993657, 1);
     expect(Energy.Calories.toUSTherms(100200300.0)).toBeCloseTo(3.974558932, 1);
 });
 
@@ -308,9 +308,9 @@ it('From Calories to Electronvolts and back', () => {
 });
 
 it('Convert known Calories to Electronvolts', () => {
-    expect(Energy.Calories.toElectronvolts(0.0000091)).toBeCloseTo(237800626261534.66, 1);
-    expect(Energy.Calories.toElectronvolts(0.0008)).toBeCloseTo(20905549561453600.0, 1);
-    expect(Energy.Calories.toElectronvolts(0.00123)).toBeCloseTo(32142282450734908.0, 1);
+    expect(Energy.Calories.toElectronvolts(7.89e-15)).toBeCloseTo(206043.1996039, 1);
+    expect(Energy.Calories.toElectronvolts(4.5e-15)).toBeCloseTo(117515.1328539, 1);
+    expect(Energy.Calories.toElectronvolts(1.999e-14)).toBeCloseTo(522028.3346112, 1);
 });
 
 it('From Electronvolts to Kilojoules and back', () => {
@@ -342,9 +342,9 @@ it('From Electronvolts to Kilocalories and back', () => {
 });
 
 it('Convert known Electronvolts to Kilocalories', () => {
-    expect(Energy.Electronvolts.toKilocalories(100200300400.0)).toBeCloseTo(1.6053857310684e-11, 1);
-    expect(Energy.Electronvolts.toKilocalories(123456789.0)).toBeCloseTo(1.9779957413e-14, 1);
-    expect(Energy.Electronvolts.toKilocalories(900800700600.0)).toBeCloseTo(1.4432417722369e-10, 1);
+    expect(Energy.Electronvolts.toKilocalories(1.5e+23)).toBeCloseTo(5.743941087476, 1);
+    expect(Energy.Electronvolts.toKilocalories(1.7e+23)).toBeCloseTo(6.50979989914, 1);
+    expect(Energy.Electronvolts.toKilocalories(9.09e+22)).toBeCloseTo(3.480828299011, 1);
 });
 
 it('From Electronvolts to Joules and back', () => {
@@ -410,9 +410,9 @@ it('From Electronvolts to US Therms and back', () => {
 });
 
 it('Convert known Electronvolts to US Therms', () => {
-    expect(Energy.Electronvolts.toUSTherms(666333111999.0)).toBeCloseTo(1.0118737258101e-10, 1);
-    expect(Energy.Electronvolts.toUSTherms(999888777666555.0)).toBeCloseTo(1.5184014791308327e-7, 1);
-    expect(Energy.Electronvolts.toUSTherms(12345678901234.0)).toBeCloseTo(1.874778227659974e-9, 1);
+    expect(Energy.Electronvolts.toUSTherms(2.5e+27)).toBeCloseTo(3.79733257079, 1);
+    expect(Energy.Electronvolts.toUSTherms(1.7e+27)).toBeCloseTo(2.582186148137, 1);
+    expect(Energy.Electronvolts.toUSTherms(6.4e+27)).toBeCloseTo(9.721171381223, 1);
 });
 
 it('From Electronvolts to Watt Hours and back', () => {
@@ -920,9 +920,9 @@ it('From Kilocalories to Electronvolts and back', () => {
 });
 
 it('Convert known Kilocalories to Electronvolts', () => {
-    expect(Energy.Kilocalories.toElectronvolts(0.0000000666)).toBeCloseTo(1740388069688132.2, 1);
-    expect(Energy.Kilocalories.toElectronvolts(0.000002)).toBeCloseTo(52263905996640608.0, 1);
-    expect(Energy.Kilocalories.toElectronvolts(0.000000999)).toBeCloseTo(26105821045321988.0, 1);
+    expect(Energy.Kilocalories.toElectronvolts(8.1e-18)).toBeCloseTo(211527.2391371, 1);
+    expect(Energy.Kilocalories.toElectronvolts(3.33e-17)).toBeCloseTo(869611.9831192, 1);
+    expect(Energy.Kilocalories.toElectronvolts(6.7e-18)).toBeCloseTo(174966.9755825, 1);
 });
 
 it('From Kilojoules to Kilocalories and back', () => {
@@ -1244,8 +1244,8 @@ it('From US Therms to Kilojoules and back', () => {
 
 it('Convert known US Therms to Kilojoules', () => {
     expect(Energy.USTherms.toKilojoules(0.009)).toBeCloseTo(949.3236, 1);
-    expect(Energy.USTherms.toKilojoules(3.0)).toBeCloseTo(316440.12, 1);
-    expect(Energy.USTherms.toKilojoules(1.9)).toBeCloseTo(200412.075, 1);
+    expect(Energy.USTherms.toKilojoules(4.2195)).toBeCloseTo(445074.5478, 1);
+    expect(Energy.USTherms.toKilojoules(1.1)).toBeCloseTo(116028.44, 1);
 });
 
 it('From US Therms to Kilocalories and back', () => {
@@ -1362,9 +1362,9 @@ it('From US Therms to Foot Pounds and back', () => {
 });
 
 it('Convert known US Therms to Foot Pounds', () => {
-    expect(Energy.USTherms.toFootPounds(0.009)).toBeCloseTo(700352.43389267, 1);
-    expect(Energy.USTherms.toFootPounds(0.02)).toBeCloseTo(1556338.74198, 1);
-    expect(Energy.USTherms.toFootPounds(0.0003)).toBeCloseTo(23345.081129, 1);
+    expect(Energy.USTherms.toFootPounds(0.0081)).toBeCloseTo(630166.6392981, 1);
+    expect(Energy.USTherms.toFootPounds(0.0025)).toBeCloseTo(194495.8763266, 1);
+    expect(Energy.USTherms.toFootPounds(0.0015)).toBeCloseTo(116697.5257959, 1);
 });
 
 it('From US Therms to Electronvolts and back', () => {
@@ -1379,9 +1379,9 @@ it('From US Therms to Electronvolts and back', () => {
 });
 
 it('Convert known US Therms to Electronvolts', () => {
-    expect(Energy.USTherms.toElectronvolts(0.0000009)).toBeCloseTo(592520940098199000000.0, 1);
-    expect(Energy.USTherms.toElectronvolts(0.000000001339)).toBeCloseTo(8.815394875460983E+17, 1);
-    expect(Energy.USTherms.toElectronvolts(0.0000000000666)).toBeCloseTo(43846549567266728.0, 1);
+    expect(Energy.USTherms.toElectronvolts(1.999e-22)).toBeCloseTo(131605.5390682, 1);
+    expect(Energy.USTherms.toElectronvolts(9.09e-22)).toBeCloseTo(598446.398264, 1);
+    expect(Energy.USTherms.toElectronvolts(1.1e-21)).toBeCloseTo(724192.5611555, 1);
 });
 
 it('From Watt Hours to Kilojoules and back', () => {

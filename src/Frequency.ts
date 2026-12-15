@@ -7,10 +7,10 @@
 export namespace Frequency {
 	export class Gigahertz {
 		static toHertz(value: number): number {
-			return value * 1e+9;
+			return value * 1.0e+9;
 		}
 		static toKilohertz(value: number): number {
-			return value * 1e+6;
+			return value * 1.0e+6;
 		}
 		static toMegahertz(value: number): number {
 			return value * 1000.0;
@@ -22,10 +22,10 @@ export namespace Frequency {
 			return value / 1000.0;
 		}
 		static toMegahertz(value: number): number {
-			return value / 1e+6;
+			return value / 1.0e+6;
 		}
 		static toGigahertz(value: number): number {
-			return value / 1e+9;
+			return value / 1.0e+9;
 		}
 	}
 
@@ -37,13 +37,13 @@ export namespace Frequency {
 			return value / 1000.0;
 		}
 		static toGigahertz(value: number): number {
-			return value / 1e+6;
+			return value / 1.0e+6;
 		}
 	}
 
 	export class Megahertz {
 		static toHertz(value: number): number {
-			return value * 1e+6;
+			return value * 1.0e+6;
 		}
 		static toKilohertz(value: number): number {
 			return value * 1000.0;
